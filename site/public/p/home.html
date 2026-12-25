@@ -1157,6 +1157,7 @@ void main(){
     ai.onload = () => { const at = new THREE.Texture(ai); at.colorSpace = THREE.NoColorSpace; at.flipY = false; at.minFilter = at.magFilter = THREE.LinearFilter; at.generateMipmaps = false; at.needsUpdate = true; U.uImg2.value = at; };
     setTimeout(() => { ai.src = H0.aboutImage; }, 1500);
   }
+  window.__homeCover = () => U.uCover.value;   // which part of the photo is on screen (used by firefly.js)
   window.__homeFace = () => {   // his face, as a point on the screen (0..1)
     const f = H0.face || [.61, .38], cv = U.uCover.value;
     return [Math.min(.9, Math.max(.1, (f[0] - cv[2]) / cv[0])), Math.min(.9, Math.max(.1, (f[1] - cv[3]) / cv[1]))];
@@ -1195,5 +1196,6 @@ void main(){
 </script>
 <script src="vendor/lenis.min.js"></script>
 <script src="smooth.js"></script>
+<script>addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.src = 'firefly.js'; document.body.appendChild(s); }, 400));   /* the brass firefly: remove this line to take it away */</script>
 </body>
 </html>
