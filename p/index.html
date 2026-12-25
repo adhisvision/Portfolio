@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Adhithyan Sivakumar</title>
-<meta name="claude:search" content="A contact page for a 2D and motion animator's portfolio, on warm beige paper with a dark lens vignette. A dot-drawn portrait darkens like ink around the cursor, big glowing red links lead to Telegram, Instagram, LinkedIn and email, and a form with cycling reply-to examples collects project enquiries.">
+<meta name="claude:search" content="A contact page for a 2D and motion animator's portfolio, on warm beige paper with a dark lens vignette. A dot-drawn portrait darkens like ink around the cursor, big glowing red links lead to phone, Instagram, LinkedIn and email, and a form with cycling reply-to examples collects project enquiries.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="adhi-eyes.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my2wejm3">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my2wwl0v">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -828,11 +828,22 @@ body:not(.about) { padding-top: 48px; }
   .social a { font-size: 36px; }
   .form { padding-top: 40px; }
 }
+/* ---------- the object for each link: it slides up from the bottom of the box while the link is hovered ---------- */
+#stipple { transition: opacity .3s ease; }
+.portrait-inner.has-thing #stipple { opacity: 0; }
+.things { position: absolute; inset: 0; pointer-events: none; }
+.things img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translate(-50%, 112%); transition: transform .42s cubic-bezier(.6, 0, .8, .3); }
+.things img.is-up { transform: translate(-50%, var(--rest, 0%)); transition: transform .7s cubic-bezier(.2, .9, .25, 1) .08s; }
+.t-phone { height: 142%; margin-left: 4.8%; --rest: 33%; }        /* the cord hangs out of the bottom of the box */
+.t-instagram { height: 94%; --rest: 0%; }
+.t-linkedin { height: 70%; --rest: -21%; }
+.t-email { height: 98%; --rest: 7%; }
+@media (prefers-reduced-motion: reduce) { .things img { visibility: hidden; } .things img.is-up { visibility: visible; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my2wejm3">
-<link rel="stylesheet" href="transitions.css?v=my2wejm3">
-<script src="transitions.js?v=my2wejm3"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my2wejm3">
+<link rel="stylesheet" href="shared.css?v=my2wwl0v">
+<link rel="stylesheet" href="transitions.css?v=my2wwl0v">
+<script src="transitions.js?v=my2wwl0v"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my2wwl0v">
 </head>
 <body>
 <header class="topbar">
@@ -844,15 +855,16 @@ body:not(.about) { padding-top: 48px; }
   <div class="meta"><span>India</span><time class="clock" id="clock">&nbsp;</time></div>
 
   <div class="framed portrait">
-    <div class="portrait-inner" id="portrait"><canvas id="stipple" role="img" aria-label="Portrait drawn in ink dots" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
+    <div class="portrait-inner" id="portrait"><canvas id="stipple" role="img" aria-label="Portrait drawn in ink dots" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas>
+      <div class="things" id="things" aria-hidden="true"><img class="t-phone" alt="" data-src="contact/phone.webp"><img class="t-instagram" alt="" data-src="contact/instagram.webp"><img class="t-linkedin" alt="" data-src="contact/linkedin.webp"><img class="t-email" alt="" data-src="contact/email.webp"></div></div>
     <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
   </div>
 
   <ul class="social">
-    <li><a href="https://t.me/" target="_blank" rel="noopener noreferrer">Telegram</a></li>
-    <li><a href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-    <li><a href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-    <li><a href="mailto:hello@example.com">Email</a></li>
+    <li><a data-thing="phone" href="tel:">Phone</a></li>   <!-- his number goes after tel: with the country code, e.g. tel:+919876543210 -->
+    <li><a data-thing="instagram" href="https://instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+    <li><a data-thing="linkedin" href="https://linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+    <li><a data-thing="email" href="mailto:hello@example.com">Email</a></li>
   </ul>
 
   <form class="form" id="form" novalidate>
@@ -888,8 +900,8 @@ body:not(.about) { padding-top: 48px; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my2wejm3"></script>
-<script src="vendor/gsap.min.js?v=my2wejm3"></script>
+<script src="tv.js?v=my2wwl0v"></script>
+<script src="vendor/gsap.min.js?v=my2wwl0v"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1056,6 +1068,26 @@ function stripLoop() {
 }
 img.onload = () => { build(); };
 img.src = PORTRAIT;
+
+/* ---------- Hovering a link: the eyes step aside and that link's object rises in the box ---------- */
+(function () {
+  const things = [...document.querySelectorAll('#things img')];
+  const load = () => things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } });
+  if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));   // after the page itself
+  let off;
+  const show = name => {
+    clearTimeout(off); load();
+    things.forEach(t => t.classList.toggle('is-up', t.classList.contains('t-' + name)));
+    pwrap.classList.toggle('has-thing', !!name);
+  };
+  const hide = ms => { clearTimeout(off); off = setTimeout(() => show(''), ms); };
+  document.querySelectorAll('.social a[data-thing]').forEach(a => {
+    a.addEventListener('pointerenter', () => show(a.dataset.thing));
+    a.addEventListener('pointerleave', e => hide(e.pointerType === 'touch' ? 1800 : 140));   // a short wait, so moving between links doesn't flash the eyes
+    a.addEventListener('focus', () => { if (a.matches(':focus-visible')) show(a.dataset.thing); });
+    a.addEventListener('blur', () => hide(140));
+  });
+})();
 let rt; const pro = new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 120); }); pro.observe(pwrap);
 const pio = new IntersectionObserver(e => { visible = e[0] ? e[0].isIntersecting : true; }); pio.observe(pwrap);
 if (!reduce) addEventListener('pointermove', e => {
@@ -1317,7 +1349,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my2wejm3"></script>
-<script src="smooth.js?v=my2wejm3"></script>
+<script src="vendor/lenis.min.js?v=my2wwl0v"></script>
+<script src="smooth.js?v=my2wwl0v"></script>
 </body>
 </html>
