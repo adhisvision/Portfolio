@@ -852,9 +852,24 @@ body.about { background: var(--paper); }
 
 .cta { padding: 200px 0 120px; }
 .cta h2 { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: 44px; line-height: 1; letter-spacing: -0.04em; margin: 0 0 40px; text-shadow: 0 0 14px rgba(178, 52, 31, 0.4); }
-.btn { display: flex; align-items: center; justify-content: center; height: 64px; max-width: 495px; background: var(--button); color: var(--button-text); text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; border-radius: 2px; transition: background-color 0.25s ease; box-shadow: 0 1px 2px rgba(33,28,24,.25), 0 6px 16px rgba(33,28,24,.12); }
-.btn:hover { background: var(--red); }
-.btn:active { background: #3b1d16; transition-duration: 0.08s; }
+/* the same slim radio key as on the Contacts form */
+.key { max-width: 495px; }
+.btn { text-align: center; text-decoration: none; font-weight: 600; user-select: none; -webkit-tap-highlight-color: transparent; }
+.key { --t: 4px; padding: 3px; border-radius: 6px; background: #1d1713; box-shadow: inset 0 1px 3px rgba(0, 0, 0, .7), 0 1px 0 rgba(255, 250, 236, .5); }
+.key .btn { position: relative; display: block; height: 46px; margin: 0 0 var(--t); border-radius: 4px; font-size: 16px; color: #fffaf0; letter-spacing: .005em; opacity: 1;
+  box-shadow: inset 0 1px 0 rgba(255, 196, 150, .4), 0 var(--t) 0 #752610; transition: transform .12s ease-out, box-shadow .12s ease-out, letter-spacing .3s steps(4); touch-action: manipulation; }
+.key .btn, .key .btn:hover, .key .btn:active { background: linear-gradient(#a93b1b, #b5401e 30%, #b9461f 70%, #a93b1b); }
+.key .btn::before { content: ""; position: absolute; left: 18px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #5a2410; box-shadow: 0 0 0 1.5px rgba(40, 14, 4, .7); }
+.key .btn:hover { transform: translateY(1px); letter-spacing: .03em; box-shadow: inset 0 1px 0 rgba(255, 196, 150, .4), 0 calc(var(--t) - 1px) 0 #752610; }
+.key .btn:hover::before, .key .btn:focus-visible::before, .key .btn.is-in::before { background: radial-gradient(circle, #fffdf0 20%, #ffdc84 70%); box-shadow: 0 0 0 1.5px rgba(40, 14, 4, .7), 0 0 9px 3px rgba(255, 214, 120, .6); animation: lamp .42s step-end; }
+.key .btn.is-in, .key .btn:active { transform: translateY(var(--t)); transition-duration: .05s; cursor: pointer; box-shadow: inset 0 2px 4px rgba(50, 12, 0, .5), 0 0 0 #752610; }
+.key .btn.is-back { animation: key-back .3s cubic-bezier(.3, .7, .4, 1); }
+.key .btn:focus-visible { outline: 2px solid var(--red); outline-offset: 7px; }
+@keyframes lamp { 0% { filter: brightness(.45); } 22% { filter: brightness(.85); } 40% { filter: brightness(.6); } 66% { filter: brightness(1.1); } 100% { filter: none; } }   /* an old bulb warming up */
+@keyframes lamp-wait { from { filter: brightness(1.1); } to { filter: brightness(.6); } }
+@keyframes key-back { 0% { transform: translateY(var(--t)); } 50% { transform: translateY(-1px); } 78% { transform: translateY(1.5px); } }
+@media (max-width: 809.98px) { .key { margin-top: 0; } .key .btn { height: 44px; margin-top: 0; font-size: 15px; } .key .btn::before { left: 15px; } }
+.key .btn { display: flex; align-items: center; justify-content: center; }
 
 /* ink reveal: hidden until revealed (script removes .pre) */
 .js .ink.pre { opacity: 0; }
@@ -904,7 +919,6 @@ body.about { background: var(--paper); }
   .vals .body-s { font-size: 13px; }
   .cta { padding: 110px 0 70px; }
   .cta h2 { font-size: 26px; margin-bottom: 22px; }
-  .btn { height: 44px; font-size: 13px; }
 }
 /* phone held sideways */
 @media (min-width: 810px) and (max-height: 500px) {
@@ -981,7 +995,7 @@ body.about { background: var(--paper); }
 
   <section class="cta col">
     <h2 class="ink" data-smear="7">Have an idea?<br>Let’s set it in motion.</h2>
-    <a class="btn" href="index.html">Leave a request</a>
+    <div class="key"><a class="btn" href="index.html" draggable="false">Leave a request</a></div>
   </section>
 </main>
 
@@ -993,6 +1007,13 @@ body.about { background: var(--paper); }
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* the key goes fully in, even on the quickest click or tap, then springs back (as on Contacts) */
+{ const k = document.querySelector('.key .btn'); let t0 = 0, t;
+  const back = () => { clearTimeout(t); if (k.classList.contains('is-in')) t = setTimeout(() => { k.classList.remove('is-in'); k.classList.add('is-back'); }, Math.max(0, 150 - (performance.now() - t0))); };
+  k.addEventListener('pointerdown', () => { clearTimeout(t); t0 = performance.now(); k.classList.remove('is-back'); k.classList.add('is-in'); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => k.addEventListener(e, back));
+  k.addEventListener('animationend', e => { if (e.animationName === 'key-back') k.classList.remove('is-back'); }); }
 
 /* Adhi's portrait */
 const PHOTO = 'adhi.webp';
@@ -1635,7 +1656,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const hot = t.closest && t.closest('a, button, label.field, [role=button]');
     cur.classList.toggle('is-text', !!text);
     cur.classList.toggle('is-hot', !!hot && !text);
-    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.submit')));
+    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.key')));
     cur.classList.add('is-visible');
     if (!craf) craf = requestAnimationFrame(follow);
   }, { passive: true });
