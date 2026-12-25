@@ -387,6 +387,7 @@ function size() {
   G.r = phone() ? 24 : Math.max(46, colW * 0.14);
   G.top = phone() ? G.ye + 22 : Math.max(G.ye + 6, tabsY + Math.max(100, colW * 0.26));
   G.cut = H * 0.122 + (phone() ? 38 : 42);   // the cards end here, under the menu
+  if (phone()) { tilt.x = tilt.y = tilt.tx = tilt.ty = 0; frameEl.style.removeProperty('--ry'); frameEl.style.removeProperty('--rx'); }
   fitRows();
   if (gl) gl.viewport(0, 0, cv.width, cv.height);
   scroll = target = Math.round(target / (PITCH || 1)) * PITCH;
@@ -549,7 +550,8 @@ function stepTilt(kf) {
   frameEl.style.setProperty('--ry', (-2.7 * tilt.x).toFixed(3) + 'deg'); frameEl.style.setProperty('--rx', (-3.6 + 2.5 * tilt.y).toFixed(3) + 'deg');
 }
 if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tilt.tx = e.clientX / W * 2 - 1; tilt.ty = e.clientY / H * 2 - 1; if (gmixTarget === 0 && !isOpen()) kick(); }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; if (phone()) { tilt.tx = tilt.ty = 0; } else { const lim = v => Math.max(-1, Math.min(1, v)); tilt.tx = lim(e.clientX / W * 2 - 1); tilt.ty = lim(e.clientY / H * 2 - 1); }   // phones: always straight
+    if (gmixTarget === 0 && !isOpen()) kick(); }, { passive: true });
   document.documentElement.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; kick(); });
 }
 
@@ -590,9 +592,14 @@ function spread() {
   if (s !== sp) { sp = s; frameEl.style.setProperty('--sp', s + 'px'); }
 }
 const kick = () => { if (noGl) return; if (raf === -1) again = true; else if (!raf) raf = requestAnimationFrame(loop); };
+// arriving from Home by scrolling: what is left of that same scroll must not push the cards on; a pause ends it
+let hush = 0;
+{ const a0 = window.__shellActivate; if (a0) window.__shellActivate = () => { a0(); hush = performance.now() + 1500; }; }
 addEventListener('wheel', e => {
   if (isOpen()) return;
   e.preventDefault(); if (tr) return;
+  if (ez !== 1) return;
+  if (hush) { const n = performance.now(); if (n < hush) { hush = Math.max(hush, n + 320); return; } hush = 0; }
   if (inGrid()) {
     gTarget = Math.max(0, Math.min(gMax(), gTarget + e.deltaY * (e.deltaMode === 1 ? 32 : 1)));
     kick(); hoverAt(lastPX, lastPY); return;
