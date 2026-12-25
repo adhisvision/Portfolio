@@ -833,30 +833,35 @@ body:not(.about) { padding-top: 48px; }
 html.pt-embed #stipple, html.pt-leave #stipple, html.pt-arrive:not(.pt-arrive-links) #stipple { opacity: 1; }
 .things { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(-90px 0 0 0);   /* open at the top, cut at the bottom line */
   filter: drop-shadow(0 3px 3px rgba(40, 28, 16, .3)) drop-shadow(14px 16px 16px rgba(40, 28, 16, .34)); }   /* lit from the left, standing in front of the page */
-/* old stop-motion film: about 11 hand-made steps a second; it hops up, rocks and settles, while its colour comes in like a Polaroid developing */
-.things img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translate(-50%, 125%); transform-origin: 50% 100%; filter: sepia(.2) contrast(1.05); }
-.things img.is-up { transform: translate(-50%, var(--rest, 0%)); animation: thing-up 1s step-end both; }
+/* old stop-motion film: about 11 hand-made steps a second; it hops up, wiggles and comes to rest a little tilted, while its colour comes in like a Polaroid developing */
+.things img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translate(-50%, 130%); transform-origin: 50% 100%; filter: sepia(.2) contrast(1.05); }
+.things img.is-up { transform: translate(-50%, var(--rest, 0%)) rotate(var(--tilt, 0deg)); animation: thing-up 1.35s step-end both; }
 .things img.is-out { animation: thing-down .36s step-end both; }
 html.pt-leave .things img.is-out { animation-duration: .26s; }
 @keyframes thing-up {
-  0% { transform: translate(-50%, calc(var(--rest, 0%) + 125%)) rotate(-9deg); filter: sepia(1) contrast(0.7) brightness(1.28); }
-  10% { transform: translate(-50%, calc(var(--rest, 0%) + 97%)) rotate(-8deg); filter: sepia(1) contrast(0.72) brightness(1.26); }
-  20% { transform: translate(-50%, calc(var(--rest, 0%) + 63%)) rotate(-6deg); filter: sepia(1) contrast(0.74) brightness(1.24); }
-  30% { transform: translate(-50%, calc(var(--rest, 0%) + 31%)) rotate(-3deg); filter: sepia(0.96) contrast(0.78) brightness(1.2); }
-  40% { transform: translate(-50%, calc(var(--rest, 0%) + 8%)) rotate(1.2deg); filter: sepia(0.9) contrast(0.82) brightness(1.17); }
-  50% { transform: translate(-50%, calc(var(--rest, 0%) + -5%)) rotate(3deg); filter: sepia(0.82) contrast(0.86) brightness(1.13); }
-  60% { transform: translate(-50%, calc(var(--rest, 0%) + -3.5%)) rotate(2deg); filter: sepia(0.7) contrast(0.9) brightness(1.1); }
-  70% { transform: translate(-50%, calc(var(--rest, 0%) + 1.2%)) rotate(-1.3deg); filter: sepia(0.56) contrast(0.94) brightness(1.07); }
-  80% { transform: translate(-50%, calc(var(--rest, 0%) + 0.6%)) rotate(-0.8deg); filter: sepia(0.42) contrast(0.98) brightness(1.04); }
-  90% { transform: translate(-50%, calc(var(--rest, 0%) + -0.4%)) rotate(0.5deg); filter: sepia(0.3) contrast(1.02) brightness(1.02); }
-  100% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(0deg); filter: sepia(0.2) contrast(1.05) brightness(1); }
+  0% { transform: translate(-50%, calc(var(--rest, 0%) + 130%)) rotate(calc(var(--tilt, 0deg) + -6deg)); filter: sepia(1.00) contrast(0.70) brightness(1.28); }
+  7% { transform: translate(-50%, calc(var(--rest, 0%) + 100%)) rotate(calc(var(--tilt, 0deg) + -6deg)); filter: sepia(1.00) contrast(0.72) brightness(1.26); }
+  14% { transform: translate(-50%, calc(var(--rest, 0%) + 66%)) rotate(calc(var(--tilt, 0deg) + -4deg)); filter: sepia(0.99) contrast(0.75) brightness(1.24); }
+  21% { transform: translate(-50%, calc(var(--rest, 0%) + 34%)) rotate(calc(var(--tilt, 0deg) + -1deg)); filter: sepia(0.95) contrast(0.77) brightness(1.22); }
+  28% { transform: translate(-50%, calc(var(--rest, 0%) + 10%)) rotate(calc(var(--tilt, 0deg) + 3deg)); filter: sepia(0.90) contrast(0.80) brightness(1.19); }
+  35% { transform: translate(-50%, calc(var(--rest, 0%) + -5%)) rotate(calc(var(--tilt, 0deg) + 8deg)); filter: sepia(0.84) contrast(0.82) brightness(1.17); }
+  42% { transform: translate(-50%, calc(var(--rest, 0%) + -6%)) rotate(calc(var(--tilt, 0deg) + 10deg)); filter: sepia(0.78) contrast(0.85) brightness(1.15); }
+  49% { transform: translate(-50%, calc(var(--rest, 0%) + -2%)) rotate(calc(var(--tilt, 0deg) + 3deg)); filter: sepia(0.72) contrast(0.87) brightness(1.13); }
+  56% { transform: translate(-50%, calc(var(--rest, 0%) + 1%)) rotate(calc(var(--tilt, 0deg) + -7deg)); filter: sepia(0.65) contrast(0.90) brightness(1.11); }
+  63% { transform: translate(-50%, calc(var(--rest, 0%) + 1.5%)) rotate(calc(var(--tilt, 0deg) + -9deg)); filter: sepia(0.58) contrast(0.92) brightness(1.09); }
+  70% { transform: translate(-50%, calc(var(--rest, 0%) + 0.6%)) rotate(calc(var(--tilt, 0deg) + -2deg)); filter: sepia(0.51) contrast(0.94) brightness(1.06); }
+  77% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(calc(var(--tilt, 0deg) + 5deg)); filter: sepia(0.44) contrast(0.97) brightness(1.04); }
+  84% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(calc(var(--tilt, 0deg) + 6deg)); filter: sepia(0.37) contrast(0.99) brightness(1.02); }
+  91% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(calc(var(--tilt, 0deg) + -3deg)); filter: sepia(0.30) contrast(1.02) brightness(1.00); }
+  96% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(calc(var(--tilt, 0deg) + -1.5deg)); filter: sepia(0.24) contrast(1.04) brightness(1.00); }
+  100% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(calc(var(--tilt, 0deg) + 0deg)); filter: sepia(0.20) contrast(1.05) brightness(1.00); }
 }
 @keyframes thing-down {
-  0% { transform: translate(-50%, var(--rest, 0%)) rotate(1.5deg); }
-  25% { transform: translate(-50%, calc(var(--rest, 0%) + 16%)) rotate(3deg); }
-  50% { transform: translate(-50%, calc(var(--rest, 0%) + 44%)) rotate(5deg); }
-  75% { transform: translate(-50%, 90%) rotate(6deg); }
-  100% { transform: translate(-50%, 125%) rotate(6deg); }
+  0% { transform: translate(-50%, calc(var(--rest, 0%) - 3%)) rotate(calc(var(--tilt, 0deg) - 3deg)); }
+  25% { transform: translate(-50%, calc(var(--rest, 0%) + 14%)) rotate(calc(var(--tilt, 0deg) + 2deg)); }
+  50% { transform: translate(-50%, calc(var(--rest, 0%) + 44%)) rotate(calc(var(--tilt, 0deg) + 5deg)); }
+  75% { transform: translate(-50%, 92%) rotate(calc(var(--tilt, 0deg) + 7deg)); }
+  100% { transform: translate(-50%, 130%) rotate(var(--tilt, 0deg)); }
 }
 /* the film itself: a warm light, two scratches and some dust pass through the box as the object changes */
 .film { position: absolute; inset: -14% -8%; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
@@ -865,15 +870,15 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
     radial-gradient(circle at 12% 30%, rgba(60, 38, 18, .7) 0 1.4px, transparent 2px), radial-gradient(circle at 34% 78%, rgba(60, 38, 18, .6) 0 1px, transparent 1.6px),
     radial-gradient(circle at 66% 22%, rgba(60, 38, 18, .7) 0 1.6px, transparent 2.2px), radial-gradient(circle at 88% 64%, rgba(60, 38, 18, .6) 0 1.1px, transparent 1.7px),
     radial-gradient(ellipse at 50% 60%, rgba(196, 140, 70, .1) 20%, rgba(120, 74, 30, .42) 100%); }
-.film.is-on { animation: film 1s step-end; }
+.film.is-on { animation: film 1.35s step-end; }
 @keyframes film {   /* the light only ever fades (no strong flicker: easy on sensitive eyes); the scratches and dust are what jump */
   0% { opacity: .7; transform: none; } 9% { opacity: .66; transform: translateX(3%); } 18% { opacity: .62; transform: translate(-5%, 6%) scaleX(1.12); } 27% { opacity: .56; transform: scaleX(-1); }
   36% { opacity: .5; transform: translate(4%, -5%) scaleX(1.12); } 48% { opacity: .42; transform: scale(-1.1, -1); } 60% { opacity: .33; transform: translateX(-3%) scaleX(1.08); } 74% { opacity: .22; transform: scaleX(-1); } 88% { opacity: .1; transform: none; } 100% { opacity: 0; }
 }
-.t-phone { height: 164%; margin-left: 5.4%; --rest: 29%; }   /* the cord hangs out of the bottom of the box */
-.t-instagram { height: 115%; }
-.t-linkedin { height: 108%; --rest: -5%; }
-.t-email { height: 122%; --rest: 6%; }
+.t-phone { height: 166%; margin-left: 2%; --rest: 29%; --tilt: 9deg; }   /* the cord hangs out of the bottom of the box */
+.t-instagram { height: 121%; --rest: 5%; --tilt: -7deg; }
+.t-linkedin { height: 114%; --rest: 5%; --tilt: 7deg; }
+.t-email { height: 122%; --rest: 10%; --tilt: -5deg; }
 /* the active link is red, the others dark */
 .social a, .social a:hover, .social a:focus-visible { color: #1f1a16; text-shadow: 0 0 14px rgba(178, 52, 31, 0); transition-duration: .3s; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
