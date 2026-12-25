@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my319w3w">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my31kp60">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -880,26 +880,26 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 .social a, .social a:hover, .social a:focus-visible { color: #1f1a16; text-shadow: 0 0 14px rgba(178, 52, 31, 0); transition-duration: .3s; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
 @media (prefers-reduced-motion: reduce) { .things img { visibility: hidden; } .things img.is-up { visibility: visible; } }
-/* ---------- the button: a push-button from an old radio / computer. A thick ivory key in a dark slot, with a small lamp:
+/* ---------- the button: a push-button from an old radio / computer. A thick orange-red key in a dark slot, with a small lamp:
    hovering takes up the slack and warms the lamp; a click pushes it all the way in, and it springs back ---------- */
 .key { --t: 10px; margin-top: 0; padding: 7px 7px 8px; border-radius: 9px; background: linear-gradient(#0f0c0a, #2b241e); 
   box-shadow: inset 0 3px 7px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(255, 240, 210, .12), 0 1px 0 rgba(255, 250, 236, .6), 0 -1px 0 rgba(60, 46, 30, .25); }
-.key .submit { position: relative; display: block; height: 78px; margin: 0 0 var(--t); border-radius: 5px; color: #2b231b; letter-spacing: 0; opacity: 1; text-shadow: 0 1px 0 rgba(255, 250, 235, .75);
-  background: linear-gradient(90deg, rgba(90, 68, 38, .2), rgba(90, 68, 38, 0) 3% 97%, rgba(90, 68, 38, .22)), linear-gradient(#cfc19f, #e4d9bd 16%, #ebe2ca 55%, #dccfaf);   /* slightly dished, a little yellowed */
-  box-shadow: inset 0 1px 0 rgba(255, 252, 240, .85), inset 0 -2px 3px rgba(110, 86, 52, .35), 0 var(--t) 0 #8f7e5c, 0 calc(var(--t) + 1px) 0 #5f5139, 0 calc(var(--t) + 5px) 9px rgba(0, 0, 0, .7);
+.key .submit { position: relative; display: block; height: 78px; margin: 0 0 var(--t); border-radius: 5px; color: #fffaf0; letter-spacing: 0; opacity: 1; text-shadow: 0 -1px 0 rgba(60, 14, 0, .6);
+  background: linear-gradient(90deg, rgba(50, 12, 0, .25), rgba(50, 12, 0, 0) 3% 97%, rgba(50, 12, 0, .27)), linear-gradient(#9e3719, #b5401e 16%, #bc4c28 55%, #b5401e 80%, #9e3719);   /* slightly dished; the client's orange-red */
+  box-shadow: inset 0 1px 0 rgba(255, 196, 150, .6), inset 0 -2px 3px rgba(60, 14, 0, .4), 0 var(--t) 0 #752610, 0 calc(var(--t) + 1px) 0 #471709, 0 calc(var(--t) + 5px) 9px rgba(0, 0, 0, .7);
   transition: transform .13s ease-out, box-shadow .13s ease-out; touch-action: manipulation; }
 /* the lamp */
-.key .submit::before { content: ""; position: absolute; left: 26px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #a8604c 0 10%, #5d2218 45%, #351009);
-  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 250, 235, .55), inset 0 -1px 2px rgba(0, 0, 0, .5); }
+.key .submit::before { content: ""; position: absolute; left: 26px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #b79a63 0 10%, #5e4a26 45%, #2e2311);
+  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 200, 155, .5), inset 0 -1px 2px rgba(0, 0, 0, .5); }
 /* the grip lines */
-.key .submit::after { content: ""; position: absolute; right: 24px; top: 26%; bottom: 26%; width: 23px; background: repeating-linear-gradient(90deg, rgba(74, 57, 34, .5) 0 2px, rgba(255, 251, 238, .85) 2px 3px, transparent 3px 7px); }
-.key .submit:hover:not(:disabled), .key .submit:active:not(:disabled), .key .submit:disabled { background: linear-gradient(90deg, rgba(90, 68, 38, .2), rgba(90, 68, 38, 0) 3% 97%, rgba(90, 68, 38, .22)), linear-gradient(#cfc19f, #e4d9bd 16%, #ebe2ca 55%, #dccfaf); }
+.key .submit::after { content: ""; position: absolute; right: 24px; top: 26%; bottom: 26%; width: 23px; background: repeating-linear-gradient(90deg, rgba(56, 14, 0, .6) 0 2px, rgba(255, 190, 140, .55) 2px 3px, transparent 3px 7px); }
+.key .submit:hover:not(:disabled), .key .submit:active:not(:disabled), .key .submit:disabled { background: linear-gradient(90deg, rgba(50, 12, 0, .25), rgba(50, 12, 0, 0) 3% 97%, rgba(50, 12, 0, .27)), linear-gradient(#9e3719, #b5401e 16%, #bc4c28 55%, #b5401e 80%, #9e3719); }
 .key .submit:hover:not(:disabled) { --d: 3px; transform: translateY(3px);
-  box-shadow: inset 0 1px 0 rgba(255, 252, 240, .85), inset 0 -2px 3px rgba(110, 86, 52, .35), 0 calc(var(--t) - 3px) 0 #8f7e5c, 0 calc(var(--t) - 2px) 0 #5f5139, 0 calc(var(--t) + 1px) 7px rgba(0, 0, 0, .7); }
-.key .submit:hover::before, .key .submit:focus-visible::before, .key .submit.is-in::before, .key .submit:disabled::before { background: radial-gradient(circle at 40% 36%, #fff0c4 0 14%, #ff9a4a 38%, #d8361a 78%);
-  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 250, 235, .55), 0 0 12px 4px rgba(255, 106, 40, .6), 0 0 34px 12px rgba(255, 120, 50, .28); animation: lamp .42s step-end; }
+  box-shadow: inset 0 1px 0 rgba(255, 196, 150, .6), inset 0 -2px 3px rgba(60, 14, 0, .4), 0 calc(var(--t) - 3px) 0 #752610, 0 calc(var(--t) - 2px) 0 #471709, 0 calc(var(--t) + 1px) 7px rgba(0, 0, 0, .7); }
+.key .submit:hover::before, .key .submit:focus-visible::before, .key .submit.is-in::before, .key .submit:disabled::before { background: radial-gradient(circle at 40% 36%, #fffdf0 0 16%, #ffe79a 42%, #ffb73d 80%);
+  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 200, 155, .5), 0 0 12px 4px rgba(255, 214, 120, .65), 0 0 36px 13px rgba(255, 196, 90, .32); animation: lamp .42s step-end; }
 .key .submit.is-in:not(.x), .key .submit:active:not(:disabled), .key .submit:disabled { transform: translateY(var(--t)); transition-duration: .05s; cursor: pointer;
-  box-shadow: inset 0 3px 6px rgba(70, 52, 28, .45), inset 0 -1px 2px rgba(110, 86, 52, .3), 0 0 0 #8f7e5c, 0 1px 0 #5f5139, 0 1px 2px rgba(0, 0, 0, .8); }
+  box-shadow: inset 0 3px 6px rgba(50, 12, 0, .55), inset 0 -1px 2px rgba(60, 14, 0, .35), 0 0 0 #752610, 0 1px 0 #471709, 0 1px 2px rgba(0, 0, 0, .8); }
 .key .submit:disabled { cursor: progress; }
 .key .submit:disabled::before { animation: lamp-wait 1.4s ease-in-out infinite alternate; }
 .key .submit.is-back { animation: key-back .34s cubic-bezier(.3, .7, .4, 1); }
@@ -912,10 +912,10 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
   .key .submit::before { left: 17px; width: 10px; height: 10px; margin-top: -5px; } .key .submit::after { right: 14px; width: 16px; }
 }
 </style>
-<link rel="stylesheet" href="shared.css?v=my319w3w">
-<link rel="stylesheet" href="transitions.css?v=my319w3w">
-<script src="transitions.js?v=my319w3w"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my319w3w">
+<link rel="stylesheet" href="shared.css?v=my31kp60">
+<link rel="stylesheet" href="transitions.css?v=my31kp60">
+<script src="transitions.js?v=my31kp60"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my31kp60">
 </head>
 <body>
 <header class="topbar">
@@ -972,8 +972,8 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my319w3w"></script>
-<script src="vendor/gsap.min.js?v=my319w3w"></script>
+<script src="tv.js?v=my31kp60"></script>
+<script src="vendor/gsap.min.js?v=my31kp60"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1294,7 +1294,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const hot = t.closest && t.closest('a, button, label.field, [role=button]');
     cur.classList.toggle('is-text', !!text);
     cur.classList.toggle('is-hot', !!hot && !text);
-    cur.classList.toggle('on-dark', false);   // the button is light now, so the ink cursor shows on it
+    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.key')));   // a light cursor on the orange-red button
     cur.classList.add('is-visible');
     if (!craf) craf = requestAnimationFrame(follow);
   }, { passive: true });
@@ -1436,7 +1436,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my319w3w"></script>
-<script src="smooth.js?v=my319w3w"></script>
+<script src="vendor/lenis.min.js?v=my31kp60"></script>
+<script src="smooth.js?v=my31kp60"></script>
 </body>
 </html>
