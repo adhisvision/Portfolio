@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my38gdvw">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my38w8nr">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), paper panel for each project */
 :root {
@@ -72,7 +72,7 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
 /* project name under the frame */
-.caption { position: fixed; z-index: 5; left: 50%; top: calc(50% + var(--ch) / 2 + 74px); transform: translateX(-50%); text-align: center; white-space: nowrap; transition: opacity .5s ease; }
+.caption { position: fixed; z-index: 5; pointer-events: none; left: 50%; top: calc(50% + var(--ch) / 2 + 74px); transform: translateX(-50%); text-align: center; white-space: nowrap; transition: opacity .5s ease; }
 .caption b { display: block; font-family: var(--font-display); font-weight: 600; font-size: 23px; letter-spacing: -0.02em; color: var(--light); }
 .caption span { display: block; margin-top: 4px; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; color: rgba(246, 235, 211, .55); }
 .note { position: fixed; z-index: 5; left: 50%; bottom: 5.5vh; transform: translateX(-50%); font-size: 12px; font-weight: 500; color: rgba(246, 235, 211, .42); transition: opacity .5s ease; }
@@ -191,10 +191,10 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my38gdvw">
-<link rel="stylesheet" href="transitions.css?v=my38gdvw">
-<script src="transitions.js?v=my38gdvw"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my38gdvw">
+<link rel="stylesheet" href="shared.css?v=my38w8nr">
+<link rel="stylesheet" href="transitions.css?v=my38w8nr">
+<script src="transitions.js?v=my38w8nr"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my38w8nr">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -232,8 +232,8 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
   </div>
 </aside>
 
-<script src="tv.js?v=my38gdvw"></script>
-<script src="vendor/gsap.min.js?v=my38gdvw"></script>
+<script src="tv.js?v=my38w8nr"></script>
+<script src="vendor/gsap.min.js?v=my38w8nr"></script>
 <script>
 const PROJECTS = [{"slug": "zivy-promo", "title": "Zivy Promo Video", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.7778, "len": "0:53", "format": "Landscape · 16:9"}, {"slug": "celio-naruto", "title": "Celio × Naruto", "type": "Celio", "cat": "brand", "folder": "Celio", "client": "", "work": "", "sub1": "Celio", "sub2": "", "a": 0.5625, "len": "0:20", "format": "Vertical reel · 9:16"}, {"slug": "bfc-the-boys", "title": "BFC Match Day — The Boys", "type": "Sports · BFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · BFC", "sub2": "", "a": 0.5625, "len": "0:15", "format": "Vertical reel · 9:16"}, {"slug": "colorshine", "title": "Colorshine — Built to Last", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 1.7778, "len": "0:42", "format": "Landscape · 16:9"}, {"slug": "mysore-dasara", "title": "CA Dasara Mysore", "type": "Motion Graphic Reels · Vox style", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels · Vox style", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "mario-hiring", "title": "Mario Hiring", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.0, "len": "0:53", "format": "Square · 1:1"}, {"slug": "dabl-edcon", "title": "Dabl EDCON Recap", "type": "Dabl", "cat": "dabl", "folder": "Dabl", "client": "", "work": "", "sub1": "Dabl", "sub2": "", "a": 1.7778, "len": "0:35", "format": "Landscape · 16:9"}, {"slug": "king-of-kotha", "title": "King of Kotha Poster Animation", "type": "Sports · KBFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · KBFC", "sub2": "", "a": 0.5625, "len": "0:16", "format": "Vertical reel · 9:16"}, {"slug": "tdh-christmas", "title": "TDH Christmas", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 0.5625, "len": "0:46", "format": "Vertical reel · 9:16"}, {"slug": "white-gold-reel", "title": "White Gold New Reel", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:54", "format": "Vertical reel · 9:16"}, {"slug": "ganesh-chaturthi", "title": "ISH Ganesh Chaturthi", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:18", "format": "Vertical reel · 9:16"}, {"slug": "yrg-logo", "title": "YRG New Logo Animation", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "1:20", "format": "Landscape · 16:9"}, {"slug": "vijay-malik", "title": "Vijay Malik", "type": "Sports", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports", "sub2": "", "a": 0.5625, "len": "0:14", "format": "Vertical reel · 9:16"}, {"slug": "kalai-launch", "title": "Kalai Launching", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "core-leadership", "title": "Core Leadership", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:34", "format": "Vertical reel · 9:16"}, {"slug": "wg-comment-reel", "title": "WG Comment Reel", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:30", "format": "Vertical reel · 9:16"}, {"slug": "rcb-ooh", "title": "RCB", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-onam", "title": "WG Festive Ad — Onam", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:09", "format": "Vertical reel · 9:16"}, {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 0.8, "len": "0:06", "format": "Portrait · 4:5"}, {"slug": "kantara-ooh", "title": "Kantara", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-sale", "title": "WG Sale Ad", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "amudham-logo", "title": "Amudham Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}, {"slug": "bfc-ooh", "title": "BFC", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "rukmani", "title": "Rukmani Post", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "life-at-unico", "title": "Life @ Unico Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}];
 
@@ -735,10 +735,25 @@ function gridRect(j) {
   const r = Math.floor(j / G.cols), c = j % G.cols, totalW = G.cols * G.colW + (G.cols - 1) * G.gap;
   return { left: W / 2 - totalW / 2 + c * (G.colW + G.gap), top: G.top - gScroll + r * G.pitch, width: G.colW, height: G.colW / 1.6 };
 }
+/* a click on the empty room steps back: from the wall or the category grid to Home, from inside a category to the categories */
+const near = (el, x, y, pad) => { const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
+const goHome = () => { const a = document.querySelector('.topbar a[href*="home.html"]'); if (a) a.click(); };
 function clickAt(x, y) {
-  if (tr) return;
-  if (inGrid()) { const h = gridAt(x, y); if (h) openCell(h.j, h.rect); return; }
-  if (Math.abs(y - H / 2) > CH * 0.75) return;
+  if (tr || ez !== 1) return;
+  if (inGrid()) {
+    const h = gridAt(x, y); if (h) { openCell(h.j, h.rect); return; }
+    const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
+    const last = G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
+    if ((Math.abs(x - W / 2) < w && y > G.ye - G.r && y < last) || near($('.filters'), x, y, 28)) return;
+    if (cat) showCats(); else goHome();
+    return;
+  }
+  const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
+  if (Math.abs(y - H / 2) > half + 16) {
+    if (near($('.caption'), x, y, 14)) openCat(catAt(slotNow()));   // the name under the card opens it too
+    else if (!near($('.filters'), x, y, 28)) goHome();
+    return;
+  }
   const i = slotAtX(x); if (i === null) return;
   if (i === Math.round(target / PITCH) && Math.abs(scroll - target) < PITCH * 0.2) { scroll = target; draw(); openCat(catAt(i)); }
   else { target = i * PITCH; kick(); }
@@ -962,7 +977,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my38gdvw"></script>
-<script src="smooth.js?v=my38gdvw"></script>
+<script src="vendor/lenis.min.js?v=my38w8nr"></script>
+<script src="smooth.js?v=my38w8nr"></script>
 </body>
 </html>
