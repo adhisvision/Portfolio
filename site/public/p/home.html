@@ -7,8 +7,8 @@
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
-<link rel="preload" as="image" href="home-room.webp">
-<link rel="preload" as="image" href="home-room-mask.png">
+<link rel="preload" as="image" href="home-red.webp">
+<link rel="preload" as="image" href="home-red-mask.png">
 <link rel="preload" as="script" href="vendor/gsap.min.js">
 <link rel="preload" as="script" href="vendor/three.min.js">
 <style>
@@ -836,12 +836,12 @@ body:not(.about) { padding-top: 0; }
      The hover shows grey static where it passes over the person. Leave it '' if you have none.
    words: the big glowing line, four parts: left word, small joining word, middle word, right word. */
 window.HOME = {
-  image: 'home-room.webp',
-  person: 'home-room-mask.png',
-  focusY: .56,
-  fit: .88,           // wide screens: how much of the photo's height always stays in view (head to both shoes)
-  focusX: .453,        // which part stays in view on phones (0 = left edge, 1 = right edge)
-  face: [.547, .285],
+  image: 'home-red.webp',
+  person: 'home-red-mask.png',
+  focusY: .5,
+  fit: .88,           // wide screens: how much of the photo's height always stays in view (head to shoe)
+  focusX: .56,         // which part stays in view on phones (0 = left edge, 1 = right edge)
+  face: [.554, .282],
   aboutImage: '',   // optional: a second photo of the same room that the move to About blends into   // the same room, his About look: the move to About blends into it as it flies in   // where his face is in the photo (0..1 across, 0..1 down): the move to About flies into it   // where he sits, top to bottom (0..1): wide screens keep this in the middle
   name: 'Adhithyan Sivakumar',
   words: ['Web', '&', 'motion', 'Designer'],
@@ -899,7 +899,7 @@ window.HOME = {
 
 
   // ---------- Three.js: the photo plane and the dust ----------
-  const img = new Image(); img.src = H0.image || 'home-room.webp';
+  const img = new Image(); img.src = H0.image || 'home-red.webp';
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   const cam = new THREE.Camera(), scene = new THREE.Scene();
