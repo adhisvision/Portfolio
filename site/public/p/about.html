@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About — Adhithyan Sivakumar</title>
+<meta name="claude:search" content="An about page for a 2D and motion animator's portfolio. A fixed portrait is split down the middle, colour photo on the left and ink-dot drawing on the right, and the cursor paints ink dots over the photo. Large red headings, rolling numbers, services, industries and values reveal like soaking ink as you scroll, ending with a request button.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
+<link rel="preload" as="image" href="adhi.webp">
+<link rel="preload" as="script" href="vendor/gsap.min.js">
+<link rel="preload" as="script" href="vendor/three.min.js">
+<style>
+/* VOICE: quiet studio note, warm and tactile
+   IDEA: a printed contact card under a camera lens
+   PICTURE: stippled ink portrait that reacts to the cursor
+   COLOUR and TYPE: paper beige, ink brown, signal red; Outfit + Manrope
+   LAYOUT: one centred 920px column, framed boxes with corner crosses */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root {
+  --paper: #d8ccb2;
+  --ink: #342d26;
+  --ink-muted: rgba(52, 45, 38, 0.62);
+  --line: rgba(52, 45, 38, 0.28);
+  --red: #b2341f;
+  --button: #211c18;
+  --button-text: #e9dfc9;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-display: "Outfit", system-ui, sans-serif;
+  --content: 920px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--red);
+  color: var(--paper);
+}
+
+/* ---------- Page chrome ---------- */
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  box-shadow:
+    inset 0 0 160px 30px rgba(40, 30, 18, 0.55),
+    inset 0 0 40px 6px rgba(40, 30, 18, 0.35);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 26px 24px 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  position: relative;
+  z-index: 3;
+}
+
+.topbar a {
+  text-decoration: none;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.topbar a:hover,
+.topbar a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.topbar nav {
+  display: flex;
+  gap: 6px;
+}
+
+.main {
+  width: 100%;
+  max-width: calc(var(--content) + 48px);
+  margin: 0 auto;
+  padding: 72px 24px 40px;
+}
+
+/* ---------- Meta row ---------- */
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.clock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+}
+
+/* ---------- Framed boxes with corner crosses ---------- */
+
+.framed {
+  position: relative;
+  border: 1px solid var(--line);
+}
+
+.cross {
+  position: absolute;
+  width: 13px;
+  height: 13px;
+  pointer-events: none;
+}
+
+.cross::before,
+.cross::after {
+  content: "";
+  position: absolute;
+  background: var(--ink);
+}
+
+.cross::before {
+  left: 6px;
+  top: 0;
+  width: 1px;
+  height: 13px;
+}
+
+.cross::after {
+  top: 6px;
+  left: 0;
+  width: 13px;
+  height: 1px;
+}
+
+.cross.tl { left: -7px; top: -7px; }
+.cross.tr { right: -7px; top: -7px; }
+.cross.bl { left: -7px; bottom: -7px; }
+.cross.br { right: -7px; bottom: -7px; }
+
+.portrait {
+  height: 240px;
+}
+
+.portrait-inner {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* ---------- Social words ---------- */
+
+.social {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0 0;
+  margin: 0;
+  list-style: none;
+}
+
+.social a {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--red);
+  text-decoration: none;
+  text-shadow: 0 0 14px rgba(178, 52, 31, 0.45);
+  transition: color 0.45s ease, text-shadow 0.45s ease;
+  display: inline-block;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  color: #1f1a16;
+  text-shadow: 0 0 14px rgba(178, 52, 31, 0);
+  transition-duration: 0.2s;
+  outline: none;
+}
+
+/* ---------- Form ---------- */
+
+.form {
+  padding-top: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 0.2s ease;
+}
+
+.field:focus-within {
+  border-color: var(--ink);
+}
+
+.field.name {
+  flex: 1;
+}
+
+.field.reply {
+  flex: 2;
+  gap: 14px;
+}
+
+.field-label {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 22px;
+  background: var(--line);
+  flex-shrink: 0;
+}
+
+.input-wrap {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.input {
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  caret-color: var(--red);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+/* Cycling placeholder */
+
+.cycling {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--ink-muted);
+  transition: opacity 0.18s ease;
+}
+
+.cycling.hidden {
+  opacity: 0;
+}
+
+.cycling span {
+  display: inline-block;
+  white-space: pre;
+}
+
+@keyframes cpIn {
+  from { opacity: 0; filter: blur(6px); transform: translateY(1px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+
+@keyframes cpOut {
+  from { opacity: 1; filter: blur(0); }
+  to { opacity: 0; filter: blur(6px); }
+}
+
+/* Message box */
+
+.message {
+  margin-top: 24px;
+  background: rgba(255, 250, 238, 0.12);
+  min-height: 210px;
+  display: flex;
+  flex-direction: column;
+}
+
+.message-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.message-label {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+}
+
+.textarea {
+  flex: 1;
+  width: 100%;
+  appearance: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  resize: none;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  caret-color: var(--red);
+  min-height: 170px;
+  padding: 0 0 22px;
+}
+
+.rec-buttons {
+  display: flex;
+  gap: 24px;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.rec-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 5px 12px;
+  margin: -5px -12px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.rec-btn:hover,
+.rec-btn:focus-visible {
+  color: var(--ink);
+  background: rgba(52, 45, 38, 0.08);
+  outline: none;
+}
+
+.rec-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.rec-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Recorder panel */
+
+.recorder {
+  margin: 0 24px 22px;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recorder-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rec-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.levels {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 28px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.levels span {
+  flex: 1;
+  background: var(--ink);
+  border-radius: 1px;
+  min-height: 2px;
+  transition: height 0.08s linear;
+}
+
+.text-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  padding: 0;
+}
+
+.text-btn:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+.video-preview {
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #1c1814;
+  border-radius: 2px;
+  display: block;
+}
+
+.audio-preview {
+  width: 100%;
+  max-width: 420px;
+}
+
+.consent a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.consent a:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+.hint,
+.consent,
+.form-error {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.form-error {
+  color: var(--red);
+}
+
+.submit {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  height: 84px;
+  background: var(--button);
+  color: var(--button-text);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(33, 28, 24, 0.25), 0 6px 16px rgba(33, 28, 24, 0.12);
+  transition: background-color 0.25s ease, opacity 0.2s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--red);
+}
+
+.submit:active:not(:disabled) {
+  background: #3b1d16;
+  transition-duration: 0.08s;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.submit.error {
+  background: var(--red);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 72px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.footer a {
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.footer a:hover {
+  color: var(--red);
+  text-decoration-color: var(--red);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- Tablet ---------- */
+
+@media (max-width: 1199.98px) {
+  .main { padding-top: 64px; }
+  .portrait { height: 200px; }
+  .social a { font-size: 44px; }
+  .form { padding-top: 96px; }
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 809.98px) {
+  .topbar {
+    flex-direction: column;
+    gap: 6px;
+    padding: 22px 20px 0;
+  }
+  .main { padding: 48px 20px 32px; }
+  .portrait { height: 150px; }
+  .social {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding-top: 20px;
+  }
+  .social a { font-size: 52px; }
+  .form { padding-top: 64px; }
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .field-label { font-size: 18px; }
+  .message-head {
+    flex-direction: column-reverse;
+    padding: 18px 18px 0;
+    gap: 12px;
+  }
+  .rec-buttons { align-self: flex-end; }
+  .message-label { width: 100%; }
+  .textarea { min-height: 140px; }
+  .recorder { margin: 0 18px 18px; }
+  .submit { height: 68px; }
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding-top: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cycling span { animation: none !important; }
+  .rec-dot { animation: none; }
+}
+
+/* ---------- Privacy page ---------- */
+
+.privacy {
+  max-width: calc(680px + 48px);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.privacy h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 58px;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--red);
+  text-shadow: 0 0 14px rgba(178, 52, 31, 0.45);
+  margin: 0 0 40px;
+}
+
+.privacy a {
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+}
+
+.privacy a:hover {
+  color: var(--red);
+}
+
+.preview-note{font-size:14px;font-weight:500;color:var(--ink-muted);margin:0}
+.preview-note strong{color:var(--ink);font-weight:600}
+input[type=file]{display:none}
+.recorder[hidden]{display:none}
+/* custom cursor */
+.has-cur, .has-cur * { cursor: none; }
+.has-cur input, .has-cur textarea { cursor: text; }
+.cur { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .2s ease; }
+.cur.is-visible { opacity: 1; }
+.cur-cross, .cur-ring { position: fixed; left: 0; top: 0; will-change: transform; }
+.cur-cross::before, .cur-cross::after { content: ""; position: absolute; background: var(--ink); transition: background-color .2s ease, opacity .15s ease; }
+.cur-cross::before { left: -0.5px; top: -7px; width: 1px; height: 14px; }
+.cur-cross::after { top: -0.5px; left: -7px; width: 14px; height: 1px; }
+.cur-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--red); transform: scale(.2); opacity: 0; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, border-color .2s ease; }
+.cur.is-hot .cur-ring::before { transform: scale(1); opacity: 1; }
+.cur.is-hot.is-down .cur-ring::before { transform: scale(.75); }
+.cur.on-dark .cur-cross::before, .cur.on-dark .cur-cross::after { background: var(--button-text); }
+.cur.on-dark .cur-ring::before { border-color: var(--button-text); }
+.cur.is-text .cur-cross { opacity: 0; }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
+
+
+/* ---------- TV-screen frame (rounded dark corners + heavy edge vignette) ---------- */
+
+.vignette {
+  inset: 3px;
+  border-radius: 34px;
+  box-shadow:
+    0 0 0 60px #0d0b08,
+    inset 0 0 130px 36px rgba(30, 21, 12, 0.62),
+    inset 0 0 26px 6px rgba(18, 12, 7, 0.6);
+}
+
+/* ---------- Phone layout, matched to the reference ---------- */
+
+@media (max-width: 809.98px) {
+  .vignette {
+    inset: 2px;
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 60px #0d0b08,
+      inset 0 64px 38px -18px rgba(12, 9, 6, 0.94),
+      inset 0 -50px 36px -20px rgba(12, 9, 6, 0.85),
+      inset 0 0 70px 20px rgba(18, 12, 7, 0.78),
+      inset 0 0 16px 4px rgba(0, 0, 0, 0.6);
+  }
+  .topbar {
+    flex-direction: row;
+    gap: 0;
+    padding: 20px 20px 0;
+    font-size: 13px;
+    z-index: 60;
+  }
+  .topbar nav { gap: 4px; }
+  .topbar a { color: rgba(246, 235, 211, 0.72); }
+  .topbar > a:first-child, .topbar a[aria-current="page"] { color: #f6ebd3; }
+  .main { padding: 40px 20px 32px; }
+  .meta { font-size: 14px; }
+  .portrait { height: 116px; }
+  .social {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 0;
+    padding-top: 12px;
+  }
+  .social li:nth-child(even) { text-align: right; }
+  .social a { font-size: 32px; }
+  .form { padding-top: 44px; gap: 14px; }
+  .field { height: 54px; }
+  .field-label, .input, .cycling { font-size: 18px; }
+  .message { margin-top: 12px; min-height: 0; }
+  .message-head {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 18px 16px 0;
+    gap: 12px;
+  }
+  .message-label { width: auto; }
+  .textarea { font-size: 17px; min-height: 104px; }
+  .rec-buttons { align-self: flex-start; gap: 14px; padding-right: 0; }
+  .rec-btn { padding: 4px 6px; margin: -4px -6px; }
+  .rec-btn svg { width: 19px; height: 19px; }
+  .rec-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hint { font-size: 14px; }
+  .submit { height: 52px; font-size: 16px; }
+  .consent, .form-error { font-size: 12px; }
+}
+
+/* ---------- CRT TV frame (drawn by script) ---------- */
+.vignette { display: none; }
+.tv { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; image-rendering: auto; }
+
+/* ---------- Fixed menu, part of the TV ---------- */
+html { scroll-behavior: auto; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
+body:not(.about) { padding-top: 48px; }
+@media (max-width: 809.98px) { body:not(.about) { padding-top: 37px; } }
+</style>
+<style>
+/* ---------- About page ---------- */
+body.about { background: var(--paper); }
+.about .topbar { position: fixed; inset: 0 0 auto 0; z-index: 60; }
+.about .topbar > a:first-child { color: #f6ebd3; }   /* it sits on the dark photo */
+.about .topbar nav a[aria-current="page"] { color: var(--ink); }
+
+/* fixed split portrait */
+.stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; background: var(--paper); }
+.stage-color { position: absolute; inset: 0; background-size: cover; background-repeat: no-repeat; clip-path: inset(0 calc(100% - var(--split)) 0 0); }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage-smear-clip { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.stage-smear { position: absolute; inset: 0; background-repeat: no-repeat; opacity: 0; will-change: transform, opacity; }
+/* the portrait hangs slightly behind the screen: it tilts and drifts against the mouse like a 3D card */
+.stage-tilt { position: absolute; inset: 0; transform-origin: 50% 50%; transform: scale(1.045); will-change: transform; }
+:root { --split: 40.6vw; }
+
+.content { position: relative; z-index: 2; }
+.col { margin-left: 67vw; width: calc(33vw - 24px); }
+
+/* hero */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 110px 24px 80px 0; }
+.hero h1 {
+  font-family: var(--font-display); font-weight: 600; color: var(--red);
+  font-size: clamp(64px, 7.1vw, 140px); line-height: 0.98; letter-spacing: -0.045em;
+  text-align: right; margin: 0 0 56px; text-shadow: 0 0 18px rgba(178, 52, 31, 0.45);
+}
+.hero p { margin-left: 67vw; width: calc(33vw - 24px); max-width: 500px; }
+.lede { font-size: 17px; line-height: 1.38; letter-spacing: -0.02em; font-weight: 500; color: var(--ink); margin: 0; }
+
+/* sections */
+.sec { padding-top: 150px; }
+.sec-head { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 14px; font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 36px; }
+.idx { font-size: 12px; font-weight: 600; color: var(--red); display: block; margin-bottom: 6px; }
+.body-s { font-size: 13.5px; line-height: 1.32; font-weight: 500; letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+
+.numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 56px; }
+.num:nth-child(1) { grid-column: 2; }
+.num:nth-child(2) { grid-column: 1; }
+.num:nth-child(3) { grid-column: 3; }
+.figure { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: 72px; line-height: 1; letter-spacing: -0.04em; display: flex; align-items: flex-start; text-shadow: 0 0 14px rgba(178, 52, 31, 0.35); }
+.figure .plus { font-size: 0.62em; margin-left: 2px; }
+.digit { display: inline-block; height: 1em; overflow: hidden; }
+.digit > span { display: block; transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.digit > span > i { display: block; height: 1em; font-style: normal; }
+.num .body-s { margin-top: 10px; font-size: 12.5px; }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px 28px; }
+.grid2 h3, .vals h3 { font-family: var(--font-display); font-weight: 600; color: var(--red); letter-spacing: -0.035em; margin: 0 0 12px; text-shadow: 0 0 12px rgba(178, 52, 31, 0.3); }
+.grid2 h3 { font-size: 30px; line-height: 1.05; }
+
+.industries { font-family: var(--font-display); font-weight: 500; font-size: 30px; line-height: 1.24; letter-spacing: -0.03em; color: #1f1a16; margin: 0; }
+.industries .sl { color: var(--red); padding: 0 0.22em; }
+
+.vals { display: flex; flex-direction: column; gap: 52px; }
+.vals h3 { font-size: 42px; line-height: 1; }
+.vals .body-s { font-size: 14px; max-width: 470px; }
+
+.cta { padding: 200px 0 120px; }
+.cta h2 { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: 44px; line-height: 1; letter-spacing: -0.04em; margin: 0 0 40px; text-shadow: 0 0 14px rgba(178, 52, 31, 0.4); }
+.btn { display: flex; align-items: center; justify-content: center; height: 64px; max-width: 495px; background: var(--button); color: var(--button-text); text-decoration: none; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; border-radius: 2px; transition: background-color 0.25s ease; box-shadow: 0 1px 2px rgba(33,28,24,.25), 0 6px 16px rgba(33,28,24,.12); }
+.btn:hover { background: var(--red); }
+.btn:active { background: #3b1d16; transition-duration: 0.08s; }
+.sample { font-size: 11px; color: var(--ink-muted); margin: 10px 0 0; font-weight: 500; }
+
+/* ink reveal: hidden until revealed (script removes .pre) */
+.js .ink.pre { opacity: 0; }
+
+/* tablet */
+@media (max-width: 1199.98px) {
+  :root { --split: 34vw; }
+  .col, .hero p { margin-left: 50vw; width: calc(50vw - 24px); }
+}
+
+/* phone (matched to the reference's mobile recording): the opening screen is the full colour photo;
+   scrolling wipes it away from the bottom up, along the end of the hero, into the dotted face behind */
+@media (max-width: 809.98px) {
+  :root { --split: 0px; }
+  .stage-tilt { transform: none !important; }
+  .stage-color { z-index: 1; }   /* colour sits over the dots until it is wiped away */
+  .stage-color {   /* the photo has faded to paper before the paragraph starts, so the text stays readable */
+    clip-path: none; opacity: var(--color-o, 1);
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--hb, 100vh) - 110px), transparent var(--hb, 100vh));
+            mask-image: linear-gradient(to bottom, #000 calc(var(--hb, 100vh) - 110px), transparent var(--hb, 100vh));
+  }
+  .about .topbar { flex-direction: row; padding: 14px 16px 0; font-size: 10.5px; white-space: nowrap; gap: 10px; }
+  .about .topbar nav { gap: 4px; }
+  .about .topbar > a:first-child, .about .topbar nav a[aria-current="page"] { color: #f6ebd3; }
+  .about .topbar nav a { color: rgba(246, 235, 211, 0.72); }
+  .col, .hero p { margin-left: 14px; width: calc(100vw - 28px); }
+  .hero { min-height: 100svh; padding: 90px 14px 28px; justify-content: flex-end; }
+  .hero h1 { font-size: 37px; line-height: 0.98; text-align: right; margin: 0 2px 14px 0; }
+  .hero p { margin-left: 0; width: auto; }
+  .lede { font-size: 12px; line-height: 1.27; letter-spacing: -0.01em; color: #221d19; text-shadow: 0 0 6px rgba(226, 214, 190, 0.85), 0 0 14px rgba(226, 214, 190, 0.6); }
+  .sec { padding-top: 90px; }
+  .sec-head { font-size: 13px; font-weight: 400; color: var(--ink-muted); margin-bottom: 30px; }
+  .figure { font-size: 42px; }
+  .numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
+  .num:nth-child(1) { grid-column: 2 / span 2; }
+  .num:nth-child(2) { grid-column: 1 / span 2; }
+  .num:nth-child(3) { grid-column: 3; }
+  .num .body-s { font-size: 11.5px; margin-top: 6px; }
+  .body-s { font-size: 13px; line-height: 1.48; font-weight: 400; }
+  .grid2 { grid-template-columns: 1fr; gap: 44px; }
+  .grid2 h3 { font-size: 19.5px; margin: 6px 0 10px; }
+  .grid2 .body-s, .vals .body-s { max-width: 238px; }
+  .industries { font-size: 20px; }
+  .vals { gap: 34px; }
+  .vals h3 { font-size: 26px; margin-bottom: 8px; }
+  .vals .body-s { font-size: 13px; }
+  .cta { padding: 110px 0 70px; }
+  .cta h2 { font-size: 26px; margin-bottom: 22px; }
+  .btn { height: 44px; font-size: 13px; }
+}
+/* phone held sideways */
+@media (min-width: 810px) and (max-height: 500px) {
+  .hero { padding: 64px 24px 24px 0; }
+  .hero h1 { font-size: clamp(44px, 14vh, 64px); margin-bottom: 20px; }
+  .lede { font-size: 14px; }
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="shared.css">
+<link rel="stylesheet" href="transitions.css?v=1796901125">
+<script src="transitions.js?v=1796901125"></script>
+<link rel="stylesheet" href="vendor/lenis.css">
+</head>
+<body class="about">
+<div class="stage" aria-hidden="true">
+  <div class="stage-tilt">
+    <div class="stage-color" id="photoColor"></div>
+    <canvas id="stage"></canvas>
+  </div>
+</div>
+
+<header class="topbar">
+  <a href="home.html">Adhithyan Sivakumar</a>
+  <nav aria-label="Main"><a href="portfolio.html">Portfolio,</a><a href="about.html" aria-current="page">About,</a><a href="index.html">Contacts</a></nav>
+</header>
+
+<!-- Edit the text below to Adhi's own words. Numbers and industries are SAMPLES — replace them with real ones. -->
+<main class="content">
+  <section class="hero">
+    <h1 class="ink" data-smear="8">Turning ideas<br>into motion</h1>
+    <p class="lede ink">I’m a 2D and motion animator. Before I animate a single frame, I get to know the idea behind it: who it’s for and what it needs to say. Then I design, animate and polish every movement so people watch to the end and remember the point.</p>
+  </section>
+
+  <section class="sec col" aria-labelledby="h-num">
+    <div class="sec-head"><span id="h-num">Numbers</span><span>01</span></div>
+    <div class="numbers">
+      <div class="num"><div class="figure" data-count="40" data-plus>40+</div><p class="body-s ink">projects animated<br>and delivered</p></div>
+      <div class="num"><div class="figure" data-count="3">3</div><p class="body-s ink">roles in one person:<br>illustration, animation,<br>editing</p></div>
+      <div class="num"><div class="figure" data-count="5" data-plus>5+</div><p class="body-s ink">years in motion<br>design</p></div>
+    </div>
+    <p class="sample">Sample numbers — replace with Adhi’s real ones.</p>
+  </section>
+
+  <section class="sec col" aria-labelledby="h-do">
+    <div class="sec-head"><span id="h-do">What I do</span><span>02</span></div>
+    <div class="grid2">
+      <div><span class="idx">01</span><h3 class="ink" data-smear="6">2D animation</h3><p class="body-s ink">Character and frame-by-frame animation for explainers, ads and social posts. I start from the script, sketch the key moments, then bring them to life with timing that feels natural.</p></div>
+      <div><span class="idx">02</span><h3 class="ink" data-smear="6">Motion graphics</h3><p class="body-s ink">Logo reveals, titles, kinetic type and interface animation. Clean, purposeful motion that guides the eye to what matters and makes a brand feel alive.</p></div>
+      <div><span class="idx">03</span><h3 class="ink" data-smear="6">Storyboards &amp; style frames</h3><p class="body-s ink">Before anything moves, you see it: boards that map the story shot by shot, and style frames that set the look, so there are no surprises later.</p></div>
+      <div><span class="idx">04</span><h3 class="ink" data-smear="6">Edit &amp; sound</h3><p class="body-s ink">I edit, colour and add sound design and music, so the piece arrives finished and ready to publish, in every format you need.</p></div>
+    </div>
+  </section>
+
+  <section class="sec col" aria-labelledby="h-ind">
+    <div class="sec-head"><span id="h-ind">Made motion for</span><span>03</span></div>
+    <p class="industries ink" data-smear="5" id="industries"></p>
+    <p class="sample">Sample industries — replace with the ones Adhi has worked in.</p>
+  </section>
+
+  <section class="sec col" aria-labelledby="h-val">
+    <div class="sec-head"><span id="h-val">What matters to me</span><span>04</span></div>
+    <div class="vals">
+      <div><span class="idx">01</span><h3 class="ink" data-smear="7">Motion with a purpose</h3><p class="body-s ink">Every movement should help the message land. If an animation doesn’t make the idea clearer or more memorable, it doesn’t belong in the piece.</p></div>
+      <div><span class="idx">02</span><h3 class="ink" data-smear="7">Work I’m proud of</h3><p class="body-s ink">I’d rather make fewer things and make them well. Each project should be one I’m happy to put at the front of my reel.</p></div>
+      <div><span class="idx">03</span><h3 class="ink" data-smear="7">Always learning</h3><p class="body-s ink">New techniques and tools keep the work fresh. I keep experimenting, so every project gets a little more than the last.</p></div>
+    </div>
+  </section>
+
+  <section class="cta col">
+    <h2 class="ink" data-smear="7">Have an idea?<br>Let’s set it in motion.</h2>
+    <a class="btn" href="index.html">Leave a request</a>
+  </section>
+</main>
+
+<div class="vignette" aria-hidden="true"></div>
+
+<script src="tv.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/three.min.js"></script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Adhi's portrait */
+const PHOTO = 'adhi.webp';
+const TEXT_CLEAR = 85;   // phone: the photo has faded to paper this far above the hero's end, so the paragraph is readable
+const PHOTO_MASK = 'adhi-mask.png';   // white where he is: the dotted half shows only him (make a new one if the photo changes)
+/* Where the face is in the photo (0–1): its centre line and eye height. The page places that
+   centre line exactly on the colour/dots split and the eyes at EYES_AT of the screen height. */
+const FACE_X = 0.51, FACE_EYES_Y = 0.215, EYES_AT = 0.42, ZOOM = 1.25;
+
+/* ---------- Industries list (sample) ---------- */
+const INDUSTRIES = ['Education', 'Healthcare', 'Tech & apps', 'Fintech', 'Retail', 'Food & beverage', 'Real estate', 'Media & entertainment', 'Non-profits', 'Events', 'Travel', 'Fashion'];
+const ind = document.getElementById('industries');
+INDUSTRIES.forEach((name, i) => {
+  const item = document.createElement('span'); item.style.whiteSpace = 'nowrap';
+  item.textContent = name;
+  if (i < INDUSTRIES.length - 1) { const sl = document.createElement('span'); sl.className = 'sl'; sl.textContent = '/'; item.append(sl); }
+  ind.append(item, document.createTextNode(' '));
+});
+
+/* ---------- Split portrait ----------
+   Colour photo on the left, the same face as fine ink grain on the right.
+   The cursor paints a thick band of dark grain over the colour side that erodes away,
+   and darkens the grain on the dotted side in a soft trailing patch. */
+const colorEl = document.getElementById('photoColor');
+const tiltState = { x: 0, y: 0, s: 1.045 };   // current drift of the portrait layer, used to keep the brush under the cursor
+colorEl.style.backgroundImage = 'url("' + PHOTO + '")';
+const cv = document.getElementById('stage');
+let ctx = null;                         // 2D fallback only (no WebGL2)
+// The whole portrait is one Three.js shader: the colour photo, the live grain (computed fresh on the GPU every
+// frame: each speck's noise turns smoothly to a new random value; the pattern reshuffles in ~0.3 s, measured from
+// the reference recording), the ink brush trail, the black-and-white spread and the rectangle cut of the page move.
+// Animating any of it only changes a uniform, so nothing is copied or repainted.
+const GRAIN_RATE = 6.5;
+const light2d = document.createElement('canvas'), dark2d = document.createElement('canvas');   // static fallback
+const U = {
+  uPhoto: { value: null }, uPM: { value: null }, uHasPM: { value: 0 }, uMask: { value: null }, uRes: { value: [1, 1] }, uDpr: { value: 1 }, uImg: { value: [0, 0, 1, 1] },
+  uSplit: { value: 0 }, uT: { value: 0 }, uFade: { value: 0 }, uClip: { value: [-1e5, -1e5, 1e5, 1e5] },
+  uPhone: { value: 0 }, uSmooth: { value: 0 }, uStreak: { value: 0 }, uEye: { value: [0, 0, 1] }, uHB: { value: 1e5 }, uColorO: { value: 1 }, uDotsO: { value: 1 }, uMaskSize: { value: [1, 1] }, uBrush: { value: 0 }, uSpeck: { value: null }, uG: { value: [1, 1] },
+};
+window.__aboutU = U;
+let three = null, glReady = false, maskTex = null, maskData = null;
+if (window.THREE) try {
+  const renderer = new THREE.WebGLRenderer({ canvas: cv, alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  renderer.setClearColor(0x000000, 0);
+  const mat = new THREE.RawShaderMaterial({
+    glslVersion: THREE.GLSL3, uniforms: U, depthTest: false, depthWrite: false,
+    vertexShader: `in vec3 position; void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader: `precision highp float; precision highp int;
+uniform sampler2D uPhoto, uMask, uSpeck, uPM; uniform float uHasPM;
+uniform vec2 uRes, uMaskSize, uG; uniform vec4 uImg, uClip;
+uniform float uDpr, uSplit, uT, uFade, uPhone, uHB, uColorO, uDotsO, uBrush, uSmooth, uStreak;
+uniform vec3 uEye;   // eyes centre and eye distance, in layer CSS px
+out vec4 o;
+float sp(vec2 c){ ivec2 q = ivec2(clamp(c, vec2(0.), uG - 1.)); return texelFetch(uSpeck, ivec2(q.x, int(uG.y) - 1 - q.y), 0).r - .5; }
+void main(){
+  vec2 css = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;      // CSS px of the portrait layer, from the top
+  if (css.x < uClip.x || css.y < uClip.y || css.x > uClip.z || css.y > uClip.w) { o = vec4(0.); return; }
+  vec2 uv = (css - uImg.xy) / uImg.zw;
+  bool inImg = uv.x >= 0. && uv.y >= 0. && uv.x <= 1. && uv.y <= 1.;
+  vec3 photo = texture(uPhoto, clamp(uv, 0., 1.)).rgb;
+  float pmk = uHasPM > .5 ? texture(uPM, clamp(uv, 0., 1.)).r : 1.;   // only he becomes dots: the room behind stays plain paper
+  float l = inImg ? mix(1., dot(photo, vec3(.299, .587, .114)), pmk) : 1.;
+  float d = 1. - l;
+  float kL = clamp(d * 1.1 - .04, 0., 1.);
+  float kD = d < .06 ? 0. : clamp(.18 + d * 1.15, 0., 1.) * smoothstep(.06, .18, d);
+  if (uFade > .5) { float f = 1. - .92 * smoothstep(.54, .66, css.x / (uRes.x / uDpr)); kL *= f; kD *= f; }
+  vec2 g = floor(css);
+  float n = 0.;                             // 3x3 box of specks = the soft 2-3 px clusters
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) n += sp(g + vec2(float(i), float(j)));
+  n = clamp(.5 + (n / 9.) / (.0962 * 2.8), 0., 1.);
+  float vL = kL < .03 ? 0. : clamp(kL + (n - .5) * .62 * min(1., kL * 4.), 0., 1.);
+  float vD = kD < .03 ? 0. : clamp(kD + (n - .5) * .62 * min(1., kD * 4.), 0., 1.);
+  vec3 P = vec3(216., 204., 178.) / 255.;
+  vec3 gL = mix(P, vec3(118., 109., 97.) / 255., vL), gD = mix(P, vec3(96., 89., 80.) / 255., vD);
+  float a = uBrush > .5 ? texture(uMask, css * uDpr / uMaskSize).r : 0.;
+  vec3 col;
+  if (uPhone > .5) {                        // phone: faint dots, the colour photo over them down to its soft bottom edge
+    col = mix(P, gL, uDotsO);
+    float ca = (1. - smoothstep(uHB - 110., uHB, css.y)) * uColorO * (inImg ? 1. : 0.);
+    col = mix(col, photo, ca);
+  } else if (css.x < uSplit) col = mix(inImg ? photo : P, gD, a);          // colour side: the brush lays dark grain
+  else col = mix(gL, gD, 1. - (1. - a) * (1. - .85 * a));                // dotted side: the brush darkens the grain
+  if (uSmooth > 0. && (uPhone > .5 || css.x >= uSplit))                    // the page move: the dots smooth out into a plain grey photo
+    col = mix(col, mix(P, vec3(118., 109., 97.) / 255., clamp(kL * 1.05, 0., 1.)), uSmooth);
+  if (uStreak > 0.) {                       // the page move: the colour dragged off to the left as dark streaks
+    float x0 = uEye.x - 3.0 * uEye.z, x1 = uEye.x - 1.55 * uEye.z;
+    if (css.x > x0 && css.x < x1) {
+      float fr = (css.x - x0) / (x1 - x0);
+      vec3 sc = vec3(0.); float sl = 0.;
+      for (int r = -2; r <= 2; r++) {       // a few rows together: broad, soft bands rather than single lines
+        vec3 bc = vec3(1.); float bl = 1.;
+        for (int i = 0; i < 5; i++) {       // the darkest colour along the row at the face's left edge (hair, skin)
+          vec2 su = (vec2(uEye.x - (1.5 - .15 * float(i)) * uEye.z, css.y + float(r) * uEye.z * .025) - uImg.xy) / uImg.zw;
+          vec3 c = texture(uPhoto, clamp(su, 0., 1.)).rgb; float cl = dot(c, vec3(.299, .587, .114));
+          if (cl < bl) { bl = cl; bc = c; }
+        }
+        sc += bc / 5.; sl += bl / 5.;
+      }
+      float j = .85 + .3 * sin(css.y / uEye.z * 9.) * sin(css.y / uEye.z * 3.1 + 1.7);
+      float sa = clamp((1.15 - sl) * 1.9 * j - pow(fr, 1.3) * 1.6, 0., 1.) * uStreak;
+      col = mix(col, sc, sa);
+    }
+  }
+  o = vec4(col, 1.);
+}`,
+  });
+  // each speck's noise, once per CSS pixel, into a small texture (the main pass reads 9 of these per pixel)
+  const SU = { uT: U.uT, uG: U.uG };
+  const smat = new THREE.RawShaderMaterial({
+    glslVersion: THREE.GLSL3, uniforms: SU, depthTest: false, depthWrite: false,
+    vertexShader: `in vec3 position; void main(){ gl_Position = vec4(position.xy, 0., 1.); }`,
+    fragmentShader: `precision highp float; precision highp int;
+uniform float uT; uniform vec2 uG; out vec4 o;
+uint pcg(uvec3 v){ v = v * 1664525u + 1013904223u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y;
+  v ^= v >> 16u; v.x += v.y * v.z; v.y += v.z * v.x; v.z += v.x * v.y; return v.x; }
+float hf(uvec3 v){ return float(pcg(v) >> 8u) / 16777215.; }
+void main(){
+  vec2 c = vec2(floor(gl_FragCoord.x), uG.y - 1. - floor(gl_FragCoord.y));
+  uvec2 q = uvec2(c + 4096.);
+  float t = uT + hf(uvec3(q, 7777u)) * 4.;  // each speck on its own clock
+  float s = floor(t), w = t - s; uint si = uint(s);
+  float a = hf(uvec3(q, si)) - .5, b = hf(uvec3(q, si + 1u)) - .5;
+  float g = w * 1.5707963;
+  o = vec4(clamp(a * cos(g) + b * sin(g) + .5, 0., 1.), 0., 0., 1.);
+}`,
+  });
+  const sscene = new THREE.Scene(); sscene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), smat));
+  const srt = new THREE.WebGLRenderTarget(1, 1, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false });
+  U.uSpeck.value = srt.texture;
+  const scene = new THREE.Scene(), cam = new THREE.Camera();
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+  three = { renderer, scene, cam, sscene, srt };
+  colorEl.style.display = 'none';                                       // the shader draws the colour photo itself
+} catch (e) { console.warn('three', e); three = null; }
+function glDraw(now) {
+  if (!three) return;
+  if (!reduce) U.uT.value = (now / 1000 * GRAIN_RATE) % 65536;
+  three.renderer.setRenderTarget(three.srt); three.renderer.render(three.sscene, three.cam);
+  three.renderer.setRenderTarget(null); three.renderer.render(three.scene, three.cam);
+}
+let buildId = 0;
+const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
+const mask = document.createElement('canvas'), mctx = mask.getContext('2d');
+const img = new Image(); img.crossOrigin = 'anonymous';
+const BRUSH = 31;            // brush half-width in px (ribbon about 50 px wide)
+const HOLD = 1.1, FADE = 2.2; // seconds a stroke stays solid, then seconds to erode away
+let W = 0, H = 0, dpr = 1, field, dfield, noise, FW = 0, FH = 0, cell = 6, raf = 0, ready = false, last = null, splitDev = 0;
+function splitX() {
+  const v = getComputedStyle(document.documentElement).getPropertyValue('--split').trim();
+  if (v.endsWith('vw')) return innerWidth * parseFloat(v) / 100;
+  return parseFloat(v) || 0;
+}
+/* Soft clustered grain, measured from the reference: grey-beige specks that clump into
+   2–3 px clusters, low contrast on the paper. pix = RGBA of the photo at half size. */
+function smooth01(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
+function blurNoise(W, H, r) {
+  let a = new Float32Array(W * H);
+  for (let i = 0; i < a.length; i++) a[i] = Math.random();
+  const b = new Float32Array(W * H), n = 2 * r + 1;
+  for (let pass = 0; pass < 1; pass++) {
+    for (let y = 0; y < H; y++) {                       // horizontal
+      let s = 0; const o = y * W;
+      for (let x = -r; x <= r; x++) s += a[o + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) {
+        b[o + x] = s / n;
+        s += a[o + Math.min(W - 1, x + r + 1)] - a[o + Math.max(0, x - r)];
+      }
+    }
+    for (let x = 0; x < W; x++) {                       // vertical
+      let s = 0;
+      for (let y = -r; y <= r; y++) s += b[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) {
+        a[y * W + x] = s / n;
+        s += b[Math.min(H - 1, y + r + 1) * W + x] - b[Math.max(0, y - r) * W + x];
+      }
+    }
+  }
+  // stretch to 0..1 around the mean so the clusters have clear, soft shapes
+  let m = 0; for (let i = 0; i < a.length; i++) m += a[i]; m /= a.length;
+  let v = 0; for (let i = 0; i < a.length; i++) v += (a[i] - m) * (a[i] - m); const sd = Math.sqrt(v / a.length) || 1;
+  for (let i = 0; i < a.length; i++) { const z = 0.5 + (a[i] - m) / (sd * 2.8); a[i] = z < 0 ? 0 : z > 1 ? 1 : z; }
+  return a;
+}
+function makeGrain(canvas, W, H, pix, SW, SH, noise, tone, ink, fadeX) {
+  const t = canvas.getContext('2d');
+  const out = t.createImageData(W, H), o = out.data;
+  const P = [216, 204, 178];                          // paper
+  const sx = SW / W, sy = SH / H;
+  for (let y = 0; y < H; y++) {
+    const row = Math.min(SH - 1, (y * sy) | 0) * SW;
+    for (let x = 0; x < W; x++) {
+      const p = (row + Math.min(SW - 1, (x * sx) | 0)) * 4;
+      const al = pix[p + 3] / 255;
+      let l = (0.299 * pix[p] + 0.587 * pix[p + 1] + 0.114 * pix[p + 2]) / 255;
+      l = l * al + (1 - al);
+      let k = tone(1 - l);
+      if (fadeX) k *= fadeX(x / W);
+      const n = noise[y * W + x];
+      // the photo sets the grey level; the clustered noise mottles it into soft grain
+      let v = k < 0.03 ? 0 : k + (n - 0.5) * 0.62 * Math.min(1, k * 4);
+      v = v < 0 ? 0 : v > 1 ? 1 : v;
+      const i = (y * W + x) * 4;
+      o[i] = P[0] + (ink[0] - P[0]) * v; o[i + 1] = P[1] + (ink[1] - P[1]) * v; o[i + 2] = P[2] + (ink[2] - P[2]) * v; o[i + 3] = 255;
+    }
+  }
+  t.putImageData(out, 0, 0);
+}
+
+function build() {
+  if (!img.naturalWidth) return;
+  dpr = Math.min(1.5, devicePixelRatio || 1);
+  W = Math.round(innerWidth * dpr); H = Math.round(innerHeight * dpr);
+  const GW = Math.round(innerWidth), GH = Math.round(innerHeight);   // grain at screen-pixel scale
+  if (three) { three.renderer.setPixelRatio(dpr); three.renderer.setSize(innerWidth, innerHeight, false); } else { if (!ctx) ctx = cv.getContext('2d'); cv.width = W; cv.height = H; }
+  tmp.width = W; tmp.height = H;
+  // scale to cover with some zoom, face centre on the split, eyes at EYES_AT
+  const vw = innerWidth, vh = innerHeight, split = splitX() || vw * 0.5;
+  const phone = vw < 810;   // phone: the face fills the screen, as on the reference
+  const sc = Math.max(vw / img.naturalWidth, vh / img.naturalHeight) * (phone ? 2.05 : ZOOM);
+  const cw = img.naturalWidth * sc, ch = img.naturalHeight * sc;
+  let cx = split - FACE_X * cw, cy = vh * (phone ? 0.4 : EYES_AT) - FACE_EYES_Y * ch;
+  cx = Math.min(0, Math.max(vw - cw, cx)); cy = Math.min(0, Math.max(vh - ch, cy));
+  window.__aboutMap = { cx, cy, sc };   // photo position, used by the morph into the Contacts portrait
+  colorEl.style.backgroundSize = cw + 'px ' + ch + 'px';
+  colorEl.style.backgroundPosition = cx + 'px ' + cy + 'px';
+  const SW = Math.ceil(W / 2), SH = Math.ceil(H / 2);
+  let pix = null;
+  if (!three) {      // fallback only: the photo's pixels for the still grain
+    const sm = document.createElement('canvas'); sm.width = SW; sm.height = SH;
+    const sx = sm.getContext('2d', { willReadFrequently: true });
+    sx.drawImage(img, cx * dpr / 2, cy * dpr / 2, cw * dpr / 2, ch * dpr / 2);
+    try { pix = sx.getImageData(0, 0, SW, SH).data; } catch (e) { return; }
+  }
+  const c01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
+  const textFade = innerWidth >= 810 ? (u => 1 - 0.92 * smooth01((u - 0.54) / 0.12)) : null;   // keep the text column almost clean
+  if (three) {   // upload the photo once; the shader does the rest every frame
+    if (!window.__pmLoad && PHOTO_MASK) { window.__pmLoad = 1; const mi = new Image(); mi.onload = () => { const mt = new THREE.Texture(mi); mt.flipY = false; mt.colorSpace = THREE.NoColorSpace; mt.minFilter = mt.magFilter = THREE.LinearFilter; mt.generateMipmaps = false; mt.needsUpdate = true; U.uPM.value = mt; U.uHasPM.value = 1; if (three && !raf) glDraw(performance.now()); }; mi.src = PHOTO_MASK; }
+    if (!U.uPhoto.value) { const t = new THREE.Texture(img); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true; U.uPhoto.value = t; }
+    three.srt.setSize(GW, GH); U.uG.value = [GW, GH];
+    U.uRes.value = [W, H]; U.uDpr.value = dpr; U.uImg.value = [cx, cy, cw, ch];
+    U.uEye.value = [cx + window.__face.ex * sc, cy + window.__face.ey * sc, window.__face.ed * sc];
+    U.uSplit.value = splitX(); U.uFade.value = textFade ? 1 : 0; U.uPhone.value = phone ? 1 : 0;
+    U.uDotsO.value = phone ? 0.34 : 1; U.uHB.value = innerHeight - (phone ? TEXT_CLEAR : 0);
+    glDraw(performance.now()); glReady = true;
+  } else {        // no WebGL2: one still grain, the colour photo as a CSS layer
+    for (const c of [light2d, dark2d]) { c.width = GW; c.height = GH; }
+    const nz = blurNoise(GW, GH, 1);
+    makeGrain(light2d, GW, GH, pix, SW, SH, nz, d => c01(d * 1.1 - 0.04), [118, 109, 97], textFade);
+    makeGrain(dark2d, GW, GH, pix, SW, SH, nz, d => d < 0.06 ? 0 : c01(0.18 + d * 1.15) * smooth01((d - 0.06) / 0.12), [96, 89, 80], textFade);
+    light2d.getContext('2d').clearRect(0, 0, Math.floor(splitX()), GH);
+  }
+  // the grain shows only on the right of the split; the left stays colour until brushed
+  splitDev = split * dpr;
+  cell = 3 * dpr; FW = Math.ceil(W / cell); FH = Math.ceil(H / cell);
+  field = new Float32Array(FW * FH); dfield = new Float32Array(FW * FH); noise = new Float32Array(FW * FH);
+  for (let i = 0; i < noise.length; i++) noise[i] = Math.random();
+  for (let gy = 1; gy < FH - 1; gy++) for (let gx = 1; gx < FW - 1; gx++) {          // small bites along the tear
+    const i = gy * FW + gx; noise[i] = noise[i] * 0.55 + (noise[i - 1] + noise[i + 1] + noise[i - FW] + noise[i + FW]) * 0.1125;
+  }
+  mask.width = FW; mask.height = FH;
+  ready = true; render();
+  if (window.__ptArriveFrom === 'contact' && !window.__ptArrived && !window.__ptEmbed) { window.__ptArrived = true; arriveFromContact(); }
+}
+let brushLive = false;   // the brush ribbon only costs work while one is on screen
+function render() {
+  if (!ready) return;
+  if (!three) {                                   // fallback: still grain, no brush
+    ctx.clearRect(0, 0, W, H); ctx.drawImage(light2d, 0, 0, W, H); return;
+  }
+  if (brushLive) {
+    if (!maskTex || maskTex.image.width !== FW || maskTex.image.height !== FH) {
+      maskData = new Uint8Array(FW * FH);
+      maskTex = new THREE.DataTexture(maskData, FW, FH, THREE.RedFormat, THREE.UnsignedByteType);
+      maskTex.minFilter = maskTex.magFilter = THREE.LinearFilter; maskTex.flipY = false;
+      U.uMask.value = maskTex; U.uMaskSize.value = [FW * cell, FH * cell];
+    }
+    let any = false;
+    for (let gy = 0; gy < FH; gy++) for (let gx = 0; gx < FW; gx++) {
+      const i = gy * FW + gx, f = field[i];
+      let a = 0;
+      if (f >= 0.01) {
+        if ((gx + 0.5) * cell < splitDev) a = f > 0.42 + (noise[i] - 0.5) * 0.3 ? 1 : 0;   // colour side: ribbon with torn, ragged edges
+        else if (f >= 0.05) a = smooth01((f - 0.12) / 0.3);                                  // dotted side: softer edges
+      }
+      maskData[i] = a * 255; if (a) any = true;
+    }
+    maskTex.needsUpdate = true;
+    U.uBrush.value = any ? 1 : 0;
+    if (!any) brushLive = false;
+  }
+  glDraw(performance.now());
+}
+function splatInto(fld, x, y, amt, radius, cap) {
+  const R = radius * dpr, r2 = R * R / 2, cx = x * dpr, cy = y * dpr;
+  const x0 = Math.max(0, Math.floor((cx - R * 1.4) / cell)), x1 = Math.min(FW - 1, Math.ceil((cx + R * 1.4) / cell));
+  const y0 = Math.max(0, Math.floor((cy - R * 1.4) / cell)), y1 = Math.min(FH - 1, Math.ceil((cy + R * 1.4) / cell));
+  for (let gy = y0; gy <= y1; gy++) for (let gx = x0; gx <= x1; gx++) {
+    const dx = (gx + .5) * cell - cx, dy = (gy + .5) * cell - cy, i = gy * FW + gx;
+    const v = fld[i] + Math.exp(-(dx * dx + dy * dy) / r2) * amt; fld[i] = v > cap ? cap : v;
+  }
+}
+function splat(x, y, amt) {
+  brushLive = true;
+  splatInto(field, x, y, amt, BRUSH, 1.8);
+  splatInto(dfield, x, y, amt * 0.55, 80, 1);
+}
+let lastT = 0;
+function loop(t) {
+  const dt = lastT ? Math.min(0.05, (t - lastT) / 1000) : 1 / 60; lastT = t;
+  // strokes hold at full strength for a moment, then erode
+  const k = Math.pow(0.12, dt / FADE);
+  let max = 0;
+  const kd = Math.pow(0.05, dt / 1.6);
+  for (let i = 0; i < field.length; i++) {
+    let f = field[i];
+    if (f > 0) { f = f > 1.6 ? f - dt * (0.4 / HOLD) : f * k; if (f < 0.005) f = 0; field[i] = f; if (f > max) max = f; }
+    let g = dfield[i];
+    if (g > 0) { g *= kd; if (g < 0.005) g = 0; dfield[i] = g; if (g > max) max = g; }
+  }
+  render();
+  if (max > 0.005) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; render(); }
+}
+addEventListener('pointermove', e => {
+  if (!ready || reduce || e.pointerType === 'touch') return;
+  // the portrait layer is drifted and scaled, so paint where the cursor lands on the photo
+  const x = innerWidth / 2 + (e.clientX - innerWidth / 2 - tiltState.x) / tiltState.s;
+  const y = innerHeight / 2 + (e.clientY - innerHeight / 2 - tiltState.y) / tiltState.s;
+  if (last) {
+    const d = Math.hypot(x - last.x, y - last.y), steps = Math.min(60, Math.ceil(d / 4));
+    for (let i = 1; i <= steps; i++) splat(last.x + (x - last.x) * i / steps, last.y + (y - last.y) * i / steps, 0.16);
+  } else splat(x, y, 0.5);
+  last = { x, y };
+  if (!raf) raf = requestAnimationFrame(loop);
+}, { passive: true });
+document.addEventListener('pointerleave', () => { last = null; });
+(function live() {   // redraw the grain every frame (paused when the tab is hidden or the portrait is scrolled away)
+  const tick = now => {
+    requestAnimationFrame(tick);
+    if (!ready || !three || document.hidden || (window.__ptEmbed && !window.__ptShown) || (scrollY > innerHeight * 1.2 && innerWidth >= 810)) return;
+    glDraw(now);
+    if (!raf) render();
+  };
+  requestAnimationFrame(tick);
+})();
+(function tilt() {   // 3D drift: eased, opposite to the mouse, holds where it settles; mouse devices only
+  if (reduce || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const el = document.querySelector('.stage-tilt');
+  let tx = 0, ty = 0, cx = 0, cy = 0, run = 0;   // target / current mouse offset from centre, -1..1
+  const apply = () => {
+    if (window.__ptFreeze) return;
+    const X = -cx * 10, Y = -cy * 16;
+    tiltState.x = X; tiltState.y = Y;
+    el.style.transform = `perspective(1400px) translate3d(${X.toFixed(2)}px, ${Y.toFixed(2)}px, 0) rotateX(${(cy * 2.4).toFixed(3)}deg) rotateY(${(-cx * 1.8).toFixed(3)}deg) rotateZ(${(cx * 0.35).toFixed(3)}deg) scale(${tiltState.s})`;
+  };
+  const step = () => {
+    cx += (tx - cx) * 0.055; cy += (ty - cy) * 0.055; apply();
+    run = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.0004 ? requestAnimationFrame(step) : 0;
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    tx = Math.max(-1, Math.min(1, e.clientX / innerWidth * 2 - 1));
+    ty = Math.max(-1, Math.min(1, e.clientY / innerHeight * 2 - 1));
+    if (!run) run = requestAnimationFrame(step);
+  }, { passive: true });
+})();
+(function phoneWipe() {   // phone: the colour photo ends with a soft edge at the bottom of the hero and pales as it leaves
+  const hero = document.querySelector('.hero');
+  let q = 0;
+  const upd = () => {
+    q = 0;
+    if (innerWidth >= 810) { U.uHB.value = 1e5; U.uColorO.value = 1; colorEl.style.removeProperty('--hb'); colorEl.style.removeProperty('--color-o'); return; }
+    const b = hero.getBoundingClientRect().bottom, p = Math.min(1, Math.max(0, 1 - b / innerHeight));
+    colorEl.style.setProperty('--hb', Math.max(0, b - TEXT_CLEAR) + 'px'); U.uHB.value = Math.max(0, b - TEXT_CLEAR);
+    colorEl.style.setProperty('--color-o', (1 - 0.45 * p).toFixed(3)); U.uColorO.value = 1 - 0.45 * p;
+    if (window.__ptFreeze !== true && three && !raf) glDraw(performance.now());
+  };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(upd); }, { passive: true });
+  addEventListener('resize', upd); upd();
+})();
+/* ---------- About -> Contacts, measured from the reference recording (30 fps):
+   the text blobs away in ~0.12 s, then the whole portrait shrinks and slides into the exact spot of the
+   Contacts eyes strip (~0.5 s): the frame closes in to the face and then to the eyes band, the colour half
+   smears sideways into streaks and fades, the dotted face stays. Then the page changes underneath. ---------- */
+window.__face = null;
+const EYES_CROP = { x: 188, y: 306, w: 1120, h: 290 };   // where adhi-eyes.webp sits inside adhi.webp (measured)
+window.__face = { ex: EYES_CROP.x + 0.47 * EYES_CROP.w, ey: EYES_CROP.y + EYES_CROP.h / 2, ed: 0.166 * EYES_CROP.w };   // eyes centre and eye distance in the photo
+let contactBox = null;
+function measureContact() {   // lay the Contacts page out invisibly at this window size and read where its portrait is
+  const f = document.createElement('iframe');
+  f.setAttribute('aria-hidden', 'true'); f.tabIndex = -1;
+  Object.assign(f.style, { position: 'fixed', left: '-300vw', top: '0', width: innerWidth + 'px', height: innerHeight + 'px', border: '0', visibility: 'hidden', pointerEvents: 'none' });
+  f.src = 'index.html?measure=1';
+  f.onload = () => setTimeout(() => {
+    try {
+      const d = f.contentDocument, el = d.getElementById('portrait'), st = d.getElementById('stipple');
+      const r = el.getBoundingClientRect();
+      const m = st ? new DOMMatrixReadOnly(f.contentWindow.getComputedStyle(st).transform) : null;
+      contactBox = { L: r.left, T: r.top, W: r.width, H: r.height, s: m && m.a > 0 ? m.a : 1, vw: innerWidth, vh: innerHeight };
+    } catch (e) {}
+    f.remove();
+  }, 600);
+  document.body.appendChild(f);
+}
+window.__setContactBox = b => { contactBox = b; };
+if (!new URLSearchParams(location.search).has('measure') && !new URLSearchParams(location.search).has('embed') && !('onpagereveal' in window)) {
+  setTimeout(measureContact, 1500);
+  let mt; addEventListener('resize', () => { clearTimeout(mt); contactBox = null; mt = setTimeout(measureContact, 800); });
+}
+const smearF = (() => {
+  const n = 'http://www.w3.org/2000/svg', sv = document.createElementNS(n, 'svg');
+  sv.setAttribute('width', '0'); sv.setAttribute('height', '0'); sv.style.position = 'absolute';
+  sv.innerHTML = '<filter id="ptsmear" x="-60%" y="0" width="160%" height="100%"><feGaussianBlur stdDeviation="0 0"/><feOffset dx="0"/></filter>';
+  document.body.appendChild(sv);
+  return sv.querySelector('filter');
+})();
+window.__ptSmooth = (on, d) => { return;   // the dots stay as they are (no flat grey swap)
+  if (!three) return; if (window.gsap) gsap.to(U.uSmooth, { value: on ? 1 : 0, duration: d || 0.18, ease: 'power1.out' }); else U.uSmooth.value = on ? 1 : 0; };
+window.__morphToContact = (opt = {}) => new Promise(done => {
+  const map = window.__aboutMap, box = opt.box || contactBox, rev = !!opt.reverse;
+  if (!map || !box || Math.abs(box.vw - innerWidth) > 2 || Math.abs(box.vh - innerHeight) > 2 || scrollY > innerHeight * 0.5) return done(false);
+  window.__ptFreeze = true;
+  field.fill(0); dfield.fill(0); brushLive = false;   // drop the brush trail: drawing it costs a full frame, and it would be in the wrong place
+  const stage = document.querySelector('.stage'), tilt = document.querySelector('.stage-tilt');
+  const vw = innerWidth, vh = innerHeight;
+  const st = vw < 810 ? 1 : tiltState.s, tx = vw < 810 ? 0 : tiltState.x, ty = vw < 810 ? 0 : tiltState.y;
+  // photo pixel u -> screen now: A + u * B ; in the Contacts strip: A2 + u * B2 (cover of the eyes crop, with its slight zoom)
+  const B = map.sc * st;
+  const Ax = vw / 2 + tx + (map.cx - vw / 2) * st, Ay = vh / 2 + ty + (map.cy - vh / 2) * st;
+  const B2 = Math.max(box.W / EYES_CROP.w, box.H / EYES_CROP.h) * box.s;
+  const A2x = box.L + box.W / 2 - (EYES_CROP.x + EYES_CROP.w / 2) * B2, A2y = box.T + box.H / 2 - (EYES_CROP.y + EYES_CROP.h / 2) * B2;
+  const k = B2 / B;
+  // in the tilt layer's own coordinates (origin 0 0): p -> T + S p
+  const S0 = st, T0x = vw / 2 + tx - vw / 2 * st, T0y = vh / 2 + ty - vh / 2 * st;
+  const S1 = k * st, T1x = k * T0x + (A2x - k * Ax), T1y = k * T0y + (A2y - k * Ay);
+  // the frame closes from the full screen to a face-sized box, then to the strip
+  const faceW = box.W * 0.62, faceH = box.H * 2.4, fcx = box.L + box.W / 2, fcy = box.T + box.H * 0.62;
+  const blur = smearF.querySelector('feGaussianBlur'), off = smearF.querySelector('feOffset');
+  const phone = vw < 810;
+  const split0 = splitX();
+  const FW = EYES_CROP.w * 0.62, FH = EYES_CROP.h * 2.4, FX = EYES_CROP.x + EYES_CROP.w / 2, FY = EYES_CROP.y + EYES_CROP.h * 0.62;   // the face, in photo px
+  if (!three) return done(false);
+  if (phone && window.gsap) gsap.to(U.uDotsO, { value: 1, duration: 0.35, ease: 'power1.out' }); else U.uDotsO.value = 1;   // the strip needs the dots full
+  // the rectangle cut, given on screen, is applied in the portrait layer's own coordinates
+  const clipTo = (L, T, R, B, Tx, Ty, S) => { U.uClip.value = [(L - Tx) / S, (T - Ty) / S, (R - Tx) / S, (B - Ty) / S]; };
+  tilt.style.transformOrigin = '0 0';
+  const ease = t => 1 - Math.pow(1 - t, 4);   // GSAP power4.out: a quick start and a long soft settle, as in the reference
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const dur = (phone ? 1100 : (rev ? 900 : 700)) * (window.__ptSlow || 1), t0 = performance.now();
+  let viaG = false;
+  window.__lenis && window.__lenis.stop();
+  const step = now => {
+    const tt = window.__ptP != null ? window.__ptP : Math.min(1, (now - t0) / dur), p = rev ? 1 - tt : tt, e = ease(p);   // __ptP: test hook to hold a frame; rev plays it backwards
+    // the dots sweep across the colour half in the first part, so the whole face ends up dotted like the strip
+    if (phone) {
+      const sp = split0 * (1 - Math.min(1, p / 0.45));
+      U.uSplit.value = sp;
+      return phoneStep(now, p, tt);
+    }
+    /* About -> Contacts, frame by frame from the reference recording (Contacts -> About plays it backwards):
+       (A) the picture is cut to a box and the colour/grey edge moves a little left;
+       (B) a smaller box: the face all grey, the colour left behind on its left as dark streaks;
+       (C) the streaks thin out and go; (D) the box shrinks fast into the Contacts strip. */
+    const seg = (x0, x1) => Math.min(1, Math.max(0, (p - x0) / (x1 - x0)));
+    const A = ease(seg(0, 0.14)), Bm = ease(seg(0.14, 0.22)), D = ease(seg(0.4, 0.86));
+    const Fc = window.__face, eu = map.cx + Fc.ex * map.sc, ev = map.cy + Fc.ey * map.sc;   // eyes in layer coords
+    // (B): the face at ~70 %, eyes a little up and right; (D): from there into the strip
+    const Sm = S0 * 0.68, Tmx = T0x + S0 * eu + vw * 0.04 - Sm * eu, Tmy = T0y + S0 * ev - vh * 0.08 - Sm * ev;
+    const Sa = lerp(S0, Sm, Bm), Tax = lerp(T0x, Tmx, Bm), Tay = lerp(T0y, Tmy, Bm);
+    const S = lerp(Sa, S1, D), Tx = lerp(Tax, T1x, D), Ty = lerp(Tay, T1y, D);
+    tilt.style.setProperty('transform', `translate(${Tx}px, ${Ty}px) scale(${S})`, 'important');
+    const pad = 1 - ease(seg(0.3, 0.44));                      // room on the face's left for the streaks
+    const sx = u => Tx + S * (map.cx + u * map.sc), sy = v => Ty + S * (map.cy + v * map.sc);
+    const f = { L: sx(Fc.ex - (1.5 + 1.5 * pad) * Fc.ed), R: sx(Fc.ex + 1.6 * Fc.ed), T: sy(Fc.ey - 1.45 * Fc.ed), B: sy(Fc.ey + 1.65 * Fc.ed) };
+    const big = { L: vw * 0.05, R: vw, T: vh * 0.08, B: vh * 0.92 };
+    const c0 = { L: lerp(0, big.L, A), R: vw, T: lerp(0, big.T, A), B: lerp(vh, big.B, A) };
+    const c1 = { L: lerp(c0.L, f.L, Bm), R: lerp(c0.R, f.R, Bm), T: lerp(c0.T, f.T, Bm), B: lerp(c0.B, f.B, Bm) };
+    const L = lerp(c1.L, box.L, D), R = lerp(c1.R, box.L + box.W, D), T = lerp(c1.T, box.T, D), Bo = lerp(c1.B, box.T + box.H, D);
+    const sp = Bm > 0 ? lerp(split0 - 0.25 * Fc.ed * map.sc * A, -12, Bm) : split0 - 0.25 * Fc.ed * map.sc * A;
+    U.uSplit.value = sp;
+    U.uStreak.value = Bm * (1 - ease(seg(0.3, 0.44)));
+    U.uSmooth.value = 0;                                      // the face keeps its live dots through the whole move
+    clipTo(L, T, R, Bo, Tx, Ty, S);
+    if (!viaG) { if (tt < 1 || window.__ptP != null) requestAnimationFrame(step); else done(true); }
+  };
+  /* phone, from the reference's phone recording (20 fps): the picture's bottom edge rises up the screen,
+     then the picture shrinks toward the top strip while the colour turns into dots from the bottom up */
+  const phoneStep = (now, p, tt) => {
+    const a = ease(Math.min(1, p / 0.5));                    // bottom edge rises
+    const g = ease(Math.max(0, (p - 0.3) / 0.7));            // shrink + slide into the strip
+    const S = lerp(S0, S1, g), Tx = lerp(T0x, T1x, g), Ty = lerp(T0y, T1y, g);
+    tilt.style.setProperty('transform', `translate(${Tx}px, ${Ty}px) scale(${S})`, 'important');
+    const mid = { L: 0, R: vw, T: 0, B: lerp(vh, vh * 0.6, a) };
+    const L = lerp(mid.L, box.L, g), R = lerp(mid.R, box.L + box.W, g), T = lerp(mid.T, box.T, g), Bo = lerp(mid.B, box.T + box.H, g);
+    clipTo(L, T, R, Bo, Tx, Ty, S);
+    // colour -> dots, a soft line sweeping from the box's bottom to its top (in the layer's own coordinates)
+    const w = ease(Math.min(1, Math.max(0, (p - 0.3) / 0.5)));
+    const lineY = lerp(Bo + 60, T - 20, w);
+    U.uHB.value = (lineY - Ty) / S;
+    if (!viaG) { if (tt < 1 || window.__ptP != null) requestAnimationFrame(step); else done(true); }
+  };
+  if (window.gsap && window.__ptP == null) {        // one GSAP tween drives every frame of the move
+    viaG = true;
+    const o = { t: 0 };
+    gsap.to(o, { t: 1, duration: dur / 1000, ease: 'none', onUpdate: () => step(t0 + o.t * dur), onComplete: () => { step(t0 + dur); done(true); } });
+  } else requestAnimationFrame(step);
+});
+/* Contacts -> About (the reference plays the same move backwards): the eyes strip grows back to the full
+   portrait, the colour slides in from the left as streaks and settles, then the heading inks in */
+window.__ptEnter = box => { window.__ptBox = box; window.__ptArrived = true; window.__ptShown = true; arriveFromContact(); };
+function arriveFromContact() {
+  const finish = () => {
+    document.documentElement.classList.remove('pt-from-contact');
+    if (window.__ptAfterMorph) { const f = window.__ptAfterMorph; window.__ptAfterMorph = null; setTimeout(f, 60); }
+  };
+  window.__morphToContact({ box: window.__ptBox, reverse: true }).then(ok => { window.__restoreMorph(); finish(); });
+  requestAnimationFrame(() => document.documentElement.classList.remove('pt-from-contact'));
+}
+window.__restoreMorph = () => {
+  window.__ptFreeze = false;
+  const stage = document.querySelector('.stage'), tilt = document.querySelector('.stage-tilt');
+  stage.style.clipPath = ''; tilt.style.removeProperty('transform'); tilt.style.transformOrigin = '';
+  window.__lenis && window.__lenis.start();
+  U.uClip.value = [-1e5, -1e5, 1e5, 1e5]; U.uSplit.value = splitX(); U.uSmooth.value = 0; U.uStreak.value = 0; U.uDotsO.value = innerWidth < 810 ? 0.34 : 1;
+  if (innerWidth < 810) { const hb = document.querySelector('.hero').getBoundingClientRect().bottom; U.uHB.value = Math.max(0, hb - TEXT_CLEAR); }
+  glDraw(performance.now());
+};
+img.onload = build; img.src = PHOTO;
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
+
+/* ---------- Text reveal: soft blur that sharpens into crisp text (no dots) ---------- */
+const svgNS = 'http://www.w3.org/2000/svg';
+const defs = document.createElementNS(svgNS, 'svg');
+defs.setAttribute('width', '0'); defs.setAttribute('height', '0'); defs.style.position = 'absolute';
+document.body.appendChild(defs);
+let fid = 0;
+function makeFilter() {
+  const id = 'ink' + (fid++);
+  const f = document.createElementNS(svgNS, 'filter');
+  f.setAttribute('id', id); f.setAttribute('x', '-8%'); f.setAttribute('y', '-40%'); f.setAttribute('width', '116%'); f.setAttribute('height', '180%');
+  f.innerHTML =
+    '<feGaussianBlur in="SourceGraphic" stdDeviation="6 1.5" result="b"/>' +
+    '<feComponentTransfer in="b"><feFuncA type="linear" slope="1" intercept="0"/></feComponentTransfer>';
+  defs.appendChild(f);
+  return f;
+}
+// phone (from the reference's mobile recording): text arrives as thick ink blobs — each line a smudged bar that
+// tightens into sharp letters, a little bold at first like wet ink. Blur + a steep alpha threshold that relaxes.
+function revealInk(el, delay) {
+  const f = makeFilter();
+  const blur = f.querySelector('feGaussianBlur'), fa = f.querySelector('feFuncA');
+  const big = el.matches('h1, h2, h3, .figure, .industries') ? 1.6 : 1;
+  const set = p => {
+    const q = 1 - p, k = 15 * q;
+    blur.setAttribute('stdDeviation', (7 * big * q).toFixed(2) + ' ' + (1.8 * big * q).toFixed(2));
+    fa.setAttribute('slope', (1 + k).toFixed(3));
+    fa.setAttribute('intercept', (-0.38 * k).toFixed(3));
+    el.style.opacity = Math.min(1, p / 0.18).toFixed(3);
+  };
+  set(0);
+  el.style.filter = 'url(#' + f.id + ')';
+  el.classList.remove('pre');
+  const dur = 900, t0 = performance.now() + delay;
+  const step = t => {
+    const p = Math.min(1, Math.max(0, (t - t0) / dur));
+    set(p < 1 ? 1 - Math.pow(1 - p, 2.2) : 1);
+    if (p < 1) requestAnimationFrame(step);
+    else { el.style.filter = 'none'; el.style.opacity = ''; f.remove(); }
+  };
+  requestAnimationFrame(step);
+}
+function reveal(el, delay) {
+  if (innerWidth < 810) return revealInk(el, delay);
+  const smear = parseFloat(el.dataset.smear || '2.5');
+  const f = makeFilter();
+  const blur = f.querySelector('feGaussianBlur'), fa = f.querySelector('feFuncA');
+  const set = p => {
+    const q = 1 - p;
+    blur.setAttribute('stdDeviation', (smear * q).toFixed(2) + ' ' + (smear * 0.35 * q).toFixed(2));
+    fa.setAttribute('slope', p.toFixed(3));                  // fades in as it sharpens
+  };
+  set(0);
+  el.style.filter = 'url(#' + f.id + ')';
+  el.classList.remove('pre');
+  const dur = 950, t0 = performance.now() + delay;
+  const step = t => {
+    const p = Math.min(1, Math.max(0, (t - t0) / dur));
+    set(1 - Math.pow(1 - p, 3));
+    if (p < 1) requestAnimationFrame(step);
+    else { el.style.filter = 'none'; f.remove(); }
+  };
+  requestAnimationFrame(step);
+}
+const inks = [...document.querySelectorAll('.ink')];
+if (reduce || !('IntersectionObserver' in window)) inks.forEach(el => el.classList.remove('pre'));
+else {
+  inks.forEach(el => el.classList.add('pre'));
+  const onSee = (entries, io) => {
+    let k = 0;
+    entries.forEach(en => { if (en.isIntersecting) { io.unobserve(en.target); reveal(en.target, (k++) * 110); } });
+  };
+  const io = new IntersectionObserver(onSee, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+  const heroIo = new IntersectionObserver(onSee, { threshold: 0.15 });   // the opening text always shows, even low on a tablet
+  if (window.__ptSettled) inks.forEach(el => { if (el.getBoundingClientRect().top < innerHeight) { el.__settled = true; el.classList.remove('pre'); } });   // arrived after a finished move: already shown
+  const startInks = () => inks.forEach(el => { if (!el.__settled) (el.closest('.hero') ? heroIo : io).observe(el); });
+  if (window.__ptArriveFrom === 'contact') window.__ptAfterMorph = startInks; else startInks();
+}
+
+/* ---------- Odometer numbers ---------- */
+const figs = [...document.querySelectorAll('.figure[data-count]')];
+figs.forEach(fig => {
+  const target = String(fig.dataset.count);
+  fig.textContent = '';
+  fig.setAttribute('aria-label', target + (fig.hasAttribute('data-plus') ? '+' : ''));
+  [...target].forEach((ch, i) => {
+    const d = document.createElement('span'); d.className = 'digit'; d.setAttribute('aria-hidden', 'true');
+    const strip = document.createElement('span');
+    const loops = 2 + i;                       // later digits spin a little longer
+    for (let k = 0; k < loops * 10 + Number(ch) + 1; k++) { const n = document.createElement('i'); n.textContent = k % 10; strip.appendChild(n); }
+    strip.dataset.stop = String(loops * 10 + Number(ch));
+    strip.style.transitionDelay = (i * 120) + 'ms';
+    d.appendChild(strip); fig.appendChild(d);
+  });
+  if (fig.hasAttribute('data-plus')) { const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+'; p.setAttribute('aria-hidden', 'true'); fig.appendChild(p); }
+});
+const spin = fig => fig.querySelectorAll('.digit > span').forEach(s => { s.style.transform = 'translateY(-' + s.dataset.stop + 'em)'; });
+if (reduce || !('IntersectionObserver' in window)) figs.forEach(f => { f.querySelectorAll('.digit > span').forEach(s => s.style.transition = 'none'); spin(f); });
+else {
+  const fio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { fio.unobserve(e.target); spin(e.target); } }), { threshold: 0.4 });
+  figs.forEach(f => fio.observe(f));
+}
+
+/* ---------- Custom cursor: the frame's ink "+" ; a red ring grows over anything clickable ---------- */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<span class="cur-ring"></span><span class="cur-cross"></span>';
+  document.body.appendChild(cur); document.documentElement.classList.add('has-cur');
+  const ring = cur.firstChild, cross = cur.lastChild;
+  let mx = -100, my = -100, rx = -100, ry = -100, craf = 0;
+  const follow = () => {
+    rx += (mx - rx) * (reduce ? 1 : 0.22); ry += (my - ry) * (reduce ? 1 : 0.22);
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    craf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.2 ? requestAnimationFrame(follow) : 0;
+  };
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    cross.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    const t = e.target;
+    const text = t.closest && t.closest('input, textarea');
+    const hot = t.closest && t.closest('a, button, label.field, [role=button]');
+    cur.classList.toggle('is-text', !!text);
+    cur.classList.toggle('is-hot', !!hot && !text);
+    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.submit')));
+    cur.classList.add('is-visible');
+    if (!craf) craf = requestAnimationFrame(follow);
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => cur.classList.remove('is-visible'));
+  addEventListener('pointerdown', () => cur.classList.add('is-down'));
+  addEventListener('pointerup', () => cur.classList.remove('is-down'));
+}
+
+
+}
+</script>
+<script src="vendor/lenis.min.js"></script>
+<script src="smooth.js"></script>
+</body>
+</html>

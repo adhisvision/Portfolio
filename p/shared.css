@@ -1,0 +1,15 @@
+/* Manrope and Outfit, served from this site (no trip to Google Fonts) */
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/manrope-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/outfit-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Outfit';font-style:normal;font-weight:500 600;font-display:swap;src:url(fonts/outfit-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* touch screens: a finger-sized tap area round the small links (nothing moves or looks different) */
+@media (hover: none), (pointer: coarse) {
+  .topbar a, .tabs button, .views button, .consent a, .footer a { position: relative; }
+  .topbar a::after, .tabs button::after, .views button::after, .consent a::after, .footer a::after { content: ""; position: absolute; inset: -12px -3px; }
+  .views button::after { inset: -12px -5px; }
+}
+/* very narrow phones: the name stays on one line */
+.topbar > a:first-child { white-space: nowrap; }
+@media (max-width: 359.98px) { .topbar { font-size: 11px !important; padding-left: 14px !important; padding-right: 14px !important; }
+  .filters .tabs { font-size: 12px; column-gap: 11px; } }
