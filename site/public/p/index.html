@@ -880,6 +880,21 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 .social a, .social a:hover, .social a:focus-visible { color: #1f1a16; text-shadow: 0 0 14px rgba(178, 52, 31, 0); transition-duration: .3s; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
 @media (prefers-reduced-motion: reduce) { .things img { visibility: hidden; } .things img.is-up { visibility: visible; } }
+/* ---------- the button: an old letterpress key; on hover its label frame closes in and the wax seal is stamped on ---------- */
+.submit { position: relative; isolation: isolate; box-shadow: 0 5px 0 #0c0907, 0 8px 18px rgba(33, 28, 24, .26); outline: 4px double rgba(233, 223, 201, .2); outline-offset: -11px;
+  transition: letter-spacing .3s steps(4), outline-color .3s steps(3), box-shadow .12s ease, transform .12s ease, opacity .2s ease; }
+.submit::after { content: ""; position: absolute; right: 5.5%; top: 50%; height: 122%; aspect-ratio: 1; margin-top: -1px; translate: 0 -50%; background: url(contact/seal.webp) center / contain no-repeat;
+  rotate: -10deg; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)) drop-shadow(5px 8px 8px rgba(0, 0, 0, .4)); transition: opacity .2s steps(3); }
+.submit:hover:not(:disabled), .submit:focus-visible, .submit.is-on, .submit:disabled { background: var(--button); outline-color: rgba(233, 223, 201, .72); letter-spacing: .035em; }
+.submit:hover:not(:disabled), .submit:focus-visible, .submit.is-on { animation: key-jolt .62s step-end; }
+.submit:hover::after, .submit:focus-visible::after, .submit.is-on::after, .submit:disabled::after { opacity: 1; animation: seal-stamp .62s step-end; }
+.submit:active:not(:disabled) { background: #17120f; transform: translateY(5px); box-shadow: 0 0 0 #0c0907, 0 2px 6px rgba(33, 28, 24, .3); }
+@keyframes seal-stamp {   /* stop-motion, like the objects above: it comes down from in front of the page and presses in */
+  0% { opacity: 0; scale: 2.2; rotate: -30deg; } 12% { opacity: .55; scale: 1.95; rotate: -27deg; } 26% { opacity: .9; scale: 1.55; rotate: -21deg; } 40% { opacity: 1; scale: 1.2; rotate: -14deg; }
+  52% { opacity: 1; scale: .9; rotate: -8deg; } 66% { opacity: 1; scale: 1.05; rotate: -11deg; } 80% { opacity: 1; scale: .98; rotate: -9.5deg; } 100% { opacity: 1; scale: 1; rotate: -10deg; }
+}
+@keyframes key-jolt { 0%, 40% { translate: 0 0; } 52% { translate: 0 4px; rotate: .15deg; } 66% { translate: 0 -1px; rotate: -.08deg; } 80% { translate: 0 1px; rotate: 0deg; } 100% { translate: 0 0; } }
+@media (max-width: 809.98px) { .submit { outline-width: 3px; outline-offset: -7px; box-shadow: 0 4px 0 #0c0907, 0 6px 12px rgba(33, 28, 24, .24); } .submit::after { right: 4%; height: 134%; } }
 </style>
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="transitions.css?v=1796901125">
@@ -1113,7 +1128,7 @@ img.src = PORTRAIT;
 /* ---------- One link is always active (Phone first): it is red and its object stands in the box. Hovering another makes that one active ---------- */
 (function () {
   const things = [...document.querySelectorAll('#things img')], links = [...document.querySelectorAll('.social a[data-thing]')], root = document.documentElement, film = document.getElementById('film');
-  const load = () => things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } });
+  const load = () => { if (!load.seal) (load.seal = new Image()).src = 'contact/seal.webp'; things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } }); };
   if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));   // the other objects, after the page itself
   let active = 'phone', wait = 0;
   // while the page is hidden, or changing to or from About, the box belongs to the dotted face
@@ -1361,6 +1376,11 @@ for (const [input, kind] of [['voiceFile', 'voice'], ['videoFile', 'video']]) {
    attachments) are delivered by FormSubmit (formsubmit.co); the first message asks you to
    confirm the address by email. */
 const CONTACT_EMAIL = '';
+/* touch screens have no hover: the seal is stamped once, when the button first comes into view */
+if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+  const so = new IntersectionObserver(e => { if (e[0].isIntersecting && !window.__shellHidden) { so.disconnect(); setTimeout(() => document.getElementById('submit').classList.add('is-on'), 900); } }, { threshold: 1 });
+  addEventListener('scroll', () => so.observe(document.getElementById('submit')), { once: true, passive: true }); setTimeout(() => so.observe(document.getElementById('submit')), 1800);
+}
 const form = document.getElementById('form'), submit = document.getElementById('submit'), consent = document.getElementById('consent');
 const consentHTML = consent.innerHTML;
 const say = (msg, isError) => { consent.className = isError ? 'form-error' : 'consent'; consent.textContent = msg; };
