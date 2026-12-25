@@ -9,8 +9,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red.webp">
 <link rel="preload" as="image" href="home-red-mask.png">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my3ck8pk">
-<link rel="preload" as="script" href="vendor/three.min.js?v=my3ck8pk">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my3cypyb">
+<link rel="preload" as="script" href="vendor/three.min.js?v=my3cypyb">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -784,7 +784,8 @@ body:not(.about) { padding-top: 0; }
   background: linear-gradient(to bottom, rgba(18, 11, 6, .62) 0, rgba(18, 11, 6, .5) 38vh, rgba(18, 11, 6, .12) 68vh, rgba(18, 11, 6, 0) 100%), linear-gradient(to right, rgba(18, 11, 6, .32), rgba(18, 11, 6, 0) 46%);
   /* he stays in full light */
   -webkit-mask-image: radial-gradient(ellipse 17vw 46vh at 55% 28%, rgba(0, 0, 0, .12) 35%, #000 100%); mask-image: radial-gradient(ellipse 17vw 46vh at 55% 28%, rgba(0, 0, 0, .12) 35%, #000 100%); }
-@media (max-width: 809.98px) { .shade { -webkit-mask-image: none; mask-image: none; background: linear-gradient(to bottom, rgba(18, 11, 6, .5) 0, rgba(18, 11, 6, 0) 30vh, rgba(18, 11, 6, 0) 55vh, rgba(18, 11, 6, .3) 100%); } }
+/* phones: a warm, dim evening light over the whole room, darker at the edges, so the words glow */
+@media (max-width: 809.98px) { .shade { -webkit-mask-image: none; mask-image: none; background: radial-gradient(ellipse 78% 62% at 54% 36%, rgba(24, 10, 3, 0) 40%, rgba(16, 7, 2, .26) 100%), linear-gradient(to bottom, rgba(44, 20, 6, .62) 0, rgba(78, 36, 10, .36) 26%, rgba(82, 38, 10, .2) 62%, rgba(70, 30, 8, .12) 84%, rgba(24, 10, 3, .42) 100%); } }
 /* measured from the reference at 1920 px: the name and the words share one line, ~34% down the page */
 .name span { display: inline-block; opacity: 0; }
 .name { position: fixed; z-index: 4; left: 3.6vw; top: 34vh; transform: translateY(-50%); margin: 0; font-family: var(--font-display); font-weight: 600; color: #f6f3ee;
@@ -802,18 +803,24 @@ body:not(.about) { padding-top: 0; }
   font-size: 15px; font-weight: 600; color: rgba(255, 246, 226, .95); text-shadow: 0 0 10px rgba(12, 7, 4, .9), 0 1px 3px rgba(12, 7, 4, .8); letter-spacing: -0.02em; text-decoration: none; opacity: 0; transition: opacity .8s ease, color .2s ease; }
 .foot:hover { color: #f6ebd3; }
 .foot svg { width: 12px; height: 14px; filter: drop-shadow(0 0 4px rgba(12, 7, 4, .9)); }
+.foot .ch { display: none; }
 .home:not(.intro) .foot { opacity: 1; }
 @media (max-width: 809.98px) {
-  .name { top: 30vh; left: 18px; font-size: 9vw; }
-  .words { top: auto; bottom: 22vh; height: auto; padding: 0 18px; display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3em; font-size: 13.4vw; }
-  .words span { position: static; transform: none; }
-  .words .w3 { flex-basis: 100%; text-align: right; }
+  .name { top: 33.5vh; left: 4.3vw; font-size: 9vw; }
+  /* the words step down over the photo, clear of his face (measured from the client's phone reference) */
+  .words { top: 0; height: 100vh; font-size: min(15vw, 9.4vh); }
+  .words .w1 { left: 4.3vw; top: 33.5vh; }
+  .words .amp { left: 36.5vw; top: 39.4vh; font-size: .74em; }
+  .words .w2 { left: auto; right: 8.5vw; top: 45vh; }
+  .words .w3 { left: 4.3vw; top: 54.6vh; }
+  .foot { bottom: 4.6vh; font-size: 13px; }
+  .foot .ar { display: none; } .foot .ch { display: inline; }
 }
 </style>
-<link rel="stylesheet" href="shared.css?v=my3ck8pk">
-<link rel="stylesheet" href="transitions.css?v=my3ck8pk">
-<script src="transitions.js?v=my3ck8pk"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my3ck8pk">
+<link rel="stylesheet" href="shared.css?v=my3cypyb">
+<link rel="stylesheet" href="transitions.css?v=my3cypyb">
+<script src="transitions.js?v=my3cypyb"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my3cypyb">
 </head>
 <body class="home intro">
 <header class="topbar">
@@ -824,11 +831,11 @@ body:not(.about) { padding-top: 0; }
 <div class="shade" aria-hidden="true"></div>
 <p class="name" aria-hidden="true">Adhithyan Sivakumar</p>
 <h1 class="words" aria-label="2D and motion animator"><span class="w1">Web</span><span class="amp">&amp;</span><span class="w2">motion</span><span class="w3">Designer</span></h1>
-<a class="foot" href="portfolio.html"><span>Scroll to watch portfolio</span><svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 1v12M1.5 8.5 6 13l4.5-4.5"/></svg></a>
+<a class="foot" href="portfolio.html"><span>Scroll to watch portfolio</span><svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.3"><path class="ar" d="M6 1v12M1.5 8.5 6 13l4.5-4.5"/><path class="ch" d="M.8 5 6 9.6 11.2 5"/></svg></a>
 <div class="vignette" aria-hidden="true"></div>
-<script src="tv.js?v=my3ck8pk"></script>
-<script src="vendor/gsap.min.js?v=my3ck8pk"></script>
-<script src="vendor/three.min.js?v=my3ck8pk"></script>
+<script src="tv.js?v=my3cypyb"></script>
+<script src="vendor/gsap.min.js?v=my3cypyb"></script>
+<script src="vendor/three.min.js?v=my3cypyb"></script>
 <script>
 /* ========== HOME SETTINGS: change the picture and the words here ==========
    image: a wide photo (landscape), in this folder. A dark, warm photo makes the yellow words glow best.
@@ -846,6 +853,7 @@ window.HOME = {
   name: 'Adhithyan Sivakumar',
   words: ['Web', '&', 'motion', 'Designer'],
   foot: 'Scroll to watch portfolio',
+  footPhone: 'Swipe up to watch portfolio',
 };
 </script>
 <script>
@@ -864,7 +872,7 @@ window.HOME = {
   nameEl.classList.add('ready');
   if (H0.words) H0.words.forEach((w, i) => { if (words[i]) words[i].textContent = w; });
   if (H0.words) document.querySelector('.words').setAttribute('aria-label', H0.words.join(' '));
-  if (H0.foot != null) document.querySelector('.foot span').textContent = H0.foot;
+  { const q = matchMedia('(max-width: 809.98px)'), f = () => { const s = q.matches && H0.footPhone || H0.foot; if (s != null) document.querySelector('.foot span').textContent = s; }; f(); q.addEventListener('change', f); }
   const qs = new URLSearchParams(location.search);
   // the intro plays every time Home is opened or reloaded (not when Home was loaded quietly in the background
   // for a page move — then it is already finished when it comes on screen)
@@ -1194,7 +1202,7 @@ void main(){
   }
 })();
 </script>
-<script src="vendor/lenis.min.js?v=my3ck8pk"></script>
-<script src="smooth.js?v=my3ck8pk"></script>
+<script src="vendor/lenis.min.js?v=my3cypyb"></script>
+<script src="smooth.js?v=my3cypyb"></script>
 </body>
 </html>
