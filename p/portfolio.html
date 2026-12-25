@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-hero-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my33qxj6">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my34i45x">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), paper panel for each project */
 :root {
@@ -60,11 +60,13 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 .views svg { width: 24px; height: 16px; display: block; }
 
 /* the fixed centre frame the cards slide through */
-.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 22px); height: calc(var(--ch) + 22px); transform: translate(-50%, -50%) perspective(calc(var(--ch) * 3.6)) rotateX(-4deg); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
+.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 17px); height: calc(var(--ch) + 13px); transform: translate(-50%, -50%) perspective(calc(var(--ch) * 3.6)) rotateX(-4deg); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
 .frame i { position: absolute; width: 13px; height: 13px; }
 .frame i::before, .frame i::after { content: ""; position: absolute; background: rgba(246, 235, 211, .85); }
 .frame i::before { left: 6px; top: 0; width: 1px; height: 13px; }
 .frame i::after { top: 6px; left: 0; width: 13px; height: 1px; }
+/* while the wall moves the + marks stand off (--sp, set by the script) and the line stays; they close in as the card settles */
+.frame .tl { translate: calc(var(--sp, 0px) * -1) calc(var(--sp, 0px) * -1); } .frame .tr { translate: var(--sp, 0px) calc(var(--sp, 0px) * -1); } .frame .bl { translate: calc(var(--sp, 0px) * -1) var(--sp, 0px); } .frame .br { translate: var(--sp, 0px) var(--sp, 0px); }
 .frame .tl { left: -7px; top: -7px; } .frame .tr { right: -7px; top: -7px; } .frame .bl { left: -7px; bottom: -7px; } .frame .br { right: -7px; bottom: -7px; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
@@ -188,10 +190,10 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my33qxj6">
-<link rel="stylesheet" href="transitions.css?v=my33qxj6">
-<script src="transitions.js?v=my33qxj6"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my33qxj6">
+<link rel="stylesheet" href="shared.css?v=my34i45x">
+<link rel="stylesheet" href="transitions.css?v=my34i45x">
+<script src="transitions.js?v=my34i45x"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my34i45x">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -229,8 +231,8 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
   </div>
 </aside>
 
-<script src="tv.js?v=my33qxj6"></script>
-<script src="vendor/gsap.min.js?v=my33qxj6"></script>
+<script src="tv.js?v=my34i45x"></script>
+<script src="vendor/gsap.min.js?v=my34i45x"></script>
 <script>
 const PROJECTS = [{"slug": "zivy-promo", "title": "Zivy Promo Video", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.7778, "len": "0:53", "format": "Landscape · 16:9"}, {"slug": "celio-naruto", "title": "Celio × Naruto", "type": "Celio", "cat": "brand", "folder": "Celio", "client": "", "work": "", "sub1": "Celio", "sub2": "", "a": 0.5625, "len": "0:20", "format": "Vertical reel · 9:16"}, {"slug": "bfc-the-boys", "title": "BFC Match Day — The Boys", "type": "Sports · BFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · BFC", "sub2": "", "a": 0.5625, "len": "0:15", "format": "Vertical reel · 9:16"}, {"slug": "colorshine", "title": "Colorshine — Built to Last", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 1.7778, "len": "0:42", "format": "Landscape · 16:9"}, {"slug": "mysore-dasara", "title": "CA Dasara Mysore", "type": "Motion Graphic Reels · Vox style", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels · Vox style", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "mario-hiring", "title": "Mario Hiring", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.0, "len": "0:53", "format": "Square · 1:1"}, {"slug": "dabl-edcon", "title": "Dabl EDCON Recap", "type": "Dabl", "cat": "dabl", "folder": "Dabl", "client": "", "work": "", "sub1": "Dabl", "sub2": "", "a": 1.7778, "len": "0:35", "format": "Landscape · 16:9"}, {"slug": "king-of-kotha", "title": "King of Kotha Poster Animation", "type": "Sports · KBFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · KBFC", "sub2": "", "a": 0.5625, "len": "0:16", "format": "Vertical reel · 9:16"}, {"slug": "tdh-christmas", "title": "TDH Christmas", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 0.5625, "len": "0:46", "format": "Vertical reel · 9:16"}, {"slug": "white-gold-reel", "title": "White Gold New Reel", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:54", "format": "Vertical reel · 9:16"}, {"slug": "ganesh-chaturthi", "title": "ISH Ganesh Chaturthi", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:18", "format": "Vertical reel · 9:16"}, {"slug": "yrg-logo", "title": "YRG New Logo Animation", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "1:20", "format": "Landscape · 16:9"}, {"slug": "vijay-malik", "title": "Vijay Malik", "type": "Sports", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports", "sub2": "", "a": 0.5625, "len": "0:14", "format": "Vertical reel · 9:16"}, {"slug": "kalai-launch", "title": "Kalai Launching", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "core-leadership", "title": "Core Leadership", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:34", "format": "Vertical reel · 9:16"}, {"slug": "wg-comment-reel", "title": "WG Comment Reel", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:30", "format": "Vertical reel · 9:16"}, {"slug": "rcb-ooh", "title": "RCB", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-onam", "title": "WG Festive Ad — Onam", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:09", "format": "Vertical reel · 9:16"}, {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 0.8, "len": "0:06", "format": "Portrait · 4:5"}, {"slug": "kantara-ooh", "title": "Kantara", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-sale", "title": "WG Sale Ad", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "amudham-logo", "title": "Amudham Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}, {"slug": "bfc-ooh", "title": "BFC", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "rukmani", "title": "Rukmani Post", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "life-at-unico", "title": "Life @ Unico Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}];
 
@@ -352,7 +354,7 @@ vec4 wall(vec2 f, vec2 res){
   // colour fringes like a lens: red spreads outward, blue pulls in to the middle, and blue runs out just before the screen edge (the yellow rim)
   float e = smoothstep(uA + (1. - uA) * .3, uA + (1. - uA) * .75, abs(X)) * uBendOn, px = res.x / 1917.;
   px = max(px, .45);
-  float ca = sign(X) * 5. * px * e + 24. * (1. - uZoom / uEz) - 4. * (uEz - 1.);   // the arrival zoom (uEz) adds only a thin red / yellow fringe
+  float ca = sign(X) * 5. * px * e + 8. * (1. - uZoom / uEz) - 4. * (uEz - 1.);   // the arrival zoom (uEz) adds only a thin red / yellow fringe
   float cy = .009 * e;
   vec4 cg = cardAt(s, yw, slot0), cr = cardAt(s - ca, yw * (1. - cy), slot0), cb = cardAt(s + ca, yw * (1. + cy), slot0);
   cb.b *= smoothstep(9. * px, 13. * px, hx - abs(f.x - hx));
@@ -610,7 +612,10 @@ function loop(now) {
   scroll += (target - scroll) * (reduce ? 1 : kf(0.085));
   if (Math.abs(target - scroll) < 0.3) scroll = target;
   const v = Math.abs(scroll - prev);
-  zoom += ((1 - Math.min(0.075, v / (dt * 60) * 0.0016)) - zoom) * kf(0.12);
+  // moving: the cards draw back to 82 % and the + marks spread; arriving: both come back together (measured from the client's recording)
+  const zt = reduce ? 1 : 1 - Math.min(0.18, v / (dt * 60) / PITCH * 4.5);
+  zoom += (zt - zoom) * kf(zt < zoom ? 0.16 : 0.075); if (zt === 1 && 1 - zoom < 0.0005) zoom = 1;
+  spread();
   fade += (fadeTarget - fade) * kf(0.14); if (Math.abs(fadeTarget - fade) < 0.004) fade = fadeTarget;
   gmix += (gmixTarget - gmix) * (reduce ? 1 : kf(0.09)); if (Math.abs(gmixTarget - gmix) < 0.002) gmix = gmixTarget;
   const gPrev = gScroll;
@@ -623,6 +628,11 @@ function loop(now) {
   placeGridFrame();
   const playing = vid && vidReady && !vid.paused;
   if (playing || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || gmix !== gmixTarget || gScroll !== gTarget || gVel !== 0 || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else lastT = 0;
+}
+const frameEl = $('.frame'); let sp = 0;
+function spread() {
+  const s = Math.round((1 - zoom) / 0.18 * (phone() ? 13 : Math.max(16, W * 0.0165)) * 10) / 10;
+  if (s !== sp) { sp = s; frameEl.style.setProperty('--sp', s + 'px'); }
 }
 const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
 addEventListener('wheel', e => {
@@ -898,7 +908,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my33qxj6"></script>
-<script src="smooth.js?v=my33qxj6"></script>
+<script src="vendor/lenis.min.js?v=my34i45x"></script>
+<script src="smooth.js?v=my34i45x"></script>
 </body>
 </html>
