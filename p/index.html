@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my2z6yne">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my2zhhqm">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -831,11 +831,45 @@ body:not(.about) { padding-top: 48px; }
 /* ---------- the object of the active link: it rises from the bottom of the box and pops out over its top line ---------- */
 #stipple { opacity: 0; transition: opacity .25s ease; }   /* the dotted face shows only while the page moves to and from About */
 html.pt-embed #stipple, html.pt-leave #stipple, html.pt-arrive:not(.pt-arrive-links) #stipple { opacity: 1; }
-.things { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(-90px 0 0 0); }   /* open at the top, cut at the bottom line */
-.things img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translate(-50%, 125%); transition: transform .42s cubic-bezier(.6, 0, .8, .3);
+.things { position: absolute; inset: 0; z-index: 2; pointer-events: none; clip-path: inset(-90px 0 0 0);   /* open at the top, cut at the bottom line */
   filter: drop-shadow(0 3px 3px rgba(40, 28, 16, .3)) drop-shadow(14px 16px 16px rgba(40, 28, 16, .34)); }   /* lit from the left, standing in front of the page */
-.things img.is-up { transform: translate(-50%, var(--rest, 0%)); transition: transform .75s cubic-bezier(.2, 1.02, .3, 1) .08s; }
-html.pt-leave .things img { transition: transform .26s ease-in; }
+/* old stop-motion film: about 11 hand-made steps a second; it hops up, rocks and settles, while its colour comes in like a Polaroid developing */
+.things img { position: absolute; left: 50%; bottom: 0; width: auto; max-width: none; transform: translate(-50%, 125%); transform-origin: 50% 100%; filter: sepia(.2) contrast(1.05); }
+.things img.is-up { transform: translate(-50%, var(--rest, 0%)); animation: thing-up 1s step-end both; }
+.things img.is-out { animation: thing-down .36s step-end both; }
+html.pt-leave .things img.is-out { animation-duration: .26s; }
+@keyframes thing-up {
+  0% { transform: translate(-50%, calc(var(--rest, 0%) + 125%)) rotate(-9deg); filter: sepia(1) contrast(0.7) brightness(1.28); }
+  10% { transform: translate(-50%, calc(var(--rest, 0%) + 97%)) rotate(-8deg); filter: sepia(1) contrast(0.72) brightness(1.26); }
+  20% { transform: translate(-50%, calc(var(--rest, 0%) + 63%)) rotate(-6deg); filter: sepia(1) contrast(0.74) brightness(1.24); }
+  30% { transform: translate(-50%, calc(var(--rest, 0%) + 31%)) rotate(-3deg); filter: sepia(0.96) contrast(0.78) brightness(1.2); }
+  40% { transform: translate(-50%, calc(var(--rest, 0%) + 8%)) rotate(1.2deg); filter: sepia(0.9) contrast(0.82) brightness(1.17); }
+  50% { transform: translate(-50%, calc(var(--rest, 0%) + -5%)) rotate(3deg); filter: sepia(0.82) contrast(0.86) brightness(1.13); }
+  60% { transform: translate(-50%, calc(var(--rest, 0%) + -3.5%)) rotate(2deg); filter: sepia(0.7) contrast(0.9) brightness(1.1); }
+  70% { transform: translate(-50%, calc(var(--rest, 0%) + 1.2%)) rotate(-1.3deg); filter: sepia(0.56) contrast(0.94) brightness(1.07); }
+  80% { transform: translate(-50%, calc(var(--rest, 0%) + 0.6%)) rotate(-0.8deg); filter: sepia(0.42) contrast(0.98) brightness(1.04); }
+  90% { transform: translate(-50%, calc(var(--rest, 0%) + -0.4%)) rotate(0.5deg); filter: sepia(0.3) contrast(1.02) brightness(1.02); }
+  100% { transform: translate(-50%, calc(var(--rest, 0%) + 0%)) rotate(0deg); filter: sepia(0.2) contrast(1.05) brightness(1); }
+}
+@keyframes thing-down {
+  0% { transform: translate(-50%, var(--rest, 0%)) rotate(1.5deg); }
+  25% { transform: translate(-50%, calc(var(--rest, 0%) + 16%)) rotate(3deg); }
+  50% { transform: translate(-50%, calc(var(--rest, 0%) + 44%)) rotate(5deg); }
+  75% { transform: translate(-50%, 90%) rotate(6deg); }
+  100% { transform: translate(-50%, 125%) rotate(6deg); }
+}
+/* the film itself: a warm light, two scratches and some dust pass through the box as the object changes */
+.film { position: absolute; inset: -14% -8%; pointer-events: none; opacity: 0; mix-blend-mode: multiply;
+  background:
+    linear-gradient(90deg, transparent 0 21.2%, rgba(70, 44, 20, .55) 21.2% 21.35%, transparent 21.35% 73.8%, rgba(70, 44, 20, .4) 73.8% 73.9%, transparent 73.9%),
+    radial-gradient(circle at 12% 30%, rgba(60, 38, 18, .7) 0 1.4px, transparent 2px), radial-gradient(circle at 34% 78%, rgba(60, 38, 18, .6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 66% 22%, rgba(60, 38, 18, .7) 0 1.6px, transparent 2.2px), radial-gradient(circle at 88% 64%, rgba(60, 38, 18, .6) 0 1.1px, transparent 1.7px),
+    radial-gradient(ellipse at 50% 60%, rgba(196, 140, 70, .1) 20%, rgba(120, 74, 30, .42) 100%); }
+.film.is-on { animation: film 1s step-end; }
+@keyframes film {   /* the light only ever fades (no strong flicker: easy on sensitive eyes); the scratches and dust are what jump */
+  0% { opacity: .7; transform: none; } 9% { opacity: .66; transform: translateX(3%); } 18% { opacity: .62; transform: translate(-5%, 6%) scaleX(1.12); } 27% { opacity: .56; transform: scaleX(-1); }
+  36% { opacity: .5; transform: translate(4%, -5%) scaleX(1.12); } 48% { opacity: .42; transform: scale(-1.1, -1); } 60% { opacity: .33; transform: translateX(-3%) scaleX(1.08); } 74% { opacity: .22; transform: scaleX(-1); } 88% { opacity: .1; transform: none; } 100% { opacity: 0; }
+}
 .t-phone { height: 164%; margin-left: 5.4%; --rest: 29%; }   /* the cord hangs out of the bottom of the box */
 .t-instagram { height: 115%; }
 .t-linkedin { height: 108%; --rest: -5%; }
@@ -845,10 +879,10 @@ html.pt-leave .things img { transition: transform .26s ease-in; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
 @media (prefers-reduced-motion: reduce) { .things img { visibility: hidden; } .things img.is-up { visibility: visible; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my2z6yne">
-<link rel="stylesheet" href="transitions.css?v=my2z6yne">
-<script src="transitions.js?v=my2z6yne"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my2z6yne">
+<link rel="stylesheet" href="shared.css?v=my2zhhqm">
+<link rel="stylesheet" href="transitions.css?v=my2zhhqm">
+<script src="transitions.js?v=my2zhhqm"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my2zhhqm">
 </head>
 <body>
 <header class="topbar">
@@ -860,7 +894,7 @@ html.pt-leave .things img { transition: transform .26s ease-in; }
   <div class="meta"><span>India</span><time class="clock" id="clock">&nbsp;</time></div>
 
   <div class="framed portrait">
-    <div class="portrait-inner" id="portrait"><canvas id="stipple" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas></div>
+    <div class="portrait-inner" id="portrait"><canvas id="stipple" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;display:block"></canvas><div class="film" id="film" aria-hidden="true"></div></div>
     <div class="things" id="things" aria-hidden="true"><img class="t-phone" alt="" src="contact/phone.webp"><img class="t-instagram" alt="" data-src="contact/instagram.webp"><img class="t-linkedin" alt="" data-src="contact/linkedin.webp"><img class="t-email" alt="" data-src="contact/email.webp"></div>
     <span class="cross tl"></span><span class="cross tr"></span><span class="cross bl"></span><span class="cross br"></span>
   </div>
@@ -905,8 +939,8 @@ html.pt-leave .things img { transition: transform .26s ease-in; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my2z6yne"></script>
-<script src="vendor/gsap.min.js?v=my2z6yne"></script>
+<script src="tv.js?v=my2zhhqm"></script>
+<script src="vendor/gsap.min.js?v=my2zhhqm"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1076,7 +1110,7 @@ img.src = PORTRAIT;
 
 /* ---------- One link is always active (Phone first): it is red and its object stands in the box. Hovering another makes that one active ---------- */
 (function () {
-  const things = [...document.querySelectorAll('#things img')], links = [...document.querySelectorAll('.social a[data-thing]')], root = document.documentElement;
+  const things = [...document.querySelectorAll('#things img')], links = [...document.querySelectorAll('.social a[data-thing]')], root = document.documentElement, film = document.getElementById('film');
   const load = () => things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } });
   if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));   // the other objects, after the page itself
   let active = 'phone', wait = 0;
@@ -1085,7 +1119,12 @@ img.src = PORTRAIT;
   const draw = () => {
     const on = !busy();
     links.forEach(a => a.classList.toggle('is-active', a.dataset.thing === active));
-    things.forEach(t => t.classList.toggle('is-up', on && t.classList.contains('t-' + active)));
+    things.forEach(t => {
+      const up = on && t.classList.contains('t-' + active), was = t.classList.contains('is-up');
+      if (up === was) return;
+      t.classList.toggle('is-up', up); t.classList.toggle('is-out', !up);
+      if (up) { film.classList.remove('is-on'); void film.offsetWidth; film.classList.add('is-on'); }
+    });
   };
   const later = ms => { clearTimeout(wait); wait = setTimeout(draw, ms); };
   const pick = a => { if (busy()) return; load(); active = a.dataset.thing; clearTimeout(wait); draw(); };
@@ -1356,7 +1395,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my2z6yne"></script>
-<script src="smooth.js?v=my2z6yne"></script>
+<script src="vendor/lenis.min.js?v=my2zhhqm"></script>
+<script src="smooth.js?v=my2zhhqm"></script>
 </body>
 </html>
