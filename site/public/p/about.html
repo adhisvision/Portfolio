@@ -839,11 +839,12 @@ body.about { background: var(--paper); }
 .grid2 h3 { font-size: 30px; line-height: 1.05; }
 
 .exp { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 46px; }
-.exp li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 20px; }
+.exp li { display: grid; grid-template-columns: 134px minmax(0, 1fr); gap: 0 16px; }
 .exp .yr { font-size: 13px; font-weight: 600; color: var(--red); padding-top: 7px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .exp h3 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.06; letter-spacing: -0.035em; color: var(--red); margin: 0 0 6px; text-shadow: 0 0 12px rgba(178, 52, 31, 0.3); }
 .exp .co { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; color: #1f1a16; margin: 0 0 10px; }
 .exp .body-s { max-width: 470px; }
+@media (min-width: 810px) and (max-width: 1199.98px) { .exp li { grid-template-columns: 1fr; padding-left: 118px; } .exp .yr { padding: 0 0 5px; } }
 
 .vals { display: flex; flex-direction: column; gap: 52px; }
 .vals h3 { font-size: 42px; line-height: 1; }
@@ -931,7 +932,7 @@ body.about { background: var(--paper); }
   <nav aria-label="Main"><a href="portfolio.html">Portfolio,</a><a href="about.html" aria-current="page">About,</a><a href="index.html">Contacts</a></nav>
 </header>
 
-<!-- His bio, numbers, experience and contact details come from his previous portfolio. -->
+<!-- His bio, numbers, experience and contact details come from his previous portfolio and his LinkedIn (December 2026). -->
 <main class="content">
   <section class="hero">
     <h1 class="ink" data-smear="8">Turning ideas<br>into motion</h1>
@@ -942,7 +943,7 @@ body.about { background: var(--paper); }
     <div class="sec-head"><span id="h-num">Numbers</span><span>01</span></div>
     <div class="numbers">
       <div class="num"><div class="figure" data-count="500" data-plus>500+</div><p class="body-s ink">works animated<br>and delivered</p></div>
-      <div class="num"><div class="figure" data-count="3" data-plus>3+</div><p class="body-s ink">years in animation<br>and motion graphics</p></div>
+      <div class="num"><div class="figure" data-count="4" data-plus>4+</div><p class="body-s ink">years in animation<br>and motion graphics</p></div>
       <div class="num"><div class="figure" data-count="4">4</div><p class="body-s ink">specialisations: 2D,<br>motion graphics,<br>concept art, AI</p></div>
     </div>
   </section>
@@ -960,9 +961,11 @@ body.about { background: var(--paper); }
   <section class="sec col" aria-labelledby="h-exp">
     <div class="sec-head"><span id="h-exp">Experience</span><span>03</span></div>
     <ol class="exp">
-      <li><span class="yr">2024 – 2025</span><div><h3 class="ink" data-smear="6">Senior 2D animator &amp; motion graphics artist</h3><p class="co ink">The Madras Branding Company</p><p class="body-s ink">Humans are bound by stories. From Instagram reels to documentaries to brand films to ads, there are stories everywhere. I create compelling narratives that are visually stunning. Who doesn’t love an engaging story?</p></div></li>
-      <li><span class="yr">2023 – 2024</span><div><h3 class="ink" data-smear="6">2D animator</h3><p class="co ink">The Madras Branding Company</p><p class="body-s ink">Animating brands into legends with motion graphics and character animation. Leading animation projects while collaborating with designers and clients.</p></div></li>
-      <li><span class="yr">2022 – 2023</span><div><h3 class="ink" data-smear="6">Junior animator</h3><p class="co ink">TAG Company</p><p class="body-s ink">I learned and refined my skills in motion graphics and AFX every day, working closely with a senior animator to deliver high-quality work.</p></div></li>
+      <li><span class="yr">Aug 2025 – now</span><div><h3 class="ink" data-smear="6">Senior motion graphics designer</h3><p class="co ink">Unico Creative Studios, Bengaluru</p></div></li>
+      <li><span class="yr">May – Jul 2025</span><div><h3 class="ink" data-smear="6">Associate video editor &amp; motion designer</h3><p class="co ink">OWLED, Bengaluru</p></div></li>
+      <li><span class="yr">Apr 2024 – Mar 2025</span><div><h3 class="ink" data-smear="6">Senior 2D animator &amp; motion graphics artist</h3><p class="co ink">The Madras Branding Company, Chennai</p><p class="body-s ink">Humans are bound by stories. From Instagram reels to documentaries to brand films to ads, there are stories everywhere. I create compelling narratives that are visually stunning, balancing both the art and heart of a story. Who doesn’t love an engaging story?</p></div></li>
+      <li><span class="yr">Oct 2023 – Mar 2024</span><div><h3 class="ink" data-smear="6">2D animator</h3><p class="co ink">The Madras Branding Company, Chennai</p><p class="body-s ink">Animating brands into legends by crafting visually stunning motion graphics and character animations. Leading animation projects while collaborating with designers and clients to bring their visions to life.</p></div></li>
+      <li><span class="yr">Jun 2022 – Sep 2023</span><div><h3 class="ink" data-smear="6">Junior animator</h3><p class="co ink">Tag, Chennai</p><p class="body-s ink">As a junior 2D animator, I learned and refined my skills in motion graphics and AFX every day, working closely with senior animators to deliver high-quality work.</p></div></li>
       <li><span class="yr">2019 – 2022</span><div><h3 class="ink" data-smear="6">Education</h3><p class="co ink">ICAT Design &amp; Media College</p><p class="body-s ink">Where creativity met discipline: mastering animation, storyboarding and motion design, and breathing life into the academic projects that fuelled my passion.</p></div></li>
     </ol>
   </section>
