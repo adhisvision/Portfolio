@@ -10,7 +10,7 @@
 <link rel="preload" as="image" href="home-red-small.webp">
 <link rel="preload" as="script" href="vendor/gsap.min.js">
 <style>
-/* Portfolio: cards on a curved panoramic wall (measured from the reference recording), paper panel for each project */
+/* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
   --paper: #d8ccb2;
   --ink: #342d26;
@@ -43,8 +43,6 @@ body.is-grid #wall { touch-action: none; }   /* the grid takes the whole swipe (
 .topbar a { pointer-events: auto; text-decoration: none; color: rgba(246, 235, 211, .62); transition: color .2s ease; }
 .topbar > a:first-child, .topbar a[aria-current="page"], .topbar a:hover { color: var(--light); }
 .topbar nav { display: flex; gap: 6px; }
-body.is-open .topbar nav a { color: var(--ink-muted); }
-body.is-open .topbar nav a[aria-current="page"], body.is-open .topbar nav a:hover { color: var(--ink); }
 
 /* filters + view switch */
 .filters { position: fixed; z-index: 5; left: 50%; top: 21vh; transform: translateX(-50%); display: flex; align-items: center; gap: 40px; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; transition: opacity .5s ease, top .8s cubic-bezier(.22, 1, .36, 1); }
@@ -96,40 +94,17 @@ body.no-gl #wall { display: none; }
 .grid span { display: block; font-size: 14px; color: rgba(246, 235, 211, .55); }
 
 /* project view */
-.media { position: fixed; z-index: 6; left: 0; top: 0; bottom: 0; width: 66.6667vw; overflow-y: auto; padding: 88px 24px 24px 25px; display: flex; flex-direction: column; gap: 24px; visibility: hidden; opacity: 0; transition: opacity .45s ease, visibility 0s linear .45s; scrollbar-width: none; }
-.media::-webkit-scrollbar { display: none; }
-body.is-open .media.is-shown { visibility: visible; opacity: 1; transition: opacity .45s ease, visibility 0s; }
-/* each film and still sits on a soft, dimmed banner of its own cover, in its real shape */
-.mframe { position: relative; margin: 0; width: 100%; aspect-ratio: 1.6; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #140e09; flex: none; }
-.mframe::before { content: ""; position: absolute; inset: -40px; background: var(--bg) center / cover no-repeat; filter: blur(30px) brightness(.5) saturate(1.15); }
-.mframe > img, .mframe > video { position: relative; display: block; object-fit: contain; background: #000; border-radius: 3px; box-shadow: 0 22px 60px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35); }
-.mframe > .fit-h { height: 88%; width: auto; max-width: 92%; }
-.mframe > .fit-w { width: 88%; height: auto; max-height: 92%; }
-.flyer { position: fixed; z-index: 7; object-fit: cover; pointer-events: none; will-change: left, top, width, height, opacity; transition: opacity .45s ease; }
-.panel { position: fixed; z-index: 8; top: 0; right: 0; bottom: 0; width: 33.3333vw; background: var(--paper); color: var(--ink); overflow-y: auto; padding: 88px 24px 40px 26px; transform: translateX(101%); transition: transform .95s cubic-bezier(.7, 0, .2, 1); box-shadow: -18px 0 50px rgba(10, 6, 3, .35); }
-body.is-open .panel { transform: none; }
-.panel-top { display: flex; justify-content: space-between; align-items: center; font-size: 17px; font-weight: 500; letter-spacing: -0.02em; }
-.back { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
-.back svg { width: 15px; height: 12px; }
-.count { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.panel h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(44px, 3.4vw, 72px); line-height: 1; letter-spacing: -0.04em; color: var(--red); margin: 46px 0 40px; text-shadow: 0 0 14px rgba(178, 52, 31, .35); }
-.panel h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(28px, 2.15vw, 44px); line-height: 1.12; letter-spacing: -0.035em; margin: 0 0 30px; }
-.panel h2 .m { color: var(--ink-muted); display: block; }
-.panel h2 .d { color: var(--ink); display: block; }
-.panel .lead { font-size: 16px; line-height: 1.45; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-muted); max-width: 440px; margin: 0 0 38px; }
-.facts { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: 10px 22px; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; max-width: 560px; }
-@media (min-width: 810px) and (max-width: 1199px) { .facts { grid-template-columns: auto 1fr; } }
-.facts dt { color: var(--ink-muted); }
-.facts dd { margin: 0; color: var(--ink); }
-.sample-note { margin-top: 40px; font-size: 12px; color: var(--ink-muted); }
-/* phone: a floating "All projects" pill, as on the reference */
-.pills { display: none; }
-.pill { position: fixed; z-index: 12; bottom: 12px; height: 30px; padding: 0 13px; border-radius: 15px; display: inline-flex; align-items: center; gap: 9px;
-  background: rgba(225, 214, 190, .94); color: var(--ink); font-size: 13px; font-weight: 600; letter-spacing: -0.02em; text-decoration: none;
-  box-shadow: 0 4px 16px rgba(20, 12, 6, .25); opacity: 0; transform: translateY(12px); transition: opacity .45s ease .5s, transform .6s cubic-bezier(.22,1,.36,1) .5s; pointer-events: none; }
-.pill svg { width: 14px; height: 11px; }
-.pill.back2 { left: 12px; }
-body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
+/* a work opens as a popup in the middle: the film, its name under it, everything behind out of focus */
+.pop { position: fixed; z-index: 6; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 34px; background: rgba(10, 6, 3, .5); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; outline: none; }
+body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ease; }
+.pop-film { position: relative; width: min(76vw, calc((100vh - 240px) * var(--a, 1.7778))); width: min(76vw, calc((100svh - 240px) * var(--a, 1.7778))); aspect-ratio: var(--a, 1.7778); visibility: hidden; opacity: 0; transition: opacity .35s ease; }
+.pop.is-shown .pop-film { visibility: visible; opacity: 1; }
+.pop-film video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; border-radius: 4px; box-shadow: 0 30px 90px rgba(0, 0, 0, .6), 0 2px 10px rgba(0, 0, 0, .4); }
+.pop h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 1.9vw, 36px); line-height: 1.15; letter-spacing: -0.02em; color: #fff6e0; text-align: center; margin: 26px 24px 0; }
+.pop-x { position: absolute; right: -4px; top: -44px; width: 36px; height: 36px; display: grid; place-items: center; color: var(--light); opacity: .8; transition: opacity .2s ease; }
+.pop-x:hover, .pop-x:focus-visible { opacity: 1; } .pop-x svg { width: 18px; height: 18px; }
+#wall, .grid { transition: filter .5s ease; } body.is-open #wall, body.is-open .grid { filter: blur(14px); }
+.flyer { position: fixed; z-index: 7; object-fit: cover; border-radius: 4px; pointer-events: none; will-change: left, top, width, height, opacity; transition: opacity .45s ease; }
 .js .ink.pre { opacity: 0; }
 
 /* TV frame */
@@ -165,26 +140,13 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
   .note { display: none; }
   .grid { grid-template-columns: 1fr 1fr; padding: calc(15vh + 48px) 16px 12vh; gap: 22px 12px; }
   .grid b { font-size: 14px; } .grid span { font-size: 11px; }
-  .media { width: 100%; padding: 60px 14px 14px; gap: 12px; z-index: 9; top: auto; height: 100%; }
-  .panel { width: 100%; padding: 60px 16px 32px; }
-  body.is-open .topbar > a:first-child { color: var(--ink); }
-  /* phone project page, measured from the reference: no top link or counter; two floating pills at the bottom */
-  .panel { padding: 66px 15px 96px; }
-  .panel-top { display: none; }
-  .panel h1 { font-size: 34px; margin: 0 0 12px; }
-  .panel h2 { font-size: 17px; line-height: 1.25; letter-spacing: -0.03em; margin-bottom: 14px; }
-  .panel h2 .m, .panel h2 .d { display: inline; }
-  .panel h2 .m::after { content: " "; }
-  .panel .lead { font-size: 12.5px; line-height: 1.32; margin-bottom: 18px; }
-  .facts { font-size: 12.5px; line-height: 1.3; gap: 6px 12px; }
-  .panel-media { display: flex; flex-direction: column; gap: 10px; margin-top: 44px; }
-  .pills { display: block; }
-  .panel-media .mframe { aspect-ratio: 1; }
-  .panel-media .mframe > .fit-w { width: 92%; }
+  .pop { padding-top: 20px; }
+  .pop-film { width: min(92vw, calc((100vh - 230px) * var(--a, 1.7778))); width: min(92vw, calc((100svh - 230px) * var(--a, 1.7778))); }
+  .pop h1 { font-size: 20px; margin-top: 18px; }
 }
 /* phone held sideways */
 @media (min-width: 810px) and (max-height: 500px) { .filters { top: 17vh; } }
-@media (min-width: 810px) { .panel-media { display: none; } }
+@media (min-width: 810px) and (max-height: 500px) { .pop { padding-top: 40px; } .pop-film { width: min(70vw, calc((100vh - 140px) * var(--a, 1.7778))); } .pop h1 { font-size: 17px; margin-top: 10px; } .pop-x { right: -46px; top: -6px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
@@ -216,18 +178,10 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
 <div class="grid" aria-label="All works"></div>
 <div class="gframe" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 
-<div class="media" aria-label="Project images"></div>
-<aside class="panel" aria-label="Project details">
-  <div class="panel-top"><a class="back" href="portfolio.html"><svg viewBox="0 0 15 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 6H2M6.5 1.5 2 6l4.5 4.5"/></svg><span class="bk">All works</span></a><span class="count"></span></div>
+<div class="pop" role="dialog" aria-modal="true" tabindex="-1">
+  <div class="pop-film"></div>
   <h1 class="ink"></h1>
-  <h2 class="ink"><span class="m"></span><span class="d"></span></h2>
-  <p class="lead ink"></p>
-  <dl class="facts ink"></dl>
-  <div class="panel-media"></div>
-  <div class="pills">
-    <a class="pill back2" href="portfolio.html"><svg viewBox="0 0 15 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 6H2M6.5 1.5 2 6l4.5 4.5"/></svg><span class="bk">All works</span></a>
-  </div>
-</aside>
+</div>
 
 <script src="tv.js"></script>
 <script src="vendor/gsap.min.js"></script>
@@ -798,11 +752,11 @@ function show(grid, c) {
 }
 const showCats = () => show(catFrom && !noGl);   // back to where the category was opened
 function openCat(c, rect, j) {
-  if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect, j); return; }
+  if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect); return; }
   if (!tr) catFrom = inGrid();
   show(true, c);
 }
-function openCell(j, rect) { const i = list[j]; if (i >= NP) openCat(CATS[i - NP], rect, j); else openProject(i, true, rect, j); }
+function openCell(j, rect) { const i = list[j]; if (i >= NP) openCat(CATS[i - NP], rect, j); else openProject(i, true, rect); }
 document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => show(b.dataset.v === 'grid')));
 $('.crumb').addEventListener('click', () => { if (cat) showCats(); });
 const fallback = $('.grid');
@@ -818,24 +772,15 @@ fallback.addEventListener('click', e => {
   openProject(+a.dataset.i, true, a.querySelector('img').getBoundingClientRect());
 });
 
-/* ---------- project view: the card grows into the left column, the paper panel slides in ---------- */
-const media = $('.media'), panel = $('.panel');
-let openIdx = -1, busy = false, openedFromGrid = -1;
+/* ---------- a work: its card grows into a popup in the middle, the rest goes out of focus ---------- */
+const pop = $('.pop'), film = $('.pop-film');
+let openIdx = -1, busy = false, lastFocus = null;
 function fill(pi) {
   const p = PROJECTS[pi];
-  const fit = p.a < 1.6 ? 'fit-h' : 'fit-w';           // the frame is 1.6:1; tall pieces fill its height, wide ones its width
-  const wrap = inner => '<figure class="mframe" style="--bg:url(work/' + p.slug + '-cover.webp)">' + inner + '</figure>';
-  const film = wrap('<video class="film ' + fit + '" src="work/' + p.slug + '-film.mp4" poster="work/' + p.slug + '-cover.webp" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false" aria-label="' + p.title + ' — film"></video>');
-  const imgs = [film];   // just the film: no extra pictures
-  media.innerHTML = imgs.join('');
-  panel.querySelector('.panel-media').innerHTML = imgs.join('');
-  panel.querySelector('.count').textContent = String(pi + 1).padStart(2, '0') + ' / ' + String(PROJECTS.length).padStart(2, '0');
-  document.querySelectorAll('.bk').forEach(b => { b.textContent = cat ? cat.name : 'Works'; });   // where the back button goes
-  panel.querySelector('h1').textContent = p.title;
-  panel.querySelector('h2 .m').textContent = p.sub1;
-  panel.querySelector('h2 .d').textContent = p.sub2;
-  panel.querySelector('.lead').textContent = p.text || '';
-  panel.querySelector('.facts').innerHTML = [['Format', p.format], ['Length', p.len], ['Client', p.client], ['Year', p.year], ['Role', p.role]].filter(r => r[1]).map(r => '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>').join('');
+  pop.style.setProperty('--a', p.a);
+  film.innerHTML = '<video src="work/' + p.slug + '-film.mp4" poster="work/' + p.slug + '-cover.webp" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate" disablepictureinpicture disableremoteplayback oncontextmenu="return false" aria-label="' + p.title + '"></video>'
+    + '<button type="button" class="pop-x" aria-label="Close"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16"/></svg></button>';
+  pop.querySelector('h1').textContent = p.title; pop.setAttribute('aria-label', p.title);
   document.title = p.title + ' — Adhithyan Sivakumar';
 }
 function frameRect() { return { left: W / 2 - CW / 2, top: H / 2 - CH / 2, width: CW, height: CH }; }
@@ -856,56 +801,36 @@ function flyTo(img, from, to, dur, done, o = {}) {
   };
   requestAnimationFrame(step);
 }
-function openProject(pi, animate, fromRect, gridJ) {
+function openProject(pi, animate, fromRect) {
   if (busy || openIdx === pi) return; busy = true; openIdx = pi;
   stopVideo();
   fill(pi);
   history.replaceState(null, '', '#' + PROJECTS[pi].slug);
-  document.body.classList.add('is-open'); media.classList.remove('is-shown'); media.scrollTop = 0; panel.scrollTop = 0;
-  gframe.classList.remove('is-on');
-  ['h1', 'h2', '.lead', '.facts'].forEach(s => panel.querySelector(s).classList.add('pre'));
-  const reveal = () => ['h1', 'h2', '.lead', '.facts'].forEach((s, k) => inkIn(panel.querySelector(s), 120 * k, 850));
-  if (phone()) { setTimeout(reveal, 500); others = 0; kick(); busy = false; return; }
-  const first = { src: 'work/' + PROJECTS[pi].slug + '-cover.webp' };   // the card's cover grows into the film's frame
-  const mw = innerWidth * 0.666667 - 49, to = { left: 25, top: 88, width: mw, height: mw / 1.6 };
-  const from = fromRect || frameRect();
-  openedFromGrid = gridJ !== undefined ? gridJ : -1;
-  if (openedFromGrid >= 0) gHide = openedFromGrid; else if (!fromRect) hideSlot = slotNow();
-  animOthers(0, 600);
-  flyTo(first.src, from, to, animate ? 1100 : 1, () => { media.classList.add('is-shown'); busy = false; }, { fadeOut: true });
-  setTimeout(reveal, 520);
+  lastFocus = document.activeElement;
+  document.body.classList.add('is-open'); pop.classList.remove('is-shown'); gframe.classList.remove('is-on');
+  const h1 = pop.querySelector('h1'), v = film.querySelector('video'), r = film.getBoundingClientRect();
+  h1.classList.add('pre'); setTimeout(() => inkIn(h1, 0, 700), 380);
+  flyTo('work/' + PROJECTS[pi].slug + '-cover.webp', fromRect || frameRect(), { left: r.left, top: r.top, width: r.width, height: r.height }, animate ? 750 : 1, () => {
+    pop.classList.add('is-shown'); busy = false;
+    if (openIdx === pi) { pop.focus({ preventScroll: true }); v.play().catch(() => {}); }   // it was clicked to be watched; where the browser says no, the play button is there
+  }, { fadeOut: true });
 }
 function closeProject() {
-  document.querySelectorAll('.media video, .panel-media video').forEach(v => v.pause());   // the film stops when the project closes
   if (busy || openIdx < 0) return; busy = true;
-  const pi = openIdx; openIdx = -1;
+  const pi = openIdx, r = film.getBoundingClientRect(); openIdx = -1;
+  film.querySelector('video').pause();
   history.replaceState(null, '', location.pathname);
   document.title = 'Portfolio — Adhithyan Sivakumar';
-  media.querySelectorAll('video').forEach(v => v.pause());
-  if (phone()) { document.body.classList.remove('is-open'); others = 1; hideSlot = 1e9; gHide = -1; kick(); busy = false; return; }
-  const fm = media.querySelector('.mframe'), r = fm.getBoundingClientRect(), first = { src: 'work/' + PROJECTS[pi].slug + '-cover.webp' };
-  media.classList.remove('is-shown');
-  let to;
-  if (inGrid()) {
-    let j = list.indexOf(pi); if (j < 0) j = Math.max(0, list.findIndex(i => i >= NP && CATS[i - NP].items.includes(pi)));
-    const rr = gridRect(j);
-    if (rr.top < G.top - 10 || rr.top + rr.height > H * 0.9) { gTarget = gScroll = Math.max(0, Math.min(gMax(), gScroll + rr.top - G.top)); }
-    gHide = j; to = gridRect(j);
-  } else {
-    hideSlot = slotNow(); to = frameRect();
-  }
-  kick();
-  document.body.classList.remove('is-open');
-  flyTo(first.src, { left: r.left, top: r.top, width: r.width, height: r.height }, to, 1000, () => { hideSlot = 1e9; gHide = -1; kick(); busy = false; }, { fadeIn: true, fadeOut: !inGrid() });
-  setTimeout(() => animOthers(1, 700), 250);
+  let to = frameRect();
+  if (noGl) { const a = fallback.querySelector('a[data-i="' + pi + '"] img') || fallback.querySelector('a img'); to = a.getBoundingClientRect(); }
+  else if (inGrid()) to = gridRect(Math.max(0, list.findIndex(i => i === pi || (i >= NP && CATS[i - NP].items.includes(pi)))));
+  pop.classList.remove('is-shown'); document.body.classList.remove('is-open'); kick();
+  flyTo('work/' + PROJECTS[pi].slug + '-cover.webp', { left: r.left, top: r.top, width: r.width, height: r.height }, to, 650, () => {
+    busy = false; if (openIdx < 0) film.innerHTML = '';   // the film stops loading too
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }, { fadeIn: true, fadeOut: true });
 }
-function animOthers(to, dur) {
-  const from = others, t0 = performance.now();
-  const step = t => { const p = Math.min(1, (t - t0) / dur); others = from + (to - from) * (1 - Math.pow(1 - p, 3)); draw(); if (p < 1) requestAnimationFrame(step); };
-  requestAnimationFrame(step);
-}
-$('.back').addEventListener('click', e => { e.preventDefault(); closeProject(); });
-$('.pill.back2').addEventListener('click', e => { e.preventDefault(); closeProject(); });
+pop.addEventListener('click', e => { if (!e.target.closest('video, h1')) closeProject(); });   // the cross, or anywhere outside the film
 
 
 /* ---------- start ---------- */
