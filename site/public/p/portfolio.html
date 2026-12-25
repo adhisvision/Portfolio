@@ -209,7 +209,7 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
   <button type="button" class="crumb" aria-label="Works, all categories"><svg viewBox="0 0 15 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 6H2M6.5 1.5 2 6l4.5 4.5"/></svg><span class="cw">Works</span></button><span class="cn" aria-live="polite"></span>
   <div class="views" role="group" aria-label="View">
     <button type="button" data-v="wall" aria-pressed="true" aria-label="Categories"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" color="#f6ebd3"><rect x="7" y="2" width="10" height="12" rx="1"/><rect x="1" y="5" width="4" height="6" rx=".8"/><rect x="19" y="5" width="4" height="6" rx=".8"/></svg></button>
-    <button type="button" data-v="grid" aria-pressed="false" aria-label="All works in a grid"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" color="#f6ebd3"><rect x="1" y="1" width="10" height="6" rx=".8"/><rect x="13" y="1" width="10" height="6" rx=".8"/><rect x="1" y="9" width="10" height="6" rx=".8"/><rect x="13" y="9" width="10" height="6" rx=".8"/></svg></button>
+    <button type="button" data-v="grid" aria-pressed="false" aria-label="Categories in a grid"><svg viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="1.6" color="#f6ebd3"><rect x="1" y="1" width="10" height="6" rx=".8"/><rect x="13" y="1" width="10" height="6" rx=".8"/><rect x="1" y="9" width="10" height="6" rx=".8"/><rect x="13" y="9" width="10" height="6" rx=".8"/></svg></button>
   </div>
 </div>
 
@@ -285,8 +285,8 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }, false);
 cv.addEventListener('webglcontextrestored', () => { location.replace(location.pathname + location.search + location.hash); }, false);
 const NP = PROJECTS.length, COLS = 5, ROWS = Math.ceil((NP + CATS.length) / 5), CELL_W = 768, CELL_H = 480;   // the cover sheet holds every project
 let CAP_H = 120;   // caption cell height: phone captions are bigger (measured from the reference phone recording)   // cover cells are 1.6:1; caption cells sit under them in a second atlas
-const all = PROJECTS.map((p, i) => i), wallList = CATS.map((c, k) => NP + k);   // the wall holds the categories (after the projects on the cover sheet)
-let list = all, cat = null;                      // the grid: every project, or one category's
+const wallList = CATS.map((c, k) => NP + k);   // the wall holds the categories (after the projects on the cover sheet)
+let list = wallList, cat = null, catFrom = false;   // the grid: the categories, or one category's works (and whether it was opened from the grid)
 let ez = 1;   // the arrival from Home: the wall itself starts close up (2x) and pulls back
 let scroll = 0, target = 0, lastWheel = 0, zoom = 1, fade = 1, fadeTarget = 1, others = 1, hideSlot = 1e9, dpr = 1;
 let W = 0, H = 0, CW = 0, CH = 0, GAP = 0, PITCH = 0, BEND = { a: 0.72, k: 0.67, q: 0.6 };
@@ -394,13 +394,29 @@ vec4 gridAt(float x, float y, float aa){
   }
   return t * mx;   // caption atlas is premultiplied white text
 }
+float grainAt(vec2 p){ return fract(sin(dot(floor(p), vec2(12.9898, 78.233))) * 43758.5453); }
 vec4 grid(vec2 f, vec2 res){
-  // flat cards, plain scroll; they fade out softly just below the header so its text stays readable
-  float X = f.x - res.x * .5, yy = f.y - uG2.y + uG2.z;
-  float pr = floor(yy / uG.z), inImg = step(yy - pr * uG.z, uG.x / 1.6);   // 1 on a picture, 0 on its caption
-  float cax = 1.6 * X / (res.x * .5) * inImg;   // the thin colour fringe on the pictures' side edges
-  vec4 cg = gridAt(X, yy, 1.2), cr = gridAt(X - cax, yy, 1.2), cbb = gridAt(X + cax, yy, 1.2);
-  return vec4(cr.r, cg.g, cbb.b, max(cg.a, max(cr.a, cbb.a))) * smoothstep(uGR.x - uGR.z, uGR.x, f.y);
+  // flat cards, plain scroll. Toward the top and bottom the picture goes the way it does at the edge of an old set's tube:
+  // the colours come apart, it softens, warms and burns down to dark, with scan lines and grain
+  float X = f.x - res.x * .5, yy = f.y - uG2.y + uG2.z, sideX = X / (res.x * .5);
+  float et = 1. - smoothstep(uGR.x - uGR.z, uGR.x, f.y), eb = smoothstep(uGR.y, res.y, f.y), e = max(et, eb);
+  float dir = et > eb ? -1. : 1., px = clamp(res.x / 1917., .5, 1.);
+  float fade = e * e * (3. - 2. * e);
+  float sy = dir * 9. * px * e, sx = 1.6 * sideX;                  // red spreads outward, blue pulls in
+  vec4 cg = gridAt(X, yy, 1.2), cr = gridAt(X - sx, yy - sy, 1.2), cbb = gridAt(X + sx, yy + sy, 1.2);
+  vec4 c = vec4(cr.r, cg.g, cbb.b, max(cg.a, max(cr.a, cbb.a)));
+  if (e > .001) {
+    vec4 s = c; float w = 1.;                                       // soft focus
+    for (int k = 1; k <= 3; k++) { float d = float(k) * 2.2 * px * e; s += gridAt(X, yy - d, 1.2) + gridAt(X, yy + d, 1.2); w += 2.; }
+    c = mix(c, s / w, min(1., e * 1.6) * .8);
+    float l = dot(c.rgb, vec3(.3, .59, .11));
+    vec3 warm = vec3(l * 1.12, l * .72, l * .38);                   // the burn: amber, like the lamps in the room
+    c.rgb = mix(c.rgb, warm, .75 * smoothstep(.1, .8, e));
+    c.rgb *= 1. - .3 * smoothstep(.0, .5, e) * (.5 + .5 * sin(f.y * 2.0944));   // scan lines, 3px apart
+    c.rgb *= 1. + (grainAt(f + yy) - .5) * .5 * e;
+    c *= 1. - fade;
+  }
+  return c;
 }
 
 void main(){
@@ -440,14 +456,15 @@ function size() {
   G.ye = phone() ? phoneTabsEnd + 46 : tabsY + Math.max(80, colW * 0.21);
   G.r = phone() ? 24 : Math.max(46, colW * 0.14);
   G.top = phone() ? G.ye + 22 : Math.max(G.ye + 6, tabsY + Math.max(100, colW * 0.26));
-  G.yb = H * 0.99;
+  G.yb = H * (phone() ? 0.9 : 0.86);   // the old-tube edge at the bottom starts here
+  G.r = Math.max(G.r, phone() ? 40 : 64);
   if (gl) gl.viewport(0, 0, cv.width, cv.height);
   scroll = target = Math.round(target / (PITCH || 1)) * PITCH;
   gTarget = gScroll = Math.min(gScroll, gMax());
 }
 const gRows = () => Math.ceil(list.length / G.cols);
-// the scroll ends when the last row's caption line reaches the bottom of the screen (as on the reference)
-const gMax = () => Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH - H * 0.985);
+// the scroll ends with the last row's caption line clear of the bottom edge
+const gMax = () => Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH - H * (phone() ? 0.92 : 0.9));
 function loadAtlas() {
   const atlas = document.createElement('canvas'); atlas.width = COLS * CELL_W; atlas.height = ROWS * CELL_H;
   const ax = atlas.getContext('2d', { willReadFrequently: true });
@@ -477,10 +494,10 @@ function loadAtlas() {
     im.src = c ? 'cats/' + c.key + '-wide.webp' : 'work/' + p.slug + '-card.webp';
   });
   // the cards on screen first (the middle one and two each side); the wall opens with them, the rest follow
-  const n = wallList.length, first = [...new Set([0, 1, n - 1, 2, n - 2].map(k => wallList[(k + n) % n]))], rest = [...wallList, ...all].filter(i => !first.includes(i));
+  const n = wallList.length, first = [...new Set([0, 1, n - 1, 2, n - 2].map(k => wallList[(k + n) % n]))], rest = [...wallList, ...PROJECTS.map((p, i) => i)].filter(i => !first.includes(i));
   const covers = Promise.all(first.map(cover));
   return Promise.all([covers, fontsReady]).then(() => {
-    PROJECTS.forEach((p, i) => {
+    [...PROJECTS, ...CATS.map(c => ({ title: c.name, type: c.items.length + (c.items.length === 1 ? ' work' : ' works') }))].forEach((p, i) => {
       const x0 = (i % COLS) * CELL_W, y0 = Math.floor(i / COLS) * CAP_H;
       const k = capPhone ? 1.85 : 1.07;   // phone: ~14px text under a card that fills the screen
       cx.fillStyle = 'rgba(246,235,211,1)'; cx.font = '600 ' + 27 * k + 'px Manrope, system-ui, sans-serif'; cx.textBaseline = 'alphabetic';
@@ -664,7 +681,7 @@ addEventListener('wheel', e => {
 addEventListener('keydown', e => {
   if (isOpen()) { if (e.key === 'Escape') closeProject(); return; }
   if (e.target.closest && e.target.closest('button, a') && e.key === 'Enter') return;
-  if (inGrid()) { if (e.key === 'Escape') showCats(); if (e.key === 'ArrowDown') { gTarget = Math.min(gMax(), gTarget + G.pitch); kick(); } if (e.key === 'ArrowUp') { gTarget = Math.max(0, gTarget - G.pitch); kick(); } return; }
+  if (inGrid()) { if (e.key === 'Escape' && cat) showCats(); if (e.key === 'ArrowDown') { gTarget = Math.min(gMax(), gTarget + G.pitch); kick(); } if (e.key === 'ArrowUp') { gTarget = Math.max(0, gTarget - G.pitch); kick(); } return; }
   if (e.key === 'ArrowRight') { target = (Math.round(target / PITCH) + 1) * PITCH; kick(); }
   if (e.key === 'ArrowLeft') { target = (Math.round(target / PITCH) - 1) * PITCH; kick(); }
   if (e.key === 'Enter') openCat(catAt(slotNow()));
@@ -720,7 +737,7 @@ function gridRect(j) {
 }
 function clickAt(x, y) {
   if (tr) return;
-  if (inGrid()) { const h = gridAt(x, y); if (h) openProject(list[h.j], true, h.rect, h.j); return; }
+  if (inGrid()) { const h = gridAt(x, y); if (h) openCell(h.j, h.rect); return; }
   if (Math.abs(y - H / 2) > CH * 0.75) return;
   const i = slotAtX(x); if (i === null) return;
   if (i === Math.round(target / PITCH) && Math.abs(scroll - target) < PITCH * 0.2) { scroll = target; draw(); openCat(catAt(i)); }
@@ -760,12 +777,12 @@ function setCaption(c) {
   inkIn(capB, 0, 650); inkIn(capS, 90, 650);
 }
 
-/* ---------- views: the categories (the wall), one category's works, or every work (both in the grid) ---------- */
+/* ---------- views: the categories (the wall), the categories in the bento grid, or one category's works (also the grid) ---------- */
 function show(grid, c) {
   if (tr) { tr.next = () => show(grid, c); return; }
   const was = inGrid(), nc = c || null;
   if (!noGl && grid === was && nc === cat) return;
-  const setList = () => { if (grid) { list = nc ? nc.items : all; gTarget = gScroll = 0; } buildFallback(grid); };
+  const setList = () => { if (grid) { list = nc ? nc.items : wallList; gTarget = gScroll = 0; } buildFallback(grid); };
   const setHead = () => {   // the header changes while it is out of sight
     cat = nc;
     document.body.classList.toggle('is-grid', grid || noGl); document.body.classList.toggle('in-cat', !!cat);
@@ -788,14 +805,19 @@ function show(grid, c) {
   } };
   kick();
 }
-const showCats = () => show(false);
-function openCat(c) { if (c.items.length === 1 && !noGl) openProject(c.items[0], true); else show(true, c); }
+const showCats = () => show(catFrom && !noGl);   // back to where the category was opened
+function openCat(c, rect, j) {
+  if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect, j); return; }
+  if (!tr) catFrom = inGrid();
+  show(true, c);
+}
+function openCell(j, rect) { const i = list[j]; if (i >= NP) openCat(CATS[i - NP], rect, j); else openProject(i, true, rect, j); }
 document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => show(b.dataset.v === 'grid')));
 $('.crumb').addEventListener('click', () => { if (cat) showCats(); });
 const fallback = $('.grid');
 let noGl = false;   // the plain grid's pictures are only fetched when that grid is what people see
 function buildFallback(grid) {
-  const src = noGl ? 'loading="lazy" src' : 'data-src', cats = noGl && !grid;
+  const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
   fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="" ' + src + '="cats/' + c.key + '-wide.webp"><b>' + c.name + '</b><span>' + c.items.length + (c.items.length === 1 ? ' work' : ' works') + '</span></a>').join('')
     : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-card.webp"><b>' + p.title + '</b><span>' + p.type + '</span></a>'; }).join('');
 }
@@ -817,7 +839,7 @@ function fill(pi) {
   media.innerHTML = imgs.join('');
   panel.querySelector('.panel-media').innerHTML = imgs.join('');
   panel.querySelector('.count').textContent = String(pi + 1).padStart(2, '0') + ' / ' + String(PROJECTS.length).padStart(2, '0');
-  document.querySelectorAll('.bk').forEach(b => { b.textContent = cat ? cat.name : inGrid() || noGl ? 'All works' : 'Works'; });   // where the back button goes
+  document.querySelectorAll('.bk').forEach(b => { b.textContent = cat ? cat.name : 'Works'; });   // where the back button goes
   panel.querySelector('h1').textContent = p.title;
   panel.querySelector('h2 .m').textContent = p.sub1;
   panel.querySelector('h2 .d').textContent = p.sub2;
@@ -874,7 +896,7 @@ function closeProject() {
   media.classList.remove('is-shown');
   let to;
   if (inGrid()) {
-    let j = list.indexOf(pi); if (j < 0) j = 0;
+    let j = list.indexOf(pi); if (j < 0) j = Math.max(0, list.findIndex(i => i >= NP && CATS[i - NP].items.includes(pi)));
     const rr = gridRect(j);
     if (rr.top < G.top - 10 || rr.top + rr.height > H * 0.9) { gTarget = gScroll = Math.max(0, Math.min(gMax(), gScroll + rr.top - G.top)); }
     gHide = j; to = gridRect(j);
