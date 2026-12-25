@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-hero-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my34i45x">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my35m5pk">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), paper panel for each project */
 :root {
@@ -48,6 +48,7 @@ body.is-open .topbar nav a[aria-current="page"], body.is-open .topbar nav a:hove
 
 /* filters + view switch */
 .filters { position: fixed; z-index: 5; left: 50%; top: 21vh; transform: translateX(-50%); display: flex; align-items: center; gap: 40px; white-space: nowrap; font-size: 17px; font-weight: 600; letter-spacing: -0.02em; transition: opacity .5s ease, top .8s cubic-bezier(.22, 1, .36, 1); }
+body.is-switch .filters, body.is-switch .caption { opacity: 0; pointer-events: none; transition: opacity .22s ease .1s; }
 body.is-grid .filters { top: 12.2vh; }   /* the tabs rise in the grid view, as on the reference */
 .crumb { display: inline-flex; align-items: center; color: var(--light); cursor: default; }
 .crumb svg { width: 15px; height: 12px; margin-right: 0; margin-left: -15px; opacity: 0; transform: translateX(6px); transition: opacity .25s ease, transform .25s ease, margin .25s ease; }
@@ -60,7 +61,7 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 .views svg { width: 24px; height: 16px; display: block; }
 
 /* the fixed centre frame the cards slide through */
-.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 17px); height: calc(var(--ch) + 13px); transform: translate(-50%, -50%) perspective(calc(var(--ch) * 3.6)) rotateX(-4deg); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
+.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 17px); height: calc(var(--ch) + 13px); transform: translate(-50%, -50%) scale(var(--fs, 1)) perspective(calc(var(--ch) * 3.6)) rotateX(var(--rx, -3.6deg)) rotateY(var(--ry, 0deg)); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
 .frame i { position: absolute; width: 13px; height: 13px; }
 .frame i::before, .frame i::after { content: ""; position: absolute; background: rgba(246, 235, 211, .85); }
 .frame i::before { left: 6px; top: 0; width: 1px; height: 13px; }
@@ -190,10 +191,10 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my34i45x">
-<link rel="stylesheet" href="transitions.css?v=my34i45x">
-<script src="transitions.js?v=my34i45x"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my34i45x">
+<link rel="stylesheet" href="shared.css?v=my35m5pk">
+<link rel="stylesheet" href="transitions.css?v=my35m5pk">
+<script src="transitions.js?v=my35m5pk"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my35m5pk">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -231,16 +232,17 @@ body.is-open .pill { opacity: 1; transform: none; pointer-events: auto; }
   </div>
 </aside>
 
-<script src="tv.js?v=my34i45x"></script>
-<script src="vendor/gsap.min.js?v=my34i45x"></script>
+<script src="tv.js?v=my35m5pk"></script>
+<script src="vendor/gsap.min.js?v=my35m5pk"></script>
 <script>
 const PROJECTS = [{"slug": "zivy-promo", "title": "Zivy Promo Video", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.7778, "len": "0:53", "format": "Landscape · 16:9"}, {"slug": "celio-naruto", "title": "Celio × Naruto", "type": "Celio", "cat": "brand", "folder": "Celio", "client": "", "work": "", "sub1": "Celio", "sub2": "", "a": 0.5625, "len": "0:20", "format": "Vertical reel · 9:16"}, {"slug": "bfc-the-boys", "title": "BFC Match Day — The Boys", "type": "Sports · BFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · BFC", "sub2": "", "a": 0.5625, "len": "0:15", "format": "Vertical reel · 9:16"}, {"slug": "colorshine", "title": "Colorshine — Built to Last", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 1.7778, "len": "0:42", "format": "Landscape · 16:9"}, {"slug": "mysore-dasara", "title": "CA Dasara Mysore", "type": "Motion Graphic Reels · Vox style", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels · Vox style", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "mario-hiring", "title": "Mario Hiring", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.0, "len": "0:53", "format": "Square · 1:1"}, {"slug": "dabl-edcon", "title": "Dabl EDCON Recap", "type": "Dabl", "cat": "dabl", "folder": "Dabl", "client": "", "work": "", "sub1": "Dabl", "sub2": "", "a": 1.7778, "len": "0:35", "format": "Landscape · 16:9"}, {"slug": "king-of-kotha", "title": "King of Kotha Poster Animation", "type": "Sports · KBFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · KBFC", "sub2": "", "a": 0.5625, "len": "0:16", "format": "Vertical reel · 9:16"}, {"slug": "tdh-christmas", "title": "TDH Christmas", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 0.5625, "len": "0:46", "format": "Vertical reel · 9:16"}, {"slug": "white-gold-reel", "title": "White Gold New Reel", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:54", "format": "Vertical reel · 9:16"}, {"slug": "ganesh-chaturthi", "title": "ISH Ganesh Chaturthi", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:18", "format": "Vertical reel · 9:16"}, {"slug": "yrg-logo", "title": "YRG New Logo Animation", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "1:20", "format": "Landscape · 16:9"}, {"slug": "vijay-malik", "title": "Vijay Malik", "type": "Sports", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports", "sub2": "", "a": 0.5625, "len": "0:14", "format": "Vertical reel · 9:16"}, {"slug": "kalai-launch", "title": "Kalai Launching", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "core-leadership", "title": "Core Leadership", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:34", "format": "Vertical reel · 9:16"}, {"slug": "wg-comment-reel", "title": "WG Comment Reel", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:30", "format": "Vertical reel · 9:16"}, {"slug": "rcb-ooh", "title": "RCB", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-onam", "title": "WG Festive Ad — Onam", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:09", "format": "Vertical reel · 9:16"}, {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 0.8, "len": "0:06", "format": "Portrait · 4:5"}, {"slug": "kantara-ooh", "title": "Kantara", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-sale", "title": "WG Sale Ad", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "amudham-logo", "title": "Amudham Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}, {"slug": "bfc-ooh", "title": "BFC", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "rukmani", "title": "Rukmani Post", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "life-at-unico", "title": "Life @ Unico Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}];
 
 
 /* The categories, in the client's order: the horizontal wall shows these. Picture: cats/<key>-wide.webp (768 x 480).
-   A project belongs to the category named in its "cat". A category with one work opens that work directly. */
-const CATS = [['2d', '2D animation'], ['ai', 'AI'], ['brand', 'Brand stories & reels'], ['dabl', 'Dabl'], ['logos', 'Logos & titles'], ['motion', 'Motion graphic reels'], ['ooh', 'OoH'], ['sports', 'Sports']]
-  .map(([key, name]) => ({ key, name, items: PROJECTS.map((p, i) => i).filter(i => PROJECTS[i].cat === key) })).filter(c => c.items.length);
+   A project belongs to the category named in its "cat". A category with one work opens that work directly.
+   The last name is the work whose short clip plays inside the card when it rests in the centre. */
+const CATS = [['2d', '2D animation', 'zivy-promo'], ['ai', 'AI', 'colorshine'], ['brand', 'Brand stories & reels', 'yrg-logo'], ['dabl', 'Dabl', 'dabl-edcon'], ['logos', 'Logos & titles', 'amudham-logo'], ['motion', 'Motion graphic reels', 'kalai-launch'], ['ooh', 'OoH', 'rcb-ooh'], ['sports', 'Sports', 'vijay-malik']]
+  .map(([key, name, clip]) => ({ key, name, clip, items: PROJECTS.map((p, i) => i).filter(i => PROJECTS[i].cat === key) })).filter(c => c.items.length);
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const phone = () => innerWidth < 810;
@@ -289,7 +291,7 @@ let ez = 1;   // the arrival from Home: the wall itself starts close up (2x) and
 let scroll = 0, target = 0, lastWheel = 0, zoom = 1, fade = 1, fadeTarget = 1, others = 1, hideSlot = 1e9, dpr = 1;
 let W = 0, H = 0, CW = 0, CH = 0, GAP = 0, PITCH = 0, BEND = { a: 0.72, k: 0.67, q: 0.6 };
 // grid
-let gVel = 0, gmix = 0, gmixTarget = 0, gScroll = 0, gTarget = 0, G = { colW: 0, gap: 0, pitch: 0, capH: 0, cols: 2, top: 0, cz: 0, hz: 0 }, gHide = -1;
+let gVel = 0, gmixTarget = 0, gScroll = 0, gTarget = 0, G = { colW: 0, gap: 0, pitch: 0, capH: 0, cols: 2, top: 0, cz: 0, hz: 0 }, gHide = -1;
 const u = {};
 let prog = null;
 const VS = `#version 300 es
@@ -298,6 +300,7 @@ const FS = `#version 300 es
 precision highp float; precision highp int;
 uniform sampler2D uAtlas, uCap, uVid;
 uniform vec2 uRes; uniform vec3 uCard;
+uniform float uBlur; uniform vec2 uTilt;   // the wall coming into focus; the mouse, -1..1 from the middle
 uniform float uVidA, uVidIn;   // the playing video's width / height; how far it has come in (0..1)
 uniform float uEz; uniform float uScroll, uZoom, uFade, uOthers, uHide, uN, uBendOn, uDpr, uA, uK, uQ, uMode, uAlpha, uHasVid, uVidProg, uGVel;
 uniform int uIdx[40]; uniform int uVidItem, uGHide;
@@ -309,17 +312,15 @@ vec3 itemRGB(int idx, vec2 uv){
   vec2 st = (cell + uv * vec2(${(CELL_W - 2) / CELL_W}, ${(CELL_H - 2) / CELL_H}) + vec2(${1 / CELL_W}, ${1 / CELL_H})) / vec2(${COLS}., ${ROWS}.);
   if (idx == uVidItem && uHasVid > .5) {   // the centre card: its banner, with the film playing inside in its own shape
     float ca = ${CELL_W / CELL_H};
-    vec3 ban = textureLod(uAtlas, st, 3.5).rgb * .55;                      // the cover, soft and dimmed, as the banner
-    float sc = min(.84 * ca / uVidA, .84) * (.93 + .07 * uVidIn);         // the film fits inside 84 % of the card, growing in
-    vec2 sz = vec2(sc * uVidA / ca, sc), lo = .5 - sz / 2. + vec2(0., (1. - uVidIn) * .32);   // rises from below into the centre
+    float inn = 1. - pow(1. - uVidIn, 3.);
+    vec3 ban = textureLod(uAtlas, st, 0.).rgb * (1. - .55 * inn);          // the cover, dimmed
+    float sc = min(.74 * ca / uVidA, .84);                                // the film: three quarters of the card, whole
+    vec2 sz = vec2(sc * uVidA / ca, sc), lo = .5 - sz / 2. + vec2(0., (1. - inn) * (.5 + sc / 2.));   // slides up from under the card's lower edge, and back down
     vec2 f = (uv - lo) / sz;
-    vec2 dd = max(max(lo - uv, uv - (lo + sz)), 0.);
-    vec3 full = textureLod(uAtlas, st, 0.).rgb;
-    ban = mix(full, ban * (1. - .45 * exp(-length(dd * vec2(ca, 1.)) * 28.)), uVidIn);   // the banner dims and softens as the film comes in
-    if (f.x >= 0. && f.y >= 0. && f.x <= 1. && f.y <= 1.) return mix(ban, texture(uVid, f).rgb, uVidIn);
+    if (f.x >= 0. && f.y >= 0. && f.x <= 1. && f.y <= 1.) return texture(uVid, f).rgb;
     return ban;
   }
-  return texture(uAtlas, st).rgb;
+  return texture(uAtlas, st, uBlur).rgb;
 }
 
 // ---- the wall (measured from the client's reference): flat in the middle, then the ends open up more and more until the screen edge
@@ -346,9 +347,10 @@ vec4 wall(vec2 f, vec2 res){
   float hx = res.x * .5;
   float X = (f.x - hx) / hx, Y = f.y - res.y * .5;
   float b = bendAt(X);
-  float Hs = (1. + uK * b) * uZoom;
+  float tp = 1. + .04 * uTilt.x * X;                          // the side the mouse is on comes a little closer
+  float Hs = (1. + uK * b) * uZoom * tp;
   float yw = Y / Hs;
-  X /= 1. - .019 * clamp(yw / uCard.y, -.6, .6);   // leaning a touch: every card is a little wider at its top than at its foot
+  X /= tp * (1. - (.017 - .012 * uTilt.y) * clamp(yw / uCard.y, -.6, .6));   // leaning a touch: every card is a little wider at its top than at its foot
   float s = arcAt(X, hx) / uZoom;
   float slot0 = floor(uScroll / (uCard.x + uCard.z) + .5);
   // colour fringes like a lens: red spreads outward, blue pulls in to the middle, and blue runs out just before the screen edge (the yellow rim)
@@ -445,7 +447,7 @@ function compile() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   ['uAtlas', 'uCap', 'uVid', 'uRes', 'uCard', 'uScroll', 'uZoom', 'uEz', 'uFade', 'uOthers', 'uHide', 'uN', 'uBendOn', 'uDpr', 'uIdx', 'uA', 'uK', 'uQ',
-   'uMode', 'uAlpha', 'uVidA', 'uVidIn', 'uHasVid', 'uVidProg', 'uVidItem', 'uGHide', 'uG', 'uG2', 'uGVel', 'uGR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
+   'uMode', 'uAlpha', 'uVidA', 'uVidIn', 'uBlur', 'uTilt', 'uHasVid', 'uVidProg', 'uVidItem', 'uGHide', 'uG', 'uG2', 'uGVel', 'uGR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   return true;
 }
@@ -537,23 +539,32 @@ function loadAtlas() {
 }
 
 /* ---------- hover video: the card under the mouse plays its clip, straight into the GPU ---------- */
-let vidT0 = 0;
 let vidTex = null, vid = null, vidItem = -1, vidReady = false, capPhone = false, capTex = null;
 const vids = {};
-function playVideo(pi) {
-  if (pi === vidItem) return;
+let want = -1, vidIn = 0;   // the card that should be playing; how far its film has come in (0..1)
+const slowNet = () => { const c = navigator.connection; return !!(c && (c.saveData || /2g/.test(c.effectiveType || ''))); };
+function playVideo(cell) { if (cell !== want) { want = cell; kick(); } }
+function stopVideo() { want = -1; if (vid) vid.pause(); vid = null; vidItem = -1; vidReady = false; vidIn = 0; kick(); }
+function startVideo(cell) {
   if (vid) vid.pause();
-  vidItem = pi; vidReady = false; vid = null;
-  if (pi < 0) { kick(); return; }
-  let v = vids[pi];
+  vidItem = cell; vidReady = false; vid = null; vidIn = 0;
+  if (cell < 0) return;
+  const slug = cell >= NP ? CATS[cell - NP].clip : PROJECTS[cell].slug;
+  let v = vids[slug];
   if (!v) {
     v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-    v.src = 'work/' + PROJECTS[pi].slug + '.mp4'; vids[pi] = v;
+    v.src = 'work/' + slug + '.mp4'; vids[slug] = v;
   }
   vid = v; v.currentTime = 0;
-  const go = () => { if (vid === v) { if (!vidReady) vidT0 = performance.now(); vidReady = true; kick(); } };
+  const go = () => { if (vid === v) { vidReady = true; kick(); } };
   v.play().then(go, () => {});
   if (v.readyState >= 2) go(); else v.addEventListener('loadeddata', go, { once: true });
+}
+function stepVideo(dt) {
+  if (want !== vidItem) {   // the old film leaves first
+    vidIn = vidReady && !reduce ? Math.max(0, vidIn - dt / (inGrid() ? 0.25 : 0.4)) : 0;
+    if (vidIn === 0) startVideo(want);
+  } else if (vidReady) vidIn = reduce ? 1 : Math.min(1, vidIn + dt / 0.75);
 }
 function uploadVideo() {
   if (!vid || !vidReady || vid.readyState < 2) return false;
@@ -582,19 +593,48 @@ function draw() {
   const hasVid = uploadVideo();
   gl.uniform2f(u.uRes, cv.width, cv.height); gl.uniform1f(u.uDpr, dpr);
   gl.uniform3f(u.uCard, CW, CH, GAP);
-  gl.uniform1f(u.uScroll, scroll); gl.uniform1f(u.uZoom, zoom * ez); gl.uniform1f(u.uEz, ez);
-  gl.uniform1f(u.uFade, fade); gl.uniform1f(u.uOthers, others); gl.uniform1f(u.uHide, hideSlot);
+  gl.uniform1f(u.uScroll, scroll); gl.uniform1f(u.uZoom, zoom * ez * S.zoom); gl.uniform1f(u.uEz, ez);
+  gl.uniform1f(u.uFade, fade); gl.uniform1f(u.uOthers, others * S.side); gl.uniform1f(u.uHide, hideSlot);
   gl.uniform1f(u.uBendOn, 1);
   gl.uniform1f(u.uA, BEND.a); gl.uniform1f(u.uK, BEND.k); gl.uniform1f(u.uQ, BEND.q);
-  const vin = hasVid ? Math.min(1, (performance.now() - vidT0) / 650) : 0;
-  gl.uniform1f(u.uVidIn, 1 - Math.pow(1 - vin, 3));   // eases to a stop
+  gl.uniform1f(u.uVidIn, vidIn); gl.uniform2f(u.uTilt, tilt.x, tilt.y);
   gl.uniform1i(u.uVidItem, vidItem); gl.uniform1f(u.uHasVid, hasVid ? 1 : 0);
   gl.uniform1f(u.uVidProg, vid && vid.duration ? vid.currentTime / vid.duration : 0);
   gl.uniform1i(u.uGHide, gHide); gl.uniform1f(u.uGVel, gVel);
-  gl.uniform4f(u.uG, G.colW, G.gap, G.pitch, G.capH); gl.uniform4f(u.uG2, G.cols, G.top, gScroll, G.cz); gl.uniform3f(u.uGR, G.ye, G.yb, G.r);
+  gl.uniform4f(u.uG, G.colW, G.gap, G.pitch, G.capH); gl.uniform4f(u.uG2, G.cols, G.top, gScroll - S.off, G.cz); gl.uniform3f(u.uGR, G.ye, G.yb, G.r);
   const use = l => { const idx = new Int32Array(40); l.forEach((v, k) => idx[k] = v); gl.uniform1iv(u.uIdx, idx); gl.uniform1f(u.uN, l.length); };
-  if (gmix < 0.999) { use(wallList); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uAlpha, 1 - gmix); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-  if (gmix > 0.001) { use(list); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, gmix * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  if (S.wall > 0.001) { use(wallList); gl.uniform1f(u.uBlur, S.blur); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uAlpha, S.wall); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  if (S.grid > 0.001) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+}
+
+/* ---------- changing view (timed from the client's recording): the wall draws back and fades, the grid rises from below;
+   on the way back the grid runs up and away and the wall comes forward into focus ---------- */
+const S = { wall: 1, side: 1, zoom: 1, blur: 0, grid: 0, off: 0 };
+let tr = null;   // { t, kind: 'grid' | 'wall' | 'swap', mid }
+function stepView(dt) {
+  if (!tr) return;
+  const t = tr.t += dt, at = (a, b) => Math.min(1, Math.max(0, (t - a) / (b - a))), inn = p => p * p, out = p => 1 - Math.pow(1 - p, 3);
+  const enter = a => { const p = out(at(a, a + 0.8)); S.off = (1 - p) * H * 0.42; S.grid = Math.min(1, at(a, a + 0.45)); };
+  const leave = () => { S.off = -inn(at(0, 0.45)) * G.pitch; S.grid = 1 - at(0.25, 0.45); };
+  if (tr.kind === 'grid') {
+    const p = at(0.25, 0.65); S.zoom = 1 - 0.2 * inn(p); S.side = 1 - at(0.2, 0.5); S.wall = 1 - inn(p); S.blur = 3.4 * inn(p); enter(0.55);
+  } else if (tr.kind === 'wall') {
+    leave(); const p = at(0.42, 1.2); S.zoom = 0.8 + 0.2 * out(p); S.wall = at(0.42, 0.95); S.side = 0.55 + 0.45 * p; S.blur = 3.4 * Math.pow(1 - at(0.42, 0.85), 2);
+  } else if (t < 0.45) leave(); else enter(0.45);
+  if (tr.mid && t > 0.45) { const m = tr.mid; tr.mid = null; m(); }
+  frameEl.style.setProperty('--fs', S.zoom.toFixed(4));
+  if (t > 1.4) { const next = tr.next; tr = null; if (next) next(); }
+}
+/* the wall leans toward the mouse */
+const tilt = { x: 0, y: 0, tx: 0, ty: 0 };
+function stepTilt(kf) {
+  tilt.x += (tilt.tx - tilt.x) * kf(0.06); tilt.y += (tilt.ty - tilt.y) * kf(0.06);
+  if (Math.abs(tilt.tx - tilt.x) + Math.abs(tilt.ty - tilt.y) < 0.002) { tilt.x = tilt.tx; tilt.y = tilt.ty; }
+  frameEl.style.setProperty('--ry', (-2.7 * tilt.x).toFixed(3) + 'deg'); frameEl.style.setProperty('--rx', (-3.6 + 2.5 * tilt.y).toFixed(3) + 'deg');
+}
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+  addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; tilt.tx = e.clientX / W * 2 - 1; tilt.ty = e.clientY / H * 2 - 1; if (gmixTarget === 0 && !isOpen()) kick(); }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { tilt.tx = tilt.ty = 0; kick(); });
 }
 
 /* ---------- motion: wheel / drag / keys; the wall snaps to a card and shrinks a little while moving ---------- */
@@ -602,10 +642,10 @@ const slotNow = () => Math.round(scroll / PITCH);
 const catAt = slot => CATS[((slot % CATS.length) + CATS.length) % CATS.length];
 const isOpen = () => document.body.classList.contains('is-open');
 const inGrid = () => gmixTarget === 1;
-let shown = -1, raf = 0, dragging = false, lastT = 0;
+let shown = -1, rest = 0, raf = 0, again = false, dragging = false, lastT = 0;
 function loop(now) {
-  raf = 0;
-  const dt = Math.min(0.1, lastT ? (now - lastT) / 1000 : 1 / 60); lastT = now;
+  raf = -1; again = false;   // one tick at a time: a kick from inside this one only asks for the next
+  const dt = Math.min(0.1, Math.max(0.001, lastT ? (now - lastT) / 1000 : 1 / 60)); lastT = now;
   const kf = n => 1 - Math.pow(1 - n, dt * 60);
   if (!dragging && now - lastWheel > 160) target = Math.round(target / PITCH) * PITCH;   // settle on the nearest card
   const prev = scroll;
@@ -617,7 +657,7 @@ function loop(now) {
   zoom += (zt - zoom) * kf(zt < zoom ? 0.16 : 0.075); if (zt === 1 && 1 - zoom < 0.0005) zoom = 1;
   spread();
   fade += (fadeTarget - fade) * kf(0.14); if (Math.abs(fadeTarget - fade) < 0.004) fade = fadeTarget;
-  gmix += (gmixTarget - gmix) * (reduce ? 1 : kf(0.09)); if (Math.abs(gmixTarget - gmix) < 0.002) gmix = gmixTarget;
+  stepView(dt); stepTilt(kf);
   const gPrev = gScroll;
   gScroll += (gTarget - gScroll) * (reduce ? 1 : kf(0.1)); if (Math.abs(gTarget - gScroll) < 0.3) gScroll = gTarget;
   const gv = reduce ? 0 : Math.max(-26, Math.min(26, (gScroll - gPrev) / (dt * 60)));
@@ -625,19 +665,24 @@ function loop(now) {
   draw();
   const sl = slotNow();
   if (!inGrid() && sl !== shown && Math.abs(scroll - sl * PITCH) < PITCH * 0.5) { shown = sl; setCaption(catAt(sl)); }
+  // the centre card plays its clip once the wall has come to rest, and lets it go as soon as it moves
+  const still = !inGrid() && !isOpen() && !tr && !dragging && ez === 1 && Math.abs(scroll - target) < 1 && Math.abs(target - sl * PITCH) < 1;
+  if (!still) { rest = 0; if (!inGrid() && !isOpen()) playVideo(-1); } else if (want < 0 && !slowNet()) { rest += dt; if (rest > 0.45 && document.readyState === 'complete') playVideo(wallList[((sl % CATS.length) + CATS.length) % CATS.length]); }
+  const waiting = still && want < 0 && !slowNet();
+  stepVideo(dt);
   placeGridFrame();
   const playing = vid && vidReady && !vid.paused;
-  if (playing || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || gmix !== gmixTarget || gScroll !== gTarget || gVel !== 0 || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else lastT = 0;
+  if (again || playing || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || tr || waiting || want !== vidItem || tilt.x !== tilt.tx || tilt.y !== tilt.ty || gScroll !== gTarget || gVel !== 0 || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; }
 }
 const frameEl = $('.frame'); let sp = 0;
 function spread() {
   const s = Math.round((1 - zoom) / 0.18 * (phone() ? 13 : Math.max(16, W * 0.0165)) * 10) / 10;
   if (s !== sp) { sp = s; frameEl.style.setProperty('--sp', s + 'px'); }
 }
-const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+const kick = () => { if (noGl) return; if (raf === -1) again = true; else if (!raf) raf = requestAnimationFrame(loop); };
 addEventListener('wheel', e => {
   if (isOpen()) return;
-  e.preventDefault();
+  e.preventDefault(); if (tr) return;
   if (inGrid()) {
     gTarget = Math.max(0, Math.min(gMax(), gTarget + e.deltaY * (e.deltaMode === 1 ? 32 : 1)));
     kick(); hoverAt(lastPX, lastPY); return;
@@ -683,7 +728,7 @@ cv.addEventListener('pointerleave', () => { lastPX = lastPY = -1; hoverAt(-1, -1
 
 // screen point -> which wall slot is there (inverse of the wall shape)
 function slotAtX(x) {
-  const half = W / 2, X = (x - half) / half, WB = 1 - BEND.a, t = Math.min(1, Math.max(0, (Math.abs(X) - BEND.a) / WB));
+  const half = W / 2, X = (x - half) / half / (1 + 0.04 * tilt.x * (x - half) / half), WB = 1 - BEND.a, t = Math.min(1, Math.max(0, (Math.abs(X) - BEND.a) / WB));
   const s = (X * half + Math.sign(X) * BEND.q * half * WB * (t ** 3 - 0.5 * t ** 4)) / zoom;
   const q = s + scroll, i = Math.round(q / PITCH), lx = q - i * PITCH;
   return Math.abs(lx) <= CW / 2 ? i : null;
@@ -705,6 +750,7 @@ function gridRect(j) {
   return { left: W / 2 - totalW / 2 + c * (G.colW + G.gap), top: G.top - gScroll + r * G.pitch, width: G.colW, height: G.colW / 1.6 };
 }
 function clickAt(x, y) {
+  if (tr) return;
   if (inGrid()) { const h = gridAt(x, y); if (h) openProject(list[h.j], true, h.rect, h.j); return; }
   if (Math.abs(y - H / 2) > CH * 0.75) return;
   const i = slotAtX(x); if (i === null) return;
@@ -715,7 +761,7 @@ let gHover = -1;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 function hoverAt(x, y) {
   if (!canHover) return;
-  if (isOpen() || x < 0) { setHot(false); gHover = -1; if (!isOpen() && inGrid()) playVideo(-1); placeGridFrame(); return; }
+  if (isOpen() || x < 0 || tr) { setHot(false); gHover = -1; if (!isOpen() && inGrid()) playVideo(-1); placeGridFrame(); return; }
   if (inGrid()) {
     const h = gridAt(x, y);
     gHover = h ? h.j : -1; setHot(!!h);
@@ -747,14 +793,31 @@ function setCaption(c) {
 
 /* ---------- views: the categories (the wall), one category's works, or every work (both in the grid) ---------- */
 function show(grid, c) {
-  cat = c || null;
-  if (grid) { list = cat ? cat.items : all; gTarget = gScroll = 0; }
-  gmixTarget = grid ? 1 : 0; gHover = -1; gVel = 0;
-  document.body.classList.toggle('is-grid', grid || noGl); document.body.classList.toggle('in-cat', !!cat);
-  $('.cn').textContent = cat ? cat.name : '';
-  document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.v === 'grid') === grid && !(grid && cat))));
-  playVideo(-1); if (!grid) shown = -1;
-  buildFallback(grid); if (!noGl) kick();
+  if (tr) { tr.next = () => show(grid, c); return; }
+  const was = inGrid(), nc = c || null;
+  if (!noGl && grid === was && nc === cat) return;
+  const setList = () => { if (grid) { list = nc ? nc.items : all; gTarget = gScroll = 0; } buildFallback(grid); };
+  const setHead = () => {   // the header changes while it is out of sight
+    cat = nc;
+    document.body.classList.toggle('is-grid', grid || noGl); document.body.classList.toggle('in-cat', !!cat);
+    $('.cn').textContent = cat ? cat.name : '';
+    document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.v === 'grid') === grid && !(grid && cat))));
+  };
+  playVideo(-1); gHover = -1; gVel = 0; placeGridFrame();
+  if (noGl || reduce) {
+    gmixTarget = grid ? 1 : 0; setList(); setHead(); if (!grid) shown = -1;
+    Object.assign(S, { wall: grid ? 0 : 1, grid: grid ? 1 : 0, side: 1, zoom: 1, blur: 0, off: 0 });
+    if (!noGl) { stopVideo(); kick(); } return;
+  }
+  document.body.classList.add('is-switch');
+  if (grid && !was) setList();
+  gmixTarget = grid ? 1 : 0; if (!grid) shown = slotNow();
+  tr = { t: 0, kind: grid ? (was ? 'swap' : 'grid') : 'wall', mid: () => {
+    if (was) setList();
+    setHead();
+    setTimeout(() => { document.body.classList.remove('is-switch'); inkIn($('.crumb'), 0, 600); if (cat) inkIn($('.cn'), 80, 600); inkIn($('.views'), 140, 600); if (!grid) { shown = -1; kick(); } }, 120);
+  } };
+  kick();
 }
 const showCats = () => show(false);
 function openCat(c) { if (c.items.length === 1 && !noGl) openProject(c.items[0], true); else show(true, c); }
@@ -813,7 +876,7 @@ function flyTo(img, from, to, dur, done, o = {}) {
 }
 function openProject(pi, animate, fromRect, gridJ) {
   if (busy || openIdx === pi) return; busy = true; openIdx = pi;
-  playVideo(-1);
+  stopVideo();
   fill(pi);
   history.replaceState(null, '', '#' + PROJECTS[pi].slug);
   document.body.classList.add('is-open'); media.classList.remove('is-shown'); media.scrollTop = 0; panel.scrollTop = 0;
@@ -908,7 +971,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my34i45x"></script>
-<script src="smooth.js?v=my34i45x"></script>
+<script src="vendor/lenis.min.js?v=my35m5pk"></script>
+<script src="smooth.js?v=my35m5pk"></script>
 </body>
 </html>
