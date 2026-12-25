@@ -337,12 +337,6 @@ vec4 gridAt(float x, float y, float aa){
   if (v > 1.) return vec4(0.);
   vec2 cell = vec2(float(idx % ${COLS}), float(idx / ${COLS}));
   vec4 t = texture(uCap, (cell + vec2(cx / colW, v)) / vec2(${COLS}., ${ROWS}.));
-  // the thin line under the caption: a bright run moves along it while this card's video plays
-  if (v > .955 && v < .99 && idx == uVidItem && uHasVid > .5) {
-    float p = cx / colW, h = fract(uVidProg);
-    float seg = step(abs(p - h * 1.2 + .1), .09);
-    t = max(t, vec4(vec3(.95), .95) * seg);
-  }
   return t * mx;   // caption atlas is premultiplied white text
 }
 vec4 grid(vec2 f, vec2 res){
@@ -393,10 +387,10 @@ function size() {
   scroll = target = Math.round(target / (PITCH || 1)) * PITCH;
   gTarget = gScroll = Math.min(gScroll, gMax());
 }
-function fitRows() {   // works carry a caption under the picture; category cards have only the picture
+function fitRows() {   // works carry their name under the picture; category cards have only the picture
   const cats = list === wallList, img = G.colW / 1.6;
-  G.capH = cats ? 1 : G.colW * (phone() ? 0.158 : 0.127);
-  G.pitch = cats ? img + (phone() ? 18 : G.gap) : G.colW * (phone() ? 0.88 : 0.825);
+  G.capH = cats ? 1 : G.colW * CAP_H / CELL_W;
+  G.pitch = img + (phone() ? 18 : G.gap) + (cats ? 0 : G.capH - (phone() ? 4 : 0));
 }
 const gRows = () => Math.ceil(list.length / G.cols);
 // the scroll ends with the last row's caption line just above the bottom of the screen
@@ -404,8 +398,8 @@ const gMax = () => Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + 
 function loadAtlas() {
   const atlas = document.createElement('canvas'); atlas.width = COLS * CELL_W; atlas.height = ROWS * CELL_H;
   const ax = atlas.getContext('2d', { willReadFrequently: true });
-  // caption atlas: title, type, the little arrow and the thin line, in white on transparent
-  CAP_H = phone() ? 162 : 130; capPhone = phone();
+  // caption atlas: just the work's name; the cell is sized so the text comes out at its own size on screen
+  const capF = (phone() ? 16 : Math.max(15, Math.min(21, W * 0.0112))) * CELL_W / G.colW; CAP_H = Math.round(capF * 2.3); capPhone = phone(); fitRows();
   const cap = document.createElement('canvas'); cap.width = COLS * CELL_W; cap.height = ROWS * CAP_H;
   const cx = cap.getContext('2d');
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
@@ -435,15 +429,8 @@ function loadAtlas() {
   return Promise.all([covers, fontsReady]).then(() => {
     PROJECTS.forEach((p, i) => {
       const x0 = (i % COLS) * CELL_W, y0 = Math.floor(i / COLS) * CAP_H;
-      const k = capPhone ? 1.85 : 1.07;   // phone: ~14px text under a card that fills the screen
-      cx.fillStyle = 'rgba(246,235,211,1)'; cx.font = '600 ' + 27 * k + 'px Manrope, system-ui, sans-serif'; cx.textBaseline = 'alphabetic';
-      cx.fillText(p.title, x0 + 2, y0 + (capPhone ? 62 : 52));
-      cx.fillStyle = 'rgba(246,235,211,.68)'; cx.font = '500 ' + 27 * k + 'px Manrope, system-ui, sans-serif';
-      cx.fillText(p.type, x0 + 2, y0 + (capPhone ? 128 : 93));
-      const ay = capPhone ? 134 : 96, as = capPhone ? 22 : 14;
-      cx.strokeStyle = 'rgba(246,235,211,.75)'; cx.lineWidth = 2.2 * (capPhone ? 1.5 : 1); cx.beginPath();          // ↘
-      cx.moveTo(x0 + CELL_W - 12 - as, y0 + ay - as); cx.lineTo(x0 + CELL_W - 12, y0 + ay); cx.moveTo(x0 + CELL_W - 12, y0 + ay - as * .7); cx.lineTo(x0 + CELL_W - 12, y0 + ay); cx.lineTo(x0 + CELL_W - 12 - as * .7, y0 + ay); cx.stroke();
-      cx.fillStyle = 'rgba(246,235,211,.26)'; cx.fillRect(x0, y0 + CAP_H - 4, CELL_W, 2);   // the thin line
+      cx.fillStyle = 'rgba(246,235,211,1)'; cx.font = '600 ' + capF + 'px Manrope, system-ui, sans-serif'; cx.textBaseline = 'alphabetic';
+      cx.fillText(p.title, x0 + 2, y0 + capF * 1.6, CELL_W - 6);
     });
     const tex = (unit, src, mip) => {
       const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
@@ -764,7 +751,7 @@ let noGl = false;   // the plain grid's pictures are only fetched when that grid
 function buildFallback(grid) {
   const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
   fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"></a>').join('')
-    : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-card.webp"><b>' + p.title + '</b><span>' + p.type + '</span></a>'; }).join('');
+    : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-card.webp"><b>' + p.title + '</b></a>'; }).join('');
 }
 fallback.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return; e.preventDefault();
