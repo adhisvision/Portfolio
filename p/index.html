@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my30wlh1">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my319w3w">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -880,26 +880,42 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 .social a, .social a:hover, .social a:focus-visible { color: #1f1a16; text-shadow: 0 0 14px rgba(178, 52, 31, 0); transition-duration: .3s; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
 @media (prefers-reduced-motion: reduce) { .things img { visibility: hidden; } .things img.is-up { visibility: visible; } }
-/* ---------- the button: an old letterpress key; on hover its label frame closes in and the wax seal is stamped on ---------- */
-.submit { position: relative; isolation: isolate; box-shadow: 0 5px 0 #0c0907, 0 8px 18px rgba(33, 28, 24, .26); outline: 4px double rgba(233, 223, 201, .2); outline-offset: -11px;
-  transition: letter-spacing .3s steps(4), outline-color .3s steps(3), box-shadow .12s ease, transform .12s ease, opacity .2s ease; }
-.submit::after { content: ""; position: absolute; right: 5.5%; top: 50%; height: 122%; aspect-ratio: 1; margin-top: -1px; translate: 0 -50%; background: url(contact/seal.webp) center / contain no-repeat;
-  rotate: -10deg; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .55)) drop-shadow(5px 8px 8px rgba(0, 0, 0, .4)); transition: opacity .2s steps(3); }
-.submit:hover:not(:disabled), .submit:focus-visible, .submit.is-on, .submit:disabled { background: var(--button); outline-color: rgba(233, 223, 201, .72); letter-spacing: .035em; }
-.submit:hover:not(:disabled), .submit:focus-visible, .submit.is-on { animation: key-jolt .62s step-end; }
-.submit:hover::after, .submit:focus-visible::after, .submit.is-on::after, .submit:disabled::after { opacity: 1; animation: seal-stamp .62s step-end; }
-.submit:active:not(:disabled) { background: #17120f; transform: translateY(5px); box-shadow: 0 0 0 #0c0907, 0 2px 6px rgba(33, 28, 24, .3); }
-@keyframes seal-stamp {   /* stop-motion, like the objects above: it comes down from in front of the page and presses in */
-  0% { opacity: 0; scale: 2.2; rotate: -30deg; } 12% { opacity: .55; scale: 1.95; rotate: -27deg; } 26% { opacity: .9; scale: 1.55; rotate: -21deg; } 40% { opacity: 1; scale: 1.2; rotate: -14deg; }
-  52% { opacity: 1; scale: .9; rotate: -8deg; } 66% { opacity: 1; scale: 1.05; rotate: -11deg; } 80% { opacity: 1; scale: .98; rotate: -9.5deg; } 100% { opacity: 1; scale: 1; rotate: -10deg; }
+/* ---------- the button: a push-button from an old radio / computer. A thick ivory key in a dark slot, with a small lamp:
+   hovering takes up the slack and warms the lamp; a click pushes it all the way in, and it springs back ---------- */
+.key { --t: 10px; margin-top: 0; padding: 7px 7px 8px; border-radius: 9px; background: linear-gradient(#0f0c0a, #2b241e); 
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, .85), inset 0 -1px 0 rgba(255, 240, 210, .12), 0 1px 0 rgba(255, 250, 236, .6), 0 -1px 0 rgba(60, 46, 30, .25); }
+.key .submit { position: relative; display: block; height: 78px; margin: 0 0 var(--t); border-radius: 5px; color: #2b231b; letter-spacing: 0; opacity: 1; text-shadow: 0 1px 0 rgba(255, 250, 235, .75);
+  background: linear-gradient(90deg, rgba(90, 68, 38, .2), rgba(90, 68, 38, 0) 3% 97%, rgba(90, 68, 38, .22)), linear-gradient(#cfc19f, #e4d9bd 16%, #ebe2ca 55%, #dccfaf);   /* slightly dished, a little yellowed */
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, .85), inset 0 -2px 3px rgba(110, 86, 52, .35), 0 var(--t) 0 #8f7e5c, 0 calc(var(--t) + 1px) 0 #5f5139, 0 calc(var(--t) + 5px) 9px rgba(0, 0, 0, .7);
+  transition: transform .13s ease-out, box-shadow .13s ease-out; touch-action: manipulation; }
+/* the lamp */
+.key .submit::before { content: ""; position: absolute; left: 26px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #a8604c 0 10%, #5d2218 45%, #351009);
+  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 250, 235, .55), inset 0 -1px 2px rgba(0, 0, 0, .5); }
+/* the grip lines */
+.key .submit::after { content: ""; position: absolute; right: 24px; top: 26%; bottom: 26%; width: 23px; background: repeating-linear-gradient(90deg, rgba(74, 57, 34, .5) 0 2px, rgba(255, 251, 238, .85) 2px 3px, transparent 3px 7px); }
+.key .submit:hover:not(:disabled), .key .submit:active:not(:disabled), .key .submit:disabled { background: linear-gradient(90deg, rgba(90, 68, 38, .2), rgba(90, 68, 38, 0) 3% 97%, rgba(90, 68, 38, .22)), linear-gradient(#cfc19f, #e4d9bd 16%, #ebe2ca 55%, #dccfaf); }
+.key .submit:hover:not(:disabled) { --d: 3px; transform: translateY(3px);
+  box-shadow: inset 0 1px 0 rgba(255, 252, 240, .85), inset 0 -2px 3px rgba(110, 86, 52, .35), 0 calc(var(--t) - 3px) 0 #8f7e5c, 0 calc(var(--t) - 2px) 0 #5f5139, 0 calc(var(--t) + 1px) 7px rgba(0, 0, 0, .7); }
+.key .submit:hover::before, .key .submit:focus-visible::before, .key .submit.is-in::before, .key .submit:disabled::before { background: radial-gradient(circle at 40% 36%, #fff0c4 0 14%, #ff9a4a 38%, #d8361a 78%);
+  box-shadow: 0 0 0 3px #3a3026, 0 0 0 4px rgba(255, 250, 235, .55), 0 0 12px 4px rgba(255, 106, 40, .6), 0 0 34px 12px rgba(255, 120, 50, .28); animation: lamp .42s step-end; }
+.key .submit.is-in:not(.x), .key .submit:active:not(:disabled), .key .submit:disabled { transform: translateY(var(--t)); transition-duration: .05s; cursor: pointer;
+  box-shadow: inset 0 3px 6px rgba(70, 52, 28, .45), inset 0 -1px 2px rgba(110, 86, 52, .3), 0 0 0 #8f7e5c, 0 1px 0 #5f5139, 0 1px 2px rgba(0, 0, 0, .8); }
+.key .submit:disabled { cursor: progress; }
+.key .submit:disabled::before { animation: lamp-wait 1.4s ease-in-out infinite alternate; }
+.key .submit.is-back { animation: key-back .34s cubic-bezier(.3, .7, .4, 1); }
+.key .submit:focus-visible { outline: 2px solid var(--red); outline-offset: 10px; }
+@keyframes lamp { 0% { filter: brightness(.45); } 22% { filter: brightness(.85); } 40% { filter: brightness(.6); } 66% { filter: brightness(1.12); } 100% { filter: none; } }   /* an old bulb warming up */
+@keyframes lamp-wait { from { filter: brightness(1.1); } to { filter: brightness(.6); } }
+@keyframes key-back { 0% { transform: translateY(var(--t)); } 45% { transform: translateY(-2px); } 72% { transform: translateY(2px); } }
+@media (max-width: 809.98px) {
+  .key { --t: 7px; padding: 5px 5px 6px; border-radius: 8px; margin-top: 18px; } .key .submit { height: 48px; margin-top: 0; }
+  .key .submit::before { left: 17px; width: 10px; height: 10px; margin-top: -5px; } .key .submit::after { right: 14px; width: 16px; }
 }
-@keyframes key-jolt { 0%, 40% { translate: 0 0; } 52% { translate: 0 4px; rotate: .15deg; } 66% { translate: 0 -1px; rotate: -.08deg; } 80% { translate: 0 1px; rotate: 0deg; } 100% { translate: 0 0; } }
-@media (max-width: 809.98px) { .submit { outline-width: 3px; outline-offset: -7px; box-shadow: 0 4px 0 #0c0907, 0 6px 12px rgba(33, 28, 24, .24); } .submit::after { right: 4%; height: 134%; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my30wlh1">
-<link rel="stylesheet" href="transitions.css?v=my30wlh1">
-<script src="transitions.js?v=my30wlh1"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my30wlh1">
+<link rel="stylesheet" href="shared.css?v=my319w3w">
+<link rel="stylesheet" href="transitions.css?v=my319w3w">
+<script src="transitions.js?v=my319w3w"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my319w3w">
 </head>
 <body>
 <header class="topbar">
@@ -948,7 +964,7 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
     </div>
 
     <p class="hint">Write it, or tap Voice or Video to say it</p>
-    <button type="submit" class="submit" id="submit">Get in touch</button>
+    <div class="key"><button type="submit" class="submit" id="submit">Get in touch</button></div>
     <p class="consent" id="consent">By sending, you agree to the <a href="privacy.html">privacy policy</a>.</p>
   </form>
 
@@ -956,8 +972,8 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my30wlh1"></script>
-<script src="vendor/gsap.min.js?v=my30wlh1"></script>
+<script src="tv.js?v=my319w3w"></script>
+<script src="vendor/gsap.min.js?v=my319w3w"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1128,7 +1144,7 @@ img.src = PORTRAIT;
 /* ---------- One link is always active (Phone first): it is red and its object stands in the box. Hovering another makes that one active ---------- */
 (function () {
   const things = [...document.querySelectorAll('#things img')], links = [...document.querySelectorAll('.social a[data-thing]')], root = document.documentElement, film = document.getElementById('film');
-  const load = () => { if (!load.seal) (load.seal = new Image()).src = 'contact/seal.webp'; things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } }); };
+  const load = () => { things.forEach(t => { if (t.dataset.src) { t.src = t.dataset.src; delete t.dataset.src; } }); };
   if (document.readyState === 'complete') setTimeout(load, 300); else addEventListener('load', () => setTimeout(load, 300));   // the other objects, after the page itself
   let active = 'phone', wait = 0;
   // while the page is hidden, or changing to or from About, the box belongs to the dotted face
@@ -1278,7 +1294,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const hot = t.closest && t.closest('a, button, label.field, [role=button]');
     cur.classList.toggle('is-text', !!text);
     cur.classList.toggle('is-hot', !!hot && !text);
-    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.submit')));
+    cur.classList.toggle('on-dark', false);   // the button is light now, so the ink cursor shows on it
     cur.classList.add('is-visible');
     if (!craf) craf = requestAnimationFrame(follow);
   }, { passive: true });
@@ -1376,12 +1392,15 @@ for (const [input, kind] of [['voiceFile', 'voice'], ['videoFile', 'video']]) {
    attachments) are delivered by FormSubmit (formsubmit.co); the first message asks you to
    confirm the address by email. */
 const CONTACT_EMAIL = '';
-/* touch screens have no hover: the seal is stamped once, when the button first comes into view */
-if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-  const so = new IntersectionObserver(e => { if (e[0].isIntersecting && !window.__shellHidden) { so.disconnect(); setTimeout(() => document.getElementById('submit').classList.add('is-on'), 900); } }, { threshold: 1 });
-  addEventListener('scroll', () => so.observe(document.getElementById('submit')), { once: true, passive: true }); setTimeout(() => so.observe(document.getElementById('submit')), 1800);
-}
 const form = document.getElementById('form'), submit = document.getElementById('submit'), consent = document.getElementById('consent');
+/* the key always goes fully in, even on the quickest click or tap, then springs back */
+(function () {
+  let t0 = 0, t;
+  const back = () => { clearTimeout(t); if (!submit.classList.contains('is-in')) return; t = setTimeout(() => { submit.classList.remove('is-in'); if (!submit.disabled) submit.classList.add('is-back'); }, Math.max(0, 150 - (performance.now() - t0))); };
+  submit.addEventListener('pointerdown', () => { clearTimeout(t); t0 = performance.now(); submit.classList.remove('is-back'); submit.classList.add('is-in'); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => submit.addEventListener(k, back));
+  submit.addEventListener('animationend', e => { if (e.animationName === 'key-back') submit.classList.remove('is-back'); });
+})();
 const consentHTML = consent.innerHTML;
 const say = (msg, isError) => { consent.className = isError ? 'form-error' : 'consent'; consent.textContent = msg; };
 form.addEventListener('input', () => { if (consent.textContent !== '' && submit.textContent !== 'Sending…') { consent.className = 'consent'; consent.innerHTML = consentHTML; submit.textContent = 'Get in touch'; submit.classList.remove('error'); } });
@@ -1417,7 +1436,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my30wlh1"></script>
-<script src="smooth.js?v=my30wlh1"></script>
+<script src="vendor/lenis.min.js?v=my319w3w"></script>
+<script src="smooth.js?v=my319w3w"></script>
 </body>
 </html>
