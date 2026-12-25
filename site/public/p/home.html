@@ -955,32 +955,22 @@ void main(){
     col += gn * (.045 + .02 * gy) * (.6 + .4 * dot(col, vec3(.333)));
     col *= 1. + uTv.y;                                                   // the faint flicker
   }
-  if (uMaskOn > .5) {   // the hover (reference 23-13 video): a wide charcoal stroke with cloudy edges; where it passes
-    float f = texture(uMask, gl_FragCoord.xy / uRes).r;   // over the person it shows grainy grey static (the dust picture);
-                                                          // it holds, then tears apart into horizontal scraps
-    vec2 cp = gl_FragCoord.xy / (uCell * 2.5);
-    vec2 ci = floor(cp), cf = fract(cp); cf = cf * cf * (3. - 2. * cf);
-    float wob = mix(mix(h(ci), h(ci + vec2(1, 0)), cf.x), mix(h(ci + vec2(0, 1)), h(ci + vec2(1)), cf.x), cf.y) - .5;
-    vec2 cp2 = gl_FragCoord.xy / (uCell * vec2(16., 2.2));
-    vec2 cj = floor(cp2), cg = fract(cp2); cg = cg * cg * (3. - 2. * cg);
-    float tear = mix(mix(h(cj), h(cj + vec2(1, 0)), cg.x), mix(h(cj + vec2(0, 1)), h(cj + vec2(1)), cg.x), cg.y) - .5;
-    float a = step(.45, f + wob * .3 + tear * .5 * (1. - f)) * step(.1, f);
-    float person = smoothstep(.35, .65, pm + wob * .15);
-    // the person shows through as a dot picture (reference 23-29): dots are dense where he is lit, sparse in shadow,
-    // so the face, eyes and hands stay readable inside the stroke
-    float lc = dot(c, vec3(.299, .587, .114)), lm = 0.;
-    for (int i = 0; i < 6; i++) { float an = float(i) * 1.047; lm += dot(texture(uImg, t + vec2(cos(an), sin(an) * 1.5) * .008).rgb, vec3(.299, .587, .114)); }
-    lm /= 6.;
-    float ln = clamp((lc + (lc - lm) * 1.8 - .06) / .3, 0., 1.);      // stretched and sharpened, so eyes, nose and mouth read
-    // the About page's dot portrait: dark brown grain on beige paper, denser where he is darker, soft 2-3 px clumps
-    float kd = clamp((1. - ln) * 1.1 - .04, 0., 1.);
-    vec2 gp = floor(gl_FragCoord.xy / max(1., uCell / 4.)), ck = vec2(floor(uClock * 5.));
-    float nz = (h(gp + ck) + h(floor(gp / 2.) + 31. + ck) + h(floor((gp + 1.) / 2.) + 77. + ck)) / 3.;
-    float vv = kd < .03 ? 0. : clamp(kd + (nz - .5) * 1.1 * min(1., kd * 4.), 0., 1.);
-    vec3 paper = vec3(216., 204., 178.) / 255.;
-    vec3 stat = mix(paper, vec3(96., 89., 80.) / 255., vv);
-    vec3 charcoal = vec3(.15, .155, .165);
-    col = mix(col, mix(charcoal, stat, person), a * .97);
+  if (uMaskOn > .5) {   // the hover (reference 13-01 video): a soft light follows the mouse, with fine dots shimmering round it
+    float f = texture(uMask, gl_FragCoord.xy / uRes).r;
+    float lum = dot(col, vec3(.299, .587, .114)), g = f * f * (3. - 2. * f);
+    // the light: the picture brightens from within, bright parts bloom warm; gentler on him, so his face never burns out
+    float p = g * (1. - .5 * pm);
+    vec3 lit = col * (1. + 1.15 * p) + pow(max(lum - .3, 0.), 1.15) * vec3(1., .88, .68) * p * .8;
+    lit = mix(lit, 1. - exp(-lit * 1.35), smoothstep(.55, 1.1, max(lit.r, max(lit.g, lit.b))));
+    // the dots: a fine woven grid that slowly drifts, most in the shadows and round the rim of the light
+    vec2 q = gl_FragCoord.xy / max(1., uCell / 4.);
+    q += vec2(sin(q.y * .021 + uClock * 1.1) + sin(q.x * .013 - uClock * .7), cos(q.x * .019 + uClock * .9) + sin(q.y * .011 + uClock * .6)) * 5.;
+    float S = 5.4, rw = floor(q.y / (S * .866));
+    vec2 gc = vec2((floor(q.x / S - .5 * mod(rw, 2.)) + .5 + .5 * mod(rw, 2.)) * S, (rw + .5) * S * .866);
+    float tw = .5 + .5 * sin(gc.x * .017 + gc.y * .023 + uClock * 1.7 + 2.5 * sin(gc.y * .009 - uClock * .8));
+    float amp = smoothstep(.02, .32, f) * (1. - .45 * smoothstep(.6, 1., f)) * (1. - smoothstep(.3, .72, lum)) * (.3 + .7 * tw) * (1. - .35 * pm);
+    float dt = 1. - smoothstep(.45 + .55 * amp, 1.05 + .55 * amp, length(q - gc));
+    col = mix(lit, vec3(1., .96, .88), dt * amp * .85);
   }
   o = vec4(col, 1.);
 }` }));
@@ -1068,8 +1058,7 @@ void main(){ vec2 d = gl_PointCoord - .5; float a = smoothstep(.5, .15, length(d
   let ty = null; addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchmove', e => { if (ty != null && ty - e.touches[0].clientY > 60) { ty = null; toPortfolio(); } }, { passive: true });
   // ---------- the hover, after the intro (mouse devices) ----------
-  // reference: a wide charcoal stroke follows the cursor, grey static over the person, and after a couple of
-  // seconds it tears into scraps and is gone. Drawn on the GPU: each frame the old stroke fades a little and the
+  // reference: a soft light with fine dots follows the cursor and fades away behind it. Drawn on the GPU: each frame the old stroke fades a little and the
   // newest piece (last tip → this tip) is stamped in, in a quarter-size buffer.
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     const SC = .25;
@@ -1086,7 +1075,7 @@ void main(){
   float f = max(texture(uPrev, gl_FragCoord.xy / vec2(textureSize(uPrev, 0))).r - uFall, 0.);
   vec2 ab = uB - uA; float k = clamp(dot(q - uA, ab) / max(dot(ab, ab), 1e-4), 0., 1.);
   float d = length(q - uA - ab * k) / uR;
-  if (uOn > .5 && d < 1.4) f = max(f, clamp(1.25 - d * .9, 0., 1.));    // a round brush, soft rim (the edge noise makes it cloudy)
+  if (uOn > .5 && d < 1.) { float k1 = 1. - d; f = max(f, k1 * k1 * (3. - 2. * k1)); }    // a wide, very soft light
   o = vec4(f, 0., 0., 1.);
 }` })));
     const bSize = () => {
@@ -1096,15 +1085,17 @@ void main(){
       U.uMask.value = rA.texture; U.uCell.value = 4 * (renderer.getPixelRatio() || 1);
     };
     bSize(); addEventListener('resize', bSize);
-    let life = 0, acc = 0;
+    let life = 0, acc = 0, moved = 0;
     brushStep = () => {
       const now = performance.now(), dt = Math.min(.05, lastT ? (now - lastT) / 1000 : .016); lastT = now;
-      BU.uR.value = Math.max(36, innerWidth * .034); acc += dt * .24 * 255; const lv = Math.floor(acc); acc -= lv; BU.uFall.value = lv / 255;   // whole 8-bit steps, any refresh rate BU.uOn.value = 0;
+      BU.uR.value = Math.max(150, innerWidth * .15); acc += dt * .62 * 255; const lv = Math.floor(acc); acc -= lv; BU.uFall.value = lv / 255;   // whole 8-bit steps, any refresh rate
+      BU.uOn.value = 0;
       if (aim && tip) {
-        const k = 1 - Math.pow(.00002, dt), nx = tip.x + (aim.x - tip.x) * k, ny = tip.y + (aim.y - tip.y) * k;
-        if (Math.hypot(nx - tip.x, ny - tip.y) > .3) { BU.uA.value = [tip.x, tip.y]; BU.uB.value = [nx, ny]; BU.uOn.value = 1; life = 4.6; }
+        const k = 1 - Math.pow(.0008, dt), nx = tip.x + (aim.x - tip.x) * k, ny = tip.y + (aim.y - tip.y) * k;
+        if (now - moved < 6000) { BU.uA.value = [tip.x, tip.y]; BU.uB.value = [nx, ny]; BU.uOn.value = 1; life = 1.9; }   // stays while the mouse rests, then dims
         tip.x = nx; tip.y = ny;
       }
+      U.uClock.value = (now / 1000) % 3600;   // the dots drift and shimmer
       BU.uPrev.value = rA.texture;
       const prev = renderer.getRenderTarget(); renderer.setRenderTarget(rB); renderer.render(bScene, cam); renderer.setRenderTarget(prev);
       const sw = rA; rA = rB; rB = sw; U.uMask.value = rA.texture; U.uMaskOn.value = 1;
@@ -1113,7 +1104,7 @@ void main(){
     };
     addEventListener('pointermove', e => {
       if (document.body.classList.contains('intro')) { aim = tip = null; return; }
-      aim = { x: e.clientX, y: e.clientY }; if (!tip) tip = { ...aim };
+      moved = performance.now(); aim = { x: e.clientX, y: e.clientY }; if (!tip) tip = { ...aim };
       brushLive = true; life = Math.max(life, .3);
     }, { passive: true });
     document.addEventListener('pointerleave', () => { aim = null; });
