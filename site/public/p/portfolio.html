@@ -60,7 +60,7 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 .views svg { width: 24px; height: 16px; display: block; }
 
 /* the fixed centre frame the cards slide through */
-.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 22px); height: calc(var(--ch) + 22px); transform: translate(-50%, -50%); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
+.frame { position: fixed; z-index: 4; left: 50%; top: 50%; width: calc(var(--cw) + 22px); height: calc(var(--ch) + 22px); transform: translate(-50%, -50%) perspective(calc(var(--ch) * 3.6)) rotateX(-4deg); pointer-events: none; border: 1px solid rgba(246, 235, 211, .16); transition: opacity .5s ease; }
 .frame i { position: absolute; width: 13px; height: 13px; }
 .frame i::before, .frame i::after { content: ""; position: absolute; background: rgba(246, 235, 211, .85); }
 .frame i::before { left: 6px; top: 0; width: 1px; height: 13px; }
@@ -285,7 +285,7 @@ const all = PROJECTS.map((p, i) => i), wallList = CATS.map((c, k) => NP + k);   
 let list = all, cat = null;                      // the grid: every project, or one category's
 let ez = 1;   // the arrival from Home: the wall itself starts close up (2x) and pulls back
 let scroll = 0, target = 0, lastWheel = 0, zoom = 1, fade = 1, fadeTarget = 1, others = 1, hideSlot = 1e9, dpr = 1;
-let W = 0, H = 0, CW = 0, CH = 0, GAP = 0, PITCH = 0, BEND = { a: 0.82, k: 0.68, q: 1.35 };
+let W = 0, H = 0, CW = 0, CH = 0, GAP = 0, PITCH = 0, BEND = { a: 0.72, k: 0.67, q: 0.6 };
 // grid
 let gVel = 0, gmix = 0, gmixTarget = 0, gScroll = 0, gTarget = 0, G = { colW: 0, gap: 0, pitch: 0, capH: 0, cols: 2, top: 0, cz: 0, hz: 0 }, gHide = -1;
 const u = {};
@@ -320,8 +320,8 @@ vec3 itemRGB(int idx, vec2 uv){
   return texture(uAtlas, st).rgb;
 }
 
-// ---- the wall: flat-ish middle, both ends roll toward the viewer (taller, squeezed, colour fringes)
-float bendAt(float X){ return smoothstep(uA, 1., abs(X)) * uBendOn; }
+// ---- the wall (measured from the client's reference): flat in the middle, then the ends open up more and more until the screen edge
+float bendAt(float X){ float t = clamp((abs(X) - uA) / (1. - uA), 0., 1.); return t * t * t * uBendOn; }
 float arcAt(float X, float hx){
   float WB = 1. - uA, t = clamp((abs(X) - uA) / WB, 0., 1.);
   return X * hx + sign(X) * uQ * hx * WB * (t*t*t - .5*t*t*t*t) * uBendOn;
@@ -344,14 +344,19 @@ vec4 wall(vec2 f, vec2 res){
   float hx = res.x * .5;
   float X = (f.x - hx) / hx, Y = f.y - res.y * .5;
   float b = bendAt(X);
-  float Hs = (1. + .035 * X * X + uK * b) * uZoom;
+  float Hs = (1. + uK * b) * uZoom;
   float yw = Y / Hs;
+  X /= 1. - .019 * clamp(yw / uCard.y, -.6, .6);   // leaning a touch: every card is a little wider at its top than at its foot
   float s = arcAt(X, hx) / uZoom;
   float slot0 = floor(uScroll / (uCard.x + uCard.z) + .5);
-  float ca = 7. * b + 24. * (1. - uZoom / uEz) - 4. * (uEz - 1.);   // the arrival zoom (uEz) adds only a thin red / yellow fringe
-  vec4 cg = cardAt(s, yw, slot0), cr = cardAt(s - ca, yw, slot0), cb = cardAt(s + ca, yw, slot0);
+  // colour fringes like a lens: red spreads outward, blue pulls in to the middle, and blue runs out just before the screen edge (the yellow rim)
+  float e = smoothstep(uA + (1. - uA) * .3, uA + (1. - uA) * .75, abs(X)) * uBendOn, px = res.x / 1917.;
+  px = max(px, .45);
+  float ca = sign(X) * 5. * px * e + 24. * (1. - uZoom / uEz) - 4. * (uEz - 1.);   // the arrival zoom (uEz) adds only a thin red / yellow fringe
+  float cy = .009 * e;
+  vec4 cg = cardAt(s, yw, slot0), cr = cardAt(s - ca, yw * (1. - cy), slot0), cb = cardAt(s + ca, yw * (1. + cy), slot0);
+  cb.b *= smoothstep(9. * px, 13. * px, hx - abs(f.x - hx));
   vec4 col = vec4(cr.r, cg.g, cb.b, max(cg.a, max(cr.a, cb.a)));
-  col.rgb *= 1. - .18 * b;
   return col;
 }
 
@@ -446,8 +451,8 @@ function size() {
   dpr = Math.min(2, devicePixelRatio || 1);
   W = innerWidth; H = innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  CW = phone() ? Math.min(W * 0.68, H * 0.75) : W * 0.271; CH = CW / 1.6; GAP = phone() ? W * 0.05 : W * 0.0156; PITCH = CW + GAP;
-  BEND = phone() ? { a: 0.66, k: 1.05, q: 2.2 } : { a: 0.82, k: 0.68, q: 1.35 };
+  CW = phone() ? Math.min(W * 0.68, H * 0.75) : W * 0.271; CH = CW / 1.6; GAP = phone() ? W * 0.05 : W * 0.0186; PITCH = CW + GAP;
+  BEND = phone() ? { a: 0.6, k: 0.8, q: 1 } : { a: 0.72, k: 0.67, q: 0.6 };
   // grid, from the reference: two columns a third of the screen wide, 32px apart; caption band and row pitch scale with the column
   const cols = phone() ? 1 : 2, colW = phone() ? W * 0.89 : Math.min(W * 0.44, W * 0.228 + 201);
   G = { cols, colW, gap: phone() ? 0 : W * 0.0115 + 10, capH: colW * (phone() ? 0.158 : 0.127), pitch: colW * (phone() ? 0.88 : 0.825), cz: H * 0.56, hz: H * 0.5 };
