@@ -848,7 +848,27 @@ body.about { background: var(--paper); }
 .vals h3 { font-size: clamp(42px, 3.4vw, 60px); line-height: 1; }
 .vals .body-s { max-width: 640px; }
 
-.cta { padding: 200px 0 120px; }
+/* his resume, in an old office folder: the front opens down and the sheet comes up when pointed at (phones: when it is on the screen) */
+@font-face { font-family: 'Typewriter'; src: url(fonts/typewriter.woff2) format('woff2'); font-display: swap; }
+.resume { padding: 190px 0 0; }
+.folder { --w: clamp(280px, 24vw, 400px); position: relative; display: block; width: var(--w); aspect-ratio: 840 / 646; perspective: calc(var(--w) * 2.6); color: #2a1c10; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.folder::before { content: ""; position: absolute; left: 1%; right: 1%; bottom: -3.5%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 24, 12, .5), rgba(40, 24, 12, 0)); }
+.folder img, .folder .front { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.folder .tab { position: absolute; left: 63.7%; width: 31.1%; top: 1.4%; height: 10.6%; display: grid; place-items: center; padding-top: .3em; box-sizing: border-box; font: 400 calc(var(--w) * .047)/1 'Typewriter', monospace; color: #f6ebd3; }
+.folder .sheet { position: absolute; left: 9%; right: 9%; top: 15%; bottom: 4%; box-sizing: border-box; padding: 5.5% 6%; overflow: hidden; background: linear-gradient(#f7f0df, #efe5cd); border-radius: 2px; box-shadow: 0 1px 5px rgba(30, 16, 6, .4); font: 400 calc(var(--w) * .0285)/1.35 'Typewriter', monospace; color: #3a2c20; transition: transform .6s cubic-bezier(.3, .8, .3, 1); }
+.folder .sheet b { display: block; font-weight: 400; font-size: 2.15em; line-height: 1; color: #1d1713; margin-bottom: .3em; }
+.folder .sheet hr { border: 0; border-top: 1px solid rgba(60, 40, 20, .45); margin: .8em 0; }
+.folder .sheet p { margin: 0 0 .55em; display: flex; justify-content: space-between; gap: 1em; }
+.folder .front { transform-origin: 50% 99%; transition: transform .6s cubic-bezier(.3, .8, .3, 1); backface-visibility: hidden; }
+.folder .front > span { position: absolute; left: 0; right: 0; top: 47%; text-align: center; font: 400 calc(var(--w) * .088)/1.08 'Typewriter', monospace; opacity: .86; }
+.folder .front svg { position: absolute; left: 13%; top: 1.5%; width: 6.4%; overflow: visible; filter: drop-shadow(1px 2px 1.5px rgba(50, 28, 8, .55)); }
+.folder.is-open .front { transform: rotateX(-46deg); }
+.folder.is-open .sheet { transform: translateY(-34%); }
+@media (hover: hover) and (pointer: fine) { .folder:hover .front { transform: rotateX(-46deg); } .folder:hover .sheet { transform: translateY(-34%); } }
+.folder:focus-visible .front { transform: rotateX(-46deg); } .folder:focus-visible .sheet { transform: translateY(-34%); }
+.folder:focus-visible { outline: 2px solid var(--red); outline-offset: 10px; }
+
+.cta { padding: 110px 0 120px; }
 .cta h2 { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: clamp(46px, 3.8vw, 66px); line-height: 1; letter-spacing: -0.04em; margin: 0 0 40px; text-shadow: 0 0 14px rgba(178, 52, 31, 0.4); }
 /* the same slim radio key as on the Contacts form */
 .key { max-width: 495px; }
@@ -915,7 +935,8 @@ body.about { background: var(--paper); }
   .exp h3 { font-size: 25px; } .exp .co { font-size: 16px; margin-bottom: 8px; }
   .vals { gap: 34px; }
   .vals h3 { font-size: 30px; margin-bottom: 8px; }
-  .cta { padding: 110px 0 70px; }
+  .resume { padding: 130px 0 0; } .folder { --w: min(78vw, 340px); margin: 0 auto; }
+  .cta { padding: 80px 0 70px; }
   .cta h2 { font-size: 33px; margin-bottom: 22px; }
 }
 /* phone held sideways */
@@ -989,6 +1010,15 @@ body.about { background: var(--paper); }
     </div>
   </section>
 
+  <section class="resume col">
+    <a class="folder" href="https://drive.google.com/file/d/1j1V1dieC6hwgJJo5Ls9B5lSA6lYPRbu8/view?usp=sharing" target="_blank" rel="noopener" draggable="false" aria-label="Download resume (opens in a new tab)">
+      <img src="folder-back.webp" alt="" loading="lazy" draggable="false"><img src="folder-divider.webp" alt="" loading="lazy" draggable="false"><span class="tab" aria-hidden="true">Resume</span>
+      <span class="sheet" aria-hidden="true"><b>Adhithyan Sivakumar</b>2D animator &amp; motion graphics artist<hr>
+        <p><span>Unico Creative Studios</span><span>2025 - now</span></p><p><span>OWLED</span><span>2025</span></p><p><span>The Madras Branding Company</span><span>2023 - 2025</span></p><p><span>Tag</span><span>2022 - 2023</span></p><p><span>ICAT Design &amp; Media College</span><span>2019 - 2022</span></p></span>
+      <span class="front" aria-hidden="true"><img src="folder-front.webp" alt="" loading="lazy" draggable="false"><svg viewBox="0 0 48 150" fill="none" stroke-linecap="round"><defs><linearGradient id="wire" x1="0" x2="1"><stop offset="0" stop-color="#6f6b66"/><stop offset=".35" stop-color="#f4f1ec"/><stop offset=".6" stop-color="#a9a49d"/><stop offset="1" stop-color="#57534e"/></linearGradient></defs><path d="M36 46v66a11 11 0 0 1-22 0V58a8 8 0 0 1 6-8M4 118V24a20 20 0 0 1 40 0v98a20 20 0 0 1-40 0" stroke="#4a4540" stroke-width="5.4"/><path d="M36 46v66a11 11 0 0 1-22 0V58a8 8 0 0 1 6-8M4 118V24a20 20 0 0 1 40 0v98a20 20 0 0 1-40 0" stroke="url(#wire)" stroke-width="3.8"/></svg><span>Download<br>Resume</span></span>
+    </a>
+  </section>
+
   <section class="cta col">
     <h2 class="ink" data-smear="7">Have an idea?<br>Let’s set it in motion.</h2>
     <div class="key"><a class="btn" href="index.html" draggable="false">Leave a request</a></div>
@@ -1009,6 +1039,12 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   k.addEventListener('pointerdown', () => { clearTimeout(t); t0 = performance.now(); k.classList.remove('is-back'); k.classList.add('is-in'); });
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(e => k.addEventListener(e, back));
   k.addEventListener('animationend', e => { if (e.animationName === 'key-back') k.classList.remove('is-back'); }); }
+
+/* ---------- the resume folder: without a mouse it opens when it is well on the screen ---------- */
+if (!matchMedia('(hover: hover) and (pointer: fine)').matches && 'IntersectionObserver' in window) {
+  const folder = document.querySelector('.folder');
+  new IntersectionObserver(e => folder.classList.toggle('is-open', e[0].isIntersecting), { rootMargin: '-34% 0px -16% 0px', threshold: .6 }).observe(folder);
+}
 
 /* ---------- the television: plays silently while this screen is the one being looked at, and rests otherwise ---------- */
 {
