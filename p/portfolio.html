@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my4qm0kw">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my4r2ktl">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -99,6 +99,7 @@ body.no-gl #wall { display: none; }
 .gframe .tl { left: -7px; top: -7px; } .gframe .tr { right: -7px; top: -7px; } .gframe .bl { left: -7px; bottom: -7px; } .gframe .br { right: -7px; bottom: -7px; }
 .grid a { text-decoration: none; display: block; }
 .grid img { width: 100%; aspect-ratio: 1.625; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.22,1,.36,1); }
+body.in-cat .grid img { aspect-ratio: auto; height: auto; }
 .grid a:hover img { transform: scale(.96); }
 .grid b { display: block; margin-top: 12px; font-family: var(--font-display); font-weight: 600; font-size: 18px; letter-spacing: -0.02em; }
 .grid span { display: block; font-size: 14px; color: rgba(246, 235, 211, .55); }
@@ -160,10 +161,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my4qm0kw">
-<link rel="stylesheet" href="transitions.css?v=my4qm0kw">
-<script src="transitions.js?v=my4qm0kw"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my4qm0kw">
+<link rel="stylesheet" href="shared.css?v=my4r2ktl">
+<link rel="stylesheet" href="transitions.css?v=my4r2ktl">
+<script src="transitions.js?v=my4r2ktl"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my4r2ktl">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -194,8 +195,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   <h1 class="ink"></h1>
 </div>
 
-<script src="tv.js?v=my4qm0kw"></script>
-<script src="vendor/gsap.min.js?v=my4qm0kw"></script>
+<script src="tv.js?v=my4r2ktl"></script>
+<script src="vendor/gsap.min.js?v=my4r2ktl"></script>
 <script>
 const PROJECTS = [{"slug": "zivy-promo", "title": "Zivy Promo Video", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.7778, "len": "0:53", "format": "Landscape · 16:9"}, {"slug": "celio-naruto", "title": "Celio × Naruto", "type": "Celio", "cat": "brand", "folder": "Celio", "client": "", "work": "", "sub1": "Celio", "sub2": "", "a": 0.5625, "len": "0:20", "format": "Vertical reel · 9:16"}, {"slug": "bfc-the-boys", "title": "BFC Match Day — The Boys", "type": "Sports · BFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · BFC", "sub2": "", "a": 0.5625, "len": "0:15", "format": "Vertical reel · 9:16"}, {"slug": "colorshine", "title": "Colorshine — Built to Last", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 1.7778, "len": "0:42", "format": "Landscape · 16:9"}, {"slug": "mysore-dasara", "title": "CA Dasara Mysore", "type": "Motion Graphic Reels · Vox style", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels · Vox style", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "mario-hiring", "title": "Mario Hiring", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.0, "len": "0:53", "format": "Square · 1:1"}, {"slug": "dabl-edcon", "title": "Dabl EDCON Recap", "type": "Dabl", "cat": "dabl", "folder": "Dabl", "client": "", "work": "", "sub1": "Dabl", "sub2": "", "a": 1.7778, "len": "0:35", "format": "Landscape · 16:9"}, {"slug": "king-of-kotha", "title": "King of Kotha Poster Animation", "type": "Sports · KBFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · KBFC", "sub2": "", "a": 0.5625, "len": "0:16", "format": "Vertical reel · 9:16"}, {"slug": "tdh-christmas", "title": "TDH Christmas", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 0.5625, "len": "0:46", "format": "Vertical reel · 9:16"}, {"slug": "white-gold-reel", "title": "White Gold New Reel", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:54", "format": "Vertical reel · 9:16"}, {"slug": "ganesh-chaturthi", "title": "ISH Ganesh Chaturthi", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:18", "format": "Vertical reel · 9:16"}, {"slug": "yrg-logo", "title": "YRG New Logo Animation", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "1:20", "format": "Landscape · 16:9"}, {"slug": "vijay-malik", "title": "Vijay Malik", "type": "Sports", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports", "sub2": "", "a": 0.5625, "len": "0:14", "format": "Vertical reel · 9:16"}, {"slug": "kalai-launch", "title": "Kalai Launching", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "core-leadership", "title": "Core Leadership", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:34", "format": "Vertical reel · 9:16"}, {"slug": "wg-comment-reel", "title": "WG Comment Reel", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:30", "format": "Vertical reel · 9:16"}, {"slug": "rcb-ooh", "title": "RCB", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-onam", "title": "WG Festive Ad — Onam", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:09", "format": "Vertical reel · 9:16"}, {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 0.8, "len": "0:06", "format": "Portrait · 4:5"}, {"slug": "kantara-ooh", "title": "Kantara", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-sale", "title": "WG Sale Ad", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "amudham-logo", "title": "Amudham Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}, {"slug": "bfc-ooh", "title": "BFC", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "rukmani", "title": "Rukmani Post", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "life-at-unico", "title": "Life @ Unico Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}];
 
@@ -266,6 +267,7 @@ uniform float uBlur; uniform vec2 uTilt;   // the wall coming into focus; the mo
 uniform float uVidA, uVidIn;   // the playing video's width / height; how far it has come in (0..1)
 uniform float uEz; uniform float uScroll, uZoom, uFade, uOthers, uHide, uN, uBendOn, uDpr, uA, uK, uQ, uMode, uAlpha, uHasVid, uVidProg;
 uniform int uIdx[40]; uniform int uVidItem, uGHide;
+uniform sampler2D uSheet; uniform vec4 uSh, uVR;   // a category's own page: left, top (scrolled), width, height; where its playing film sits on it
 uniform vec4 uG; uniform vec4 uG2; uniform vec3 uGR;   // grid: colW, gap, pitch, capH | cols, top, scroll, centreY
 out vec4 o;
 
@@ -355,10 +357,22 @@ vec4 grid(vec2 f, vec2 res){
   return gridAt(f.x - res.x * .5, f.y - uG2.y + uG2.z, 1.2) * clamp(f.y - uGR.x + .5, 0., 1.);
 }
 
+// ---- one category: every work in its own shape, laid out on one sheet; the film plays exactly over its cover
+vec4 sheet(vec2 f){
+  vec2 q = f - uSh.xy;
+  if (q.x < 0. || q.y < 0. || q.x > uSh.z || q.y > uSh.w) return vec4(0.);
+  vec4 c = texture(uSheet, q / uSh.zw);
+  if (uHasVid > .5 && uVR.z > 0.) {
+    vec2 v = (q - uVR.xy) / uVR.zw;
+    if (v.x >= 0. && v.y >= 0. && v.x <= 1. && v.y <= 1.) c = mix(c, vec4(texture(uVid, v).rgb, 1.), 1. - pow(1. - uVidIn, 3.));
+  }
+  return c * clamp(f.y - uGR.x + .5, 0., 1.);
+}
+
 void main(){
   vec2 f = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;
   vec2 res = uRes / uDpr;
-  o = (uMode < .5 ? wall(f, res) : grid(f, res)) * uAlpha;
+  o = (uMode < .5 ? wall(f, res) : uMode < 1.5 ? grid(f, res) : sheet(f)) * uAlpha;
 }`;
 function compile() {
   const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
@@ -371,7 +385,7 @@ function compile() {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   ['uAtlas', 'uCap', 'uVid', 'uRes', 'uCard', 'uScroll', 'uZoom', 'uEz', 'uFade', 'uOthers', 'uHide', 'uN', 'uBendOn', 'uDpr', 'uIdx', 'uA', 'uK', 'uQ',
-   'uMode', 'uAlpha', 'uVidA', 'uVidIn', 'uBlur', 'uTilt', 'uHasVid', 'uVidProg', 'uVidItem', 'uGHide', 'uG', 'uG2', 'uGR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
+   'uMode', 'uAlpha', 'uVidA', 'uVidIn', 'uBlur', 'uTilt', 'uHasVid', 'uVidProg', 'uVidItem', 'uGHide', 'uG', 'uG2', 'uGR', 'uSheet', 'uSh', 'uVR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   return true;
 }
@@ -399,14 +413,76 @@ function size() {
   scroll = target = Math.round(target / (PITCH || 1)) * PITCH;
   gTarget = gScroll = Math.min(gScroll, gMax());
 }
+/* one category's works, each in its own real shape: rows that fill the width, all pictures of a row equally high.
+   Which works share a row is chosen so that the rows come out as close as possible to a comfortable height. */
+let L = null, sheetCv = null, sheetTex = null, sheetDirty = false, sheetNo = 0;   // the page of the open category (null: the category cards)
+const covers = {};
+function layoutCat() {
+  const ph = phone(), w = G.cols * G.colW + (G.cols - 1) * G.gap, gx = ph ? 12 : G.gap, n = list.length, want = ph ? 300 : Math.min(w * 0.32, H * 0.52);
+  const a = list.map(i => PROJECTS[i].a || 1.7778), F = ph ? 16 : Math.max(15, Math.min(21, W * 0.0112));
+  const best = [{ cost: 0, from: 0 }];
+  for (let e = 1; e <= n; e++) {
+    let sum = 0;
+    for (let s = e - 1; s >= 0; s--) {
+      sum += a[s]; const hh = (w - gx * (e - s - 1)) / sum, d = Math.log(hh / want), over = e === n && hh > want ? 0.35 : 1;   // a short last row may stay short
+      const thin = Math.min(...a.slice(s, e)) * hh < (ph ? 120 : 150) ? 1 : 0, cost = best[s].cost + d * d * over + thin;   /* and no picture gets too small to see */ if (!best[e] || cost < best[e].cost) best[e] = { cost, from: s, hh };
+    }
+  }
+  const rows = []; for (let e = n; e > 0; e = best[e].from) rows.unshift({ s: best[e].from, e, hh: Math.min(best[e].hh, ph ? want * 1.5 : Math.min(want * 1.22, Math.max(220, H - G.top - F * 4))) });
+  if (!ph && rows.length > 1) { const z = rows[rows.length - 1]; z.hh = Math.min(z.hh, rows[rows.length - 2].hh); }   // a short last row is no bigger than the one above
+  const m = document.createElement('canvas').getContext('2d'); m.font = '600 ' + F + 'px Manrope, system-ui, sans-serif'; m.letterSpacing = '-0.02em';
+  const wrap = (t, mw) => {   // the name under a narrow picture takes two lines
+    const out = ['']; for (const word of t.split(' ')) { const k = out.length - 1, x = out[k] ? out[k] + ' ' + word : word; if (m.measureText(x).width <= mw || !out[k]) out[k] = x; else out.push(word); }
+    if (out.length > 2) { let x = out.slice(1).join(' '); while (x && m.measureText(x + '…').width > mw) x = x.slice(0, -1); out.length = 1; out.push(x.trim() + '…'); }
+    return out;
+  };
+  const rects = []; let y = 0;
+  rows.forEach((r0, k) => {
+    let rw = gx * (r0.e - r0.s - 1), lines = 1; for (let i = r0.s; i < r0.e; i++) rw += a[i] * r0.hh;
+    let x = (w - rw) / 2;
+    for (let i = r0.s; i < r0.e; i++) { const cw = a[i] * r0.hh, t = wrap(PROJECTS[list[i]].title, cw - 2); lines = Math.max(lines, t.length); rects.push({ x, y, w: cw, h: r0.hh, t }); x += cw + gx; }
+    const cap = F * (0.95 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[i].cap = cap;
+    y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 0.9) : 4);
+  });
+  L = { w, h: y, F, rects, step: rows.length ? rows[0].hh + G.gap + F * 2 : H * 0.5 };
+  G.pitch = L.step;
+  buildSheet();
+}
+function buildSheet() {
+  if (!gl) return;
+  const no = ++sheetNo, max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), k = Math.min(dpr, max / L.w, max / L.h), c = sheetCv || (sheetCv = document.createElement('canvas'));
+  c.width = Math.max(1, Math.round(L.w * k)); c.height = Math.max(1, Math.round(L.h * k));
+  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  L.rects.forEach((q, j) => {
+    const p = PROJECTS[list[j]], X = Math.round(q.x * k), Y = Math.round(q.y * k), WW = Math.round((q.x + q.w) * k) - X, HH = Math.round((q.y + q.h) * k) - Y;
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(X, Y, WW, HH);   // its place, until the picture is here
+    x.fillStyle = 'rgb(246,235,211)'; x.font = '600 ' + L.F * k + 'px Manrope, system-ui, sans-serif'; x.letterSpacing = '-0.02em'; x.textBaseline = 'alphabetic';
+    q.t.forEach((t, i) => x.fillText(t, X + k, (q.y + q.h + L.F * (1.5 + 1.2 * i)) * k));
+    const im = covers[p.slug] || (covers[p.slug] = Object.assign(new Image(), { src: 'work/' + p.slug + '-cover.webp' }));
+    const put = () => { if (no !== sheetNo) return; x.drawImage(im, X, Y, WW, HH); sheetDirty = true; kick(); };
+    if (im.complete && im.naturalWidth) put(); else im.addEventListener('load', put, { once: true });
+  });
+  sheetDirty = true;
+}
+function uploadSheet() {
+  gl.activeTexture(gl.TEXTURE3);
+  if (!sheetTex) {
+    sheetTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sheetTex);
+    for (const [n, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, n, v);
+  } else gl.bindTexture(gl.TEXTURE_2D, sheetTex);
+  gl.uniform1i(u.uSheet, 3);
+  if (sheetDirty) { sheetDirty = false; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheetCv); }
+}
 function fitRows() {   // works carry their name under the picture; category cards have only the picture
+  if (list !== wallList && list.length) { layoutCat(); return; }
+  L = null;
   const cats = list === wallList, img = G.colW / 1.6;
   G.capH = cats ? 1 : G.colW * CAP_H / CELL_W;
   G.pitch = img + (phone() ? 18 : G.gap) + (cats ? 0 : G.capH - (phone() ? 4 : 0));
 }
 const gRows = () => Math.ceil(list.length / G.cols);
 // the scroll ends with the last row's caption line just above the bottom of the screen
-const gMax = () => Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH - H + (phone() ? 20 : 28));
+const gMax = () => L ? Math.max(0, G.top + L.h - H + (phone() ? 20 : 28)) : Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH - H + (phone() ? 20 : 28));
 function loadAtlas() {
   const atlas = document.createElement('canvas'); atlas.width = COLS * CELL_W; atlas.height = ROWS * CELL_H;
   const ax = atlas.getContext('2d', { willReadFrequently: true });
@@ -505,7 +581,7 @@ window.__wallZoom = z => {
   try {
     if (inGrid() || isOpen()) return false;
     ez = z;
-    const bg = document.querySelector('.bg'); if (bg) bg.style.transform = z === 1 ? '' : `scale(${(1.06 * z).toFixed(4)})`;
+    const bg = document.querySelector('.bg'); if (bg) bg.style.transform = z === 1 ? '' : `scale(${(1.09 * z).toFixed(4)})`;
     const k = z === 1 ? '' : String(Math.max(0, 1 - (z - 1) * 4));
     document.querySelectorAll('.filters, .caption').forEach(el => { el.style.opacity = k; });
     draw(); return true;
@@ -527,7 +603,11 @@ function draw() {
   gl.uniform4f(u.uG, G.colW, G.gap, G.pitch, G.capH); gl.uniform4f(u.uG2, G.cols, G.top, gScroll - S.off, G.cz); gl.uniform3f(u.uGR, G.cut, 0, 0);
   const use = l => { const idx = new Int32Array(40); l.forEach((v, k) => idx[k] = v); gl.uniform1iv(u.uIdx, idx); gl.uniform1f(u.uN, l.length); };
   if (S.wall > 0.001) { use(wallList); gl.uniform1f(u.uBlur, S.blur); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uAlpha, S.wall); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-  if (S.grid > 0.001) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  if (S.grid > 0.001 && L) {
+    uploadSheet(); const c = hasVid ? L.rects[list.indexOf(vidItem)] : null;
+    gl.uniform4f(u.uSh, W / 2 - L.w / 2, G.top - gScroll + S.off, L.w, L.h); gl.uniform4f(u.uVR, c ? c.x : 0, c ? c.y : 0, c ? c.w : 0, c ? c.h : 0);
+    gl.uniform1f(u.uMode, 2); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  } else if (S.grid > 0.001) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 }
 
 /* ---------- changing view (timed from the client's recording): the wall draws back and fades, the grid rises from below;
@@ -662,6 +742,10 @@ function slotAtX(x) {
 function gridAt(x, y) {
   if (y < G.cut) return null;          // out of sight under the menu: not clickable
   const X = x - W / 2, yy = y - G.top + gScroll;
+  if (L) {
+    const px = X + L.w / 2, k = L.rects.findIndex(q => px >= q.x && px <= q.x + q.w && yy >= q.y && yy <= q.y + q.h + q.cap);
+    return k < 0 ? null : { j: k, rect: gridRect(k) };
+  }
   const totalW = G.cols * G.colW + (G.cols - 1) * G.gap, lx = X + totalW / 2;
   const c = Math.floor(lx / (G.colW + G.gap)), cxx = lx - c * (G.colW + G.gap), r = Math.floor(yy / G.pitch), ly = yy - r * G.pitch;
   const imgH = G.colW / 1.6;
@@ -670,6 +754,7 @@ function gridAt(x, y) {
   return { j, rect: gridRect(j) };
 }
 function gridRect(j) {
+  if (L && L.rects[j]) { const q = L.rects[j]; return { left: W / 2 - L.w / 2 + q.x, top: G.top - gScroll + q.y, width: q.w, height: q.h }; }
   const r = Math.floor(j / G.cols), c = j % G.cols, totalW = G.cols * G.colW + (G.cols - 1) * G.gap;
   return { left: W / 2 - totalW / 2 + c * (G.colW + G.gap), top: G.top - gScroll + r * G.pitch, width: G.colW, height: G.colW / 1.6 };
 }
@@ -681,7 +766,7 @@ function clickAt(x, y) {
   if (inGrid()) {
     const h = gridAt(x, y); if (h) { openCell(h.j, h.rect); return; }
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
-    const last = G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
+    const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
     if (cat) showCats(); else goHome();
     return;
@@ -761,6 +846,7 @@ function show(grid, c) {
 const showCats = () => show(catFrom && !noGl);   // back to where the category was opened
 function openCat(c, rect, j) {
   if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect); return; }
+  if (!noGl) c.items.forEach(i => { const s = PROJECTS[i].slug; covers[s] = covers[s] || Object.assign(new Image(), { src: 'work/' + s + '-cover.webp' }); });
   if (!tr) catFrom = inGrid();
   show(true, c);
 }
@@ -772,7 +858,7 @@ let noGl = false;   // the plain grid's pictures are only fetched when that grid
 function buildFallback(grid) {
   const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
   fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"></a>').join('')
-    : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-card.webp"><b>' + p.title + '</b></a>'; }).join('');
+    : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-cover.webp"><b>' + p.title + '</b></a>'; }).join('');
 }
 fallback.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return; e.preventDefault();
@@ -886,7 +972,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my4qm0kw"></script>
-<script src="smooth.js?v=my4qm0kw"></script>
+<script src="vendor/lenis.min.js?v=my4r2ktl"></script>
+<script src="smooth.js?v=my4r2ktl"></script>
 </body>
 </html>
