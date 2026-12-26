@@ -35,8 +35,7 @@ export default function Shell() {
     // one shared object: a screen that started before this code did already holds it
     const sh = (window as W).__shell = (window as W).__shell || {}
 
-    // the other half of the About <-> Contacts pair waits in the state the morph needs; the rest wait normally
-    const want = (k: Key): Mode => (active === 'about' && k === 'index') || (active === 'index' && k === 'about') ? 'embed' : 'normal'
+    const want = (_k: Key): Mode => 'normal'
     const url = (k: Key, mode: Mode, hidden: boolean, hash = '') =>
       `${BASE}/p/${k}.html?v=${process.env.NEXT_PUBLIC_BUILD || ''}&shell=1${mode === 'embed' ? '&embed=1' : ''}${hidden ? '&hidden=1' : ''}&n=${++n}${hash}`
     const place = (el: HTMLIFrameElement, on: boolean, z = on ? 2 : 1) => {
@@ -98,10 +97,8 @@ export default function Shell() {
           place(o.el, false); o.el.getAnimations().forEach(a => a.cancel())
           const ow = win(from)
           ow?.__shellSleep?.()
-          // About <-> Contacts: keep the screen we left and reset it, so the move back is ready at once
-          const pair = (from === 'about' && k === 'index') || (from === 'index' && k === 'about')
           const hp = (from === 'home' && k === 'portfolio') || (from === 'portfolio' && k === 'home')
-          if (pair && ow?.__ptReset) { ow.__ptReset(); o.mode = 'embed'; o.dirty = false } else if (hp) { ow?.__ptLeft?.(); o.dirty = false } else o.dirty = true
+          if (hp) { ow?.__ptLeft?.(); o.dirty = false } else o.dirty = true
         }
         place(t.el, true, 2); t.el.getAnimations().forEach(a => a.cancel())
         busy = false

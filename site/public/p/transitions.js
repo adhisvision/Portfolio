@@ -69,7 +69,7 @@
   // which kind of transition: set on the arriving page (it owns the animation) and on the leaving one
   const kind = (from, to) => {
     const pair = [from, to].sort().join('|');
-    if (pair === 'about.html|index.html') return ['pt-morph', to === 'index.html' ? 'pt-to-contact' : 'pt-to-about'];
+    
     return [];
   };
   const mark = (vt, cls) => {
@@ -125,7 +125,7 @@
   let ready = null, readyFor = null;
   function preload() {
     if (shell || embed || reduce || !('onpagereveal' in window)) return;
-    const target = here === 'about.html' ? 'index.html' : here === 'index.html' ? 'about.html' : null;
+    const target = null;   // no morph between About and Contacts any more: nothing to keep ready
     if (!target) return;
     if (ready) ready.remove();
     const f = document.createElement('iframe');
@@ -246,17 +246,6 @@
         if (ok) { try { sessionStorage.setItem('pt-arrive', 'from-about'); } catch (e) {} go(); }
         else setTimeout(go, 120);
       }), 230);
-      return;
-    }
-    if (here === 'index.html' && to === 'about.html') {
-      const box = boxIn(window);
-      if (box) try {
-        sessionStorage.setItem('pt-box', JSON.stringify(box));
-        if (box.T + box.H > 0 && box.T < innerHeight) sessionStorage.setItem('pt-arrive', 'from-contact');
-      } catch (e) {}
-      document.documentElement.classList.add('pt-leave');
-      els.forEach((el, i) => inkOut(el, i * 25, 230));
-      setTimeout(go, 280);
       return;
     }
     els.forEach((el, i) => inkOut(el, i * 40, 380));
