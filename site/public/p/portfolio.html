@@ -430,6 +430,8 @@ function layoutCat() {
   }
   const rows = []; for (let e = n; e > 0; e = best[e].from) rows.unshift({ s: best[e].from, e, hh: Math.min(best[e].hh, ph ? want * 1.5 : Math.min(want * 1.22, Math.max(220, H - G.top - F * 4))) });
   if (!ph && rows.length > 1) { const z = rows[rows.length - 1]; z.hh = Math.min(z.hh, rows[rows.length - 2].hh); }   // a short last row is no bigger than the one above
+  const end = rows[rows.length - 1], prev = rows[rows.length - 2], left = ph && prev && end.e - end.s < prev.e - prev.s;   // phones: a leftover picture keeps the size of the row above and sits on the left
+  if (left) end.hh = Math.min(end.hh, prev.hh);
   const m = document.createElement('canvas').getContext('2d'); m.font = '600 ' + F + 'px Manrope, system-ui, sans-serif'; m.letterSpacing = '-0.02em';
   const wrap = (t, mw) => {   // the name under a narrow picture takes two lines
     const out = ['']; for (const word of t.split(' ')) { const k = out.length - 1, x = out[k] ? out[k] + ' ' + word : word; if (m.measureText(x).width <= mw || !out[k]) out[k] = x; else out.push(word); }
@@ -439,7 +441,7 @@ function layoutCat() {
   const rects = []; let y = 0;
   rows.forEach((r0, k) => {
     let rw = gx * (r0.e - r0.s - 1), lines = 1; for (let i = r0.s; i < r0.e; i++) rw += a[i] * r0.hh;
-    let x = (w - rw) / 2;
+    let x = left && r0 === end ? 0 : (w - rw) / 2;
     for (let i = r0.s; i < r0.e; i++) { const cw = a[i] * r0.hh, t = wrap(PROJECTS[list[i]].title, cw - 2); lines = Math.max(lines, t.length); rects.push({ x, y, w: cw, h: r0.hh, t }); x += cw + gx; }
     const cap = F * (0.95 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[i].cap = cap;
     y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 0.9) : 4);
