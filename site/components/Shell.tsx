@@ -102,6 +102,7 @@ export default function Shell() {
         }
         place(t.el, true, 2); t.el.getAnimations().forEach(a => a.cancel())
         busy = false
+        ;(win(k) as any)?.__arrived?.()   // the move is over: About switches its television on
         prepT = window.setTimeout(prepare, 1200)
       }
       if (opt.holdOld) setTimeout(retire, opt.holdOld)

@@ -46,3 +46,9 @@ html.pt-arrive-rest .meta, html.pt-arrive-rest .form, html.pt-arrive-rest .foote
 /* hide the browser's own scrollbar (white strip beside the TV frame); scrolling still works */
 html, body { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar { width: 0; height: 0; display: none; background: transparent; }
+
+/* the dotted line under a menu word */
+.topbar nav a { position: relative; }
+.navdots { position: absolute; left: 0; right: 0; top: calc(100% + 4px); height: 2px; pointer-events: none; }
+.navdots i { position: absolute; top: 0; width: 2px; height: 2px; border-radius: 50%; background: currentColor; opacity: 0; transition: opacity .16s linear; }
+.topbar nav a.has-dots .navdots i { opacity: 1; }

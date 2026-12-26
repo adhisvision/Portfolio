@@ -274,3 +274,20 @@
     if (window.__restoreMorph) window.__restoreMorph();
   });
 })();
+
+/* The menu: small dots come up one by one, in no order, under the word you point at until they make a line,
+   and go the same way (measured from the client's recording: 7 px apart, ~0.45 s to form). */
+(() => {
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const start = () => document.querySelectorAll('.topbar nav a').forEach(a => {
+    const row = document.createElement('span'); row.className = 'navdots'; row.setAttribute('aria-hidden', 'true'); a.appendChild(row);
+    const fill = () => {
+      const n = Math.max(3, Math.round(a.offsetWidth / 7));
+      if (row.childElementCount !== n) row.replaceChildren(...Array.from({ length: n }, (_, k) => { const d = document.createElement('i'); d.style.left = Math.round(k * (a.offsetWidth - 2) / (n - 1)) + 'px'; return d; }));
+    };
+    const mix = () => [...row.children].forEach(d => { d.style.transitionDelay = (Math.random() * 300 | 0) + 'ms'; });
+    const on = () => { fill(); mix(); void row.offsetWidth; a.classList.add('has-dots'); }, off = () => { mix(); a.classList.remove('has-dots'); };
+    a.addEventListener('pointerenter', on); a.addEventListener('pointerleave', off); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) on(); }); a.addEventListener('blur', off);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
