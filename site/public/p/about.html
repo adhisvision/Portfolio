@@ -827,8 +827,8 @@ body.about { background: var(--paper); }
 .num:nth-child(3) { grid-column: 3; }
 .figure { font-family: var(--font-display); font-weight: 600; color: var(--red); font-size: clamp(76px, 6.6vw, 118px); line-height: 1; letter-spacing: -0.04em; display: flex; align-items: flex-start; text-shadow: 0 0 14px rgba(178, 52, 31, 0.35); }
 .figure .plus { font-size: 0.62em; margin-left: 2px; }
-.digit { display: inline-block; height: 1em; overflow: hidden; }
-.digit > span { display: block; transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+.digit { flex: none; display: inline-block; height: 1em; overflow: hidden; }
+.digit > span { width: max-content; min-width: 100%; margin-left: 50%; translate: -50% 0; text-align: center; display: block; transition: transform 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
 .digit > span > i { display: block; height: 1em; font-style: normal; }
 .num .body-s { margin-top: 10px; }
 
@@ -952,9 +952,9 @@ body.about { background: var(--paper); }
   <section class="sec col" aria-labelledby="h-num">
     <div class="sec-head"><span id="h-num">Numbers</span><span>01</span></div>
     <div class="numbers">
-      <div class="num"><div class="figure" data-count="500" data-plus>500+</div><p class="body-s ink">works animated<br>and delivered</p></div>
-      <div class="num"><div class="figure" data-count="4" data-plus>4+</div><p class="body-s ink">years in animation<br>and motion graphics</p></div>
-      <div class="num"><div class="figure" data-count="4">4</div><p class="body-s ink">specialisations: 2D, <br>motion graphics, <br>concept art, AI</p></div>
+      <div class="num"><div class="figure" data-count="500" data-plus>500+</div><p class="body-s ink">works delivered</p></div>
+      <div class="num"><div class="figure" data-count="4" data-plus>4+</div><p class="body-s ink">years in 2D animation<br>and motion graphics</p></div>
+      <div class="num"><div class="figure" data-count="4">4</div><p class="body-s ink">specialisations: 2D animation, motion graphics, conceptual art and AI</p></div>
     </div>
   </section>
 
@@ -1120,6 +1120,8 @@ figs.forEach(fig => {
     strip.dataset.stop = String(loops * 10 + Number(ch));
     strip.style.transitionDelay = (i * 120) + 'ms';
     d.appendChild(strip); fig.appendChild(d);
+    const fit = () => { const g = document.createElement('span'); g.textContent = ch; g.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap'; fig.appendChild(g); d.style.width = 'calc(' + g.getBoundingClientRect().width.toFixed(2) + 'px + .03em)'; g.remove(); };   // each digit is as wide as the number it stops on, so 500 is evenly spaced
+    fit(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit); addEventListener('resize', fit);
   });
   if (fig.hasAttribute('data-plus')) { const p = document.createElement('span'); p.className = 'plus'; p.textContent = '+'; p.setAttribute('aria-hidden', 'true'); fig.appendChild(p); }
 });
