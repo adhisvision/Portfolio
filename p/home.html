@@ -9,8 +9,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red.webp">
 <link rel="preload" as="image" href="home-red-mask.png">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my43zzfp">
-<link rel="preload" as="script" href="vendor/three.min.js?v=my43zzfp">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my45pj1k">
+<link rel="preload" as="script" href="vendor/three.min.js?v=my45pj1k">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -806,7 +806,7 @@ body:not(.about) { padding-top: 0; }
 .foot .ch { display: none; }
 .home:not(.intro) .foot { opacity: 1; }
 @media (max-width: 809.98px) {
-  .name { top: 33.5vh; left: 4.3vw; font-size: 9vw; }
+  .name { top: 45vh; left: 4.3vw; font-size: 9vw; }   /* on his dark shirt, clear of his face */
   /* the words step down over the photo, clear of his face (measured from the client's phone reference) */
   .words { top: 0; height: 100vh; font-size: min(15vw, 9.4vh); }
   .words .w1 { left: 4.3vw; top: 33.5vh; }
@@ -817,10 +817,10 @@ body:not(.about) { padding-top: 0; }
   .foot .ar { display: none; } .foot .ch { display: inline; }
 }
 </style>
-<link rel="stylesheet" href="shared.css?v=my43zzfp">
-<link rel="stylesheet" href="transitions.css?v=my43zzfp">
-<script src="transitions.js?v=my43zzfp"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my43zzfp">
+<link rel="stylesheet" href="shared.css?v=my45pj1k">
+<link rel="stylesheet" href="transitions.css?v=my45pj1k">
+<script src="transitions.js?v=my45pj1k"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my45pj1k">
 </head>
 <body class="home intro">
 <header class="topbar">
@@ -833,9 +833,9 @@ body:not(.about) { padding-top: 0; }
 <h1 class="words" aria-label="2D &amp; motion Designer"><span class="w1">2D</span><span class="amp">&amp;</span><span class="w2">motion</span><span class="w3">Designer</span></h1>
 <a class="foot" href="portfolio.html"><span>Scroll to watch portfolio</span><svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.3"><path class="ar" d="M6 1v12M1.5 8.5 6 13l4.5-4.5"/><path class="ch" d="M.8 5 6 9.6 11.2 5"/></svg></a>
 <div class="vignette" aria-hidden="true"></div>
-<script src="tv.js?v=my43zzfp"></script>
-<script src="vendor/gsap.min.js?v=my43zzfp"></script>
-<script src="vendor/three.min.js?v=my43zzfp"></script>
+<script src="tv.js?v=my45pj1k"></script>
+<script src="vendor/gsap.min.js?v=my45pj1k"></script>
+<script src="vendor/three.min.js?v=my45pj1k"></script>
 <script>
 /* ========== HOME SETTINGS: change the picture and the words here ==========
    image: a wide photo (landscape), in this folder. A dark, warm photo makes the yellow words glow best.
@@ -857,10 +857,9 @@ window.HOME = {
 };
 </script>
 <script>
-/* ---------- Home intro, frame by frame from the reference recording:
-   a dark screen → the name inks in → dust gathers into the photo (brightest parts first) → the name blobs away and
-   colour bleeds in → the words ink in, glowing. Three.js draws the dust and the photo; GSAP runs the timeline.
-   It plays on the first visit of a session; coming back shows the finished picture. */
+/* ---------- Home intro (the client's order): he forms first, out of the same soft light and woven dots as the hover;
+   then his name inks in; then the light spreads through the room, the name melts, and the words ink in, glowing.
+   Three.js draws the photo; GSAP runs the timeline. */
 (function () {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cv = document.getElementById('stage');
@@ -906,18 +905,17 @@ window.HOME = {
   }
 
 
-  // ---------- Three.js: the photo plane and the dust ----------
+  // ---------- Three.js: the photo plane ----------
   const img = new Image(); img.src = H0.image || 'home-red.webp';
   const renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
   const cam = new THREE.Camera(), scene = new THREE.Scene();
-  const U = { uImg: { value: null }, uCover: { value: [1, 1, 0, 0] }, uGray: { value: playIntro ? 0 : 1 }, uColor: { value: playIntro ? 0 : 1 },
-              uSmear: { value: 0 }, uT: { value: 0 }, uDust: { value: 0 }, uRes: { value: [1, 1] }, uDpr: { value: 1 }, uSize: { value: 2.0 }, uDrift: { value: 0 }, uMask: { value: null }, uMaskOn: { value: 0 }, uCell: { value: 4 }, uClock: { value: 0 }, uPerson: { value: null }, uHasPerson: { value: 0 }, uDone: { value: 0 }, uShift: { value: [0, 0] }, uTv: { value: [0, 0, 0] }, uBand: { value: [0, 0] }, uZoom: { value: 1 }, uZc: { value: [.5, .5] }, uImg2: { value: null }, uMix: { value: 0 } };
+  const U = { uImg: { value: null }, uCover: { value: [1, 1, 0, 0] }, uForm: { value: playIntro ? 0 : 1 }, uFace: { value: H0.face || [.55, .3] },
+              uRes: { value: [1, 1] }, uDpr: { value: 1 }, uMask: { value: null }, uMaskOn: { value: 0 }, uCell: { value: 4 }, uClock: { value: 0 }, uPerson: { value: null }, uHasPerson: { value: 0 }, uDone: { value: 0 }, uShift: { value: [0, 0] }, uTv: { value: [0, 0, 0] }, uBand: { value: [0, 0] }, uZoom: { value: 1 }, uZc: { value: [.5, .5] }, uImg2: { value: null }, uMix: { value: 0 } };
   const vert = 'in vec3 position; void main(){ gl_Position = vec4(position.xy, 0., 1.); }';
-  // the photo: dark → grainy black and white → colour bleeding in with a sideways smear
   const photo = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, depthTest: false, depthWrite: false, vertexShader: vert,
     fragmentShader: `precision highp float;
-uniform sampler2D uImg, uMask, uPerson, uImg2; uniform float uMix; uniform vec4 uCover; uniform vec2 uShift; uniform vec3 uTv; uniform vec2 uBand; uniform float uZoom; uniform vec2 uZc; uniform float uGray, uColor, uSmear, uT, uMaskOn, uCell, uClock, uHasPerson, uDone; uniform vec2 uRes; out vec4 o;
+uniform sampler2D uImg, uMask, uPerson, uImg2; uniform float uMix; uniform vec4 uCover; uniform vec2 uShift; uniform vec3 uTv; uniform vec2 uBand; uniform float uZoom; uniform vec2 uZc; uniform float uForm, uMaskOn, uCell, uClock, uHasPerson, uDone; uniform vec2 uRes, uFace; out vec4 o;
 float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 void main(){
   vec2 uv = gl_FragCoord.xy / uRes; uv.y = 1. - uv.y;
@@ -927,36 +925,28 @@ void main(){
   if (uMix > 0.) c = mix(c, texture(uImg2, t).rgb, uMix);   // flying into his face for About: his About photo takes over
   float band = uTv.z > 0. ? step(uBand.x, uv.y) * step(uv.y, uBand.x + uBand.y) : 0.;   // a rare TV glitch: one strip slips
   if (band > 0.) { float dx = uTv.z * .006; c = vec3(texture(uImg, t + vec2(dx * 1.6, 0.)).r, texture(uImg, t + vec2(dx, 0.)).g, texture(uImg, t + vec2(dx * .4, 0.)).b); }
-  float l = 0.;                                                          // a soft, slightly blurred black-and-white picture
-  if (uDone < .5) { for (int i = 0; i < 8; i++) { float a = float(i) * .785; l += dot(texture(uImg, t + vec2(cos(a), sin(a)) * .004).rgb, vec3(.299, .587, .114)); } l /= 8.; }
-  else l = dot(c, vec3(.299, .587, .114));
   float pm = uHasPerson > .5 ? texture(uPerson, t).r : 0.;
-  float lb = mix(l, clamp(pow(l, .5) * 1.1 + .12, 0., 1.), pm * .8);      // he wears black on a dark wall: lift him out of it
-  float g = h(gl_FragCoord.xy + floor(uT * 24.)) - .5;
-  vec3 bw = vec3(clamp(.14 + lb * .72 + g * .04, 0., 1.));            // soft and lightly grey, like the reference
-  vec3 base = vec3(.118, .106, .098);                                    // the dark loading screen
-  vec3 col = mix(base, bw, uGray);
-  // colour arrives like a camera focusing (reference 5.5-6.6 s): dim, cool and out of focus, then warm and sharp,
-  // the bright parts blooming softly on the way
-  vec3 cc = c;
-  if (uColor < .999) {
-  float cb = pow(1. - uColor, 1.4);
-  vec3 sb = vec3(0.); vec3 bl = vec3(0.);
-  for (int i = 0; i < 12; i++) {
-    float a = float(i) * .5236, r1 = .014 * cb, r2 = .03;
-    sb += texture(uImg, t + vec2(cos(a), sin(a) * 1.7) * r1).rgb;
-    bl += texture(uImg, t + vec2(cos(a + .26), sin(a + .26) * 1.7) * r2).rgb;
+  vec3 col = c;
+  if (uForm < 1.) {   // the opening: the hover's light and dots, reaching him first (from his face down), then the room round him
+    vec2 df = (t - uFace) * vec2(1.7778, 1.);
+    float far = length(df), start = mix(.5 + .3 * smoothstep(.1, 1.1, far), .3 * smoothstep(0., .75, far), step(.5, pm));
+    float f = clamp((uForm - start) / .2, 0., 1.);
+    float edge = pm < .5 ? 0. : smoothstep(.5, .85, pm);                 // his outline melts softly into the dark until the room arrives
+    edge = mix(edge, 1., smoothstep(.5, .72, uForm));
+    float bell = f * (1. - f) * 4.;                                      // strongest while a part is arriving
+    float lum = dot(c, vec3(.299, .587, .114)), up = clamp(pow(lum, .55) * 1.15 + .1 * pm, 0., 1.);   // he wears black: lift him so the dots show his shape
+    vec3 lit = c * (1. + .9 * bell) + vec3(1., .88, .68) * pow(max(lum - .3, 0.), 1.15) * bell * .5;
+    lit = 1. - exp(-lit * 1.35); lit = mix(c, lit, smoothstep(0., .3, bell));
+    vec2 q = gl_FragCoord.xy / max(1., uCell / 4.);
+    q += vec2(sin(q.y * .021 + uClock * 1.1) + sin(q.x * .013 - uClock * .7), cos(q.x * .019 + uClock * .9) + sin(q.y * .011 + uClock * .6)) * 5.;
+    float S = 5.4, rw = floor(q.y / (S * .866));
+    vec2 gc = vec2((floor(q.x / S - .5 * mod(rw, 2.)) + .5 + .5 * mod(rw, 2.)) * S, (rw + .5) * S * .866);
+    float n = h(floor(gc)), on = smoothstep(n * .6, n * .6 + .3, f * 1.6);   // the dots light up one by one
+    float rad = (.5 + 2.2 * up) * on, dt = 1. - smoothstep(rad, rad + .7, length(q - gc));
+    vec3 dark = vec3(.075, .062, .052), dots = mix(dark, vec3(1., .95, .86) * (.18 + .82 * up), dt * step(.001, f));
+    col = mix(dots, lit, smoothstep(.45, 1., f));
+    if (pm >= .5) col = mix(dark, col, edge);
   }
-  sb /= 12.; bl /= 12.;
-  vec3 sharp = mix(sb, c, smoothstep(.55, 1., uColor));
-  float lum = dot(sharp, vec3(.299, .587, .114));
-  vec3 cool = vec3(lum) * vec3(.78, .86, .98);                            // bluish grey at first
-  cc = mix(cool, sharp, smoothstep(.2, .85, uColor));
-  cc *= mix(.85, 1., smoothstep(0., .75, uColor));                       // dim, then full exposure
-  float bloom = sin(3.1416 * clamp(uColor * 1.15, 0., 1.)) * .55;
-  cc += pow(max(dot(bl, vec3(.299, .587, .114)) - .35, 0.), 1.5) * vec3(1., .86, .64) * bloom;   // the window light blooms
-  }
-  col = mix(col, cc, smoothstep(0., .55, uColor));   // the grey picture melts into colour, no dip to dark
   if (uDone > .5) {   // the old-TV feel of the reference: fine moving grain, a little stronger toward the top, never on the words
     float gy = gl_FragCoord.y / uRes.y;
     float gn = h(floor(gl_FragCoord.xy / max(1., uCell / 4.)) + uTv.x * vec2(37.1, 91.7)) - .5;
@@ -983,46 +973,9 @@ void main(){
   o = vec4(col, 1.);
 }` }));
   scene.add(photo);
-  // the dust: specks drift in from all over and settle where the picture is brightest first
-  let dust = null;
-  let pmask = null;
-  function makeDust(pix, w, h) {
-    const n = innerWidth < 810 ? 32000 : 75000, pos = new Float32Array(n * 3), tgt = new Float32Array(n * 2), dl = new Float32Array(n);
-    let k = 0, guard = 0;
-    while (k < n && guard++ < n * 40) {
-      const x = Math.random() * w | 0, y = Math.random() * h | 0, i = (y * w + x) * 4;
-      const l = (pix[i] * .299 + pix[i + 1] * .587 + pix[i + 2] * .114) / 255;
-      const pl = pmask ? pmask[i] / 255 : 0;
-      if (Math.random() > Math.pow(l, 1.7) * 2.4 + pl * .55) continue;    // brighter = denser sparkle, and he gathers too
-      tgt[k * 2] = x / w; tgt[k * 2 + 1] = y / h;
-      const a = Math.random() * 6.283, r = .04 + Math.random() * .16;    // each speck starts a little way off and drifts in
-      pos[k * 3] = Math.cos(a) * r; pos[k * 3 + 1] = Math.sin(a) * r; pos[k * 3 + 2] = Math.random();
-      dl[k] = (1 - l) * .55 + Math.random() * .25;                         // bright parts arrive first
-      k++;
-    }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('tgt', new THREE.BufferAttribute(tgt, 2)); g.setAttribute('dl', new THREE.BufferAttribute(dl, 1));
-    g.setDrawRange(0, k);
-    dust = new THREE.Points(g, new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: U, transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: `precision highp float;
-in vec3 position; in vec2 tgt; in float dl;
-uniform vec4 uCover; uniform float uT, uDust, uSize, uDpr, uDrift; out float va;
-void main(){
-  float p = clamp((uT - dl) / .55, 0., 1.); p = 1. - pow(1. - p, 3.);
-  vec2 s = (tgt - uCover.zw) / uCover.xy;                                // where this speck belongs, on screen (0..1)
-  vec2 from = s + position.xy + vec2(sin(position.z * 40. + uT * 3.), cos(position.z * 31. + uT * 2.)) * .02;
-  vec2 q = mix(from, s, p) + vec2(sin(uDrift * 2. + position.z * 9.), cos(uDrift * 1.7 + position.z * 7.)) * .0015 * (1. - p * .7);
-  gl_Position = vec4(q.x * 2. - 1., 1. - q.y * 2., 0., 1.);
-  gl_PointSize = uSize * uDpr * (.8 + position.z * .9);
-  va = (.3 + .6 * p) * uDust * smoothstep(0., .1, uT - dl + .1);
-}`,
-      fragmentShader: `precision highp float; in float va; out vec4 o;
-void main(){ vec2 d = gl_PointCoord - .5; float a = smoothstep(.5, .15, length(d)); o = vec4(vec3(.92) * a * va, a * va); }` }));
-    scene.add(dust);
-  }
   function size() {
     const dpr = Math.min(1.5, devicePixelRatio || 1); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false);
-    U.uRes.value = [innerWidth * dpr, innerHeight * dpr]; U.uDpr.value = dpr;
+    U.uRes.value = [innerWidth * dpr, innerHeight * dpr]; U.uDpr.value = dpr; U.uCell.value = 4 * dpr;
     if (img.naturalWidth) {     // cover the screen with the photo, keeping the face in view
       const ia = img.naturalWidth / img.naturalHeight, sa = innerWidth / innerHeight;
       let sx = sa > ia ? 1 : sa / ia, sy = sa > ia ? ia / sa : 1;
@@ -1048,17 +1001,12 @@ void main(){ vec2 d = gl_PointCoord - .5; float a = smoothstep(.5, .15, length(d
     const t = new THREE.Texture(img); t.colorSpace = THREE.NoColorSpace; t.flipY = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.generateMipmaps = false; t.needsUpdate = true;
     U.uImg.value = t; size();
     if (!playIntro) { finish(); return; }
-    const c = document.createElement('canvas'), w = 320, h = Math.round(320 * img.naturalHeight / img.naturalWidth);
-    c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
-    if (pm) { x.drawImage(pm, 0, 0, w, h); const md = x.getImageData(0, 0, w, h).data; pmask = new Uint8Array(w * h * 4); pmask.set(md); }
-    x.drawImage(img, 0, 0, w, h);
-    makeDust(x.getImageData(0, 0, w, h).data, w, h);
     draw();
     requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(intro)));
   });
   addEventListener('resize', () => { size(); need = true; });
   let brushLive = false, brushStep = null, tip = null, aim = null, lastT = 0;   // before the ticker: GSAP can call back at once
-  gsap.ticker.add(t => { if (!busy && !brushLive && !need) return; need = false; U.uDrift.value = t; if (brushStep) brushStep(); draw(); });
+  gsap.ticker.add(t => { if (!busy && !brushLive && !need) return; need = false; if (U.uForm.value < 1) U.uClock.value = t; if (brushStep) brushStep(); draw(); });
 
   let gone = false;
   const toPortfolio = () => { if (gone || document.body.classList.contains('intro')) return; gone = true; document.querySelector('.foot').click(); setTimeout(() => { gone = false; }, 2500); };
@@ -1179,30 +1127,28 @@ void main(){
     busy = false; need = true; U.uDone.value = 1;
     document.body.classList.remove('intro');
     words.forEach(w => { w.style.opacity = '1'; });
-    U.uGray.value = 1; U.uColor.value = 1; U.uDust.value = 0;
+    U.uForm.value = 1;
   }
   function intro() {
     try { sessionStorage.setItem('home-intro', '1'); } catch (e) {}
     gsap.ticker.lagSmoothing(120, 33);   // a slow frame never makes the intro jump ahead
-    const tl = gsap.timeline({ delay: .5 });
-    tl.add(nameWords.map((w, i) => ink(w, 1, i * .08, .62)), 0)                           // the name inks in, word by word
-      .to(U.uDust, { value: 1, duration: .5 }, .3)
-      .to(U.uT, { value: 1.45, duration: 2.4, ease: 'none' }, .3)                          // the dust gathers into the picture
-      .to(U.uGray, { value: 1, duration: .7, ease: 'power1.in' }, 1.85)                     // dense grainy black and white
-      .to(U.uDust, { value: 0, duration: .55 }, 2.0)
-      .to(nameWords[0], { color: '#ece37e', textShadow: '0 0 10px rgba(240,226,120,.5)', duration: .2 }, 2.5)
-      .add(nameWords.map((w, i) => ink(w, -1, i * .05, i ? .3 : .22)), 2.5)                // the name melts: its first word turns yellow…
-      .to(U.uColor, { value: 1, duration: 1.15, ease: 'power1.inOut' }, 2.48)               // the picture warms and comes into focus
-      .add(() => document.body.classList.remove('intro'), 2.95)                             // the menu appears
-      .add(ink(words[0], 1, 0, .3), 2.62)                                                   // …and 2D grows out of that same blob
-      .add(ink(words[2], 1, 0, .58), 2.7)                                                   // motion and Designer stay long blobs a while
-      .add(ink(words[3], 1, 0, .78), 2.7)
-      .add(ink(words[1], 1, 0, .26), 3.0)                                                   // the & pops in late
-      .add(() => { if (dust) { scene.remove(dust); dust.geometry.dispose(); dust = null; } busy = false; need = true; U.uDone.value = 1; }, 3.8);
+    const name = 1.15, melt = 2.35;
+    gsap.timeline({ delay: .05 })
+      .to(U.uForm, { value: .5, duration: 1.45, ease: 'sine.inOut' }, 0)                       // 1. he forms out of the dots, the room still dark
+      .add(nameWords.map((w, i) => ink(w, 1, i * .08, .55)), name)                             // 2. his name inks in
+      .to(U.uForm, { value: 1, duration: 1.1, ease: 'sine.inOut' }, melt - .1)                 // 3. the light spreads through the room…
+      .to(nameWords[0], { color: '#ece37e', textShadow: '0 0 10px rgba(240,226,120,.5)', duration: .2 }, melt)
+      .add(nameWords.map((w, i) => ink(w, -1, i * .05, i ? .3 : .22)), melt)                   // …the name melts, its first word turning yellow…
+      .add(ink(words[0], 1, 0, .3), melt + .12)                                                // …and the words grow out of it
+      .add(() => document.body.classList.remove('intro'), melt + .45)                          // the menu appears
+      .add(ink(words[2], 1, 0, .5), melt + .2)
+      .add(ink(words[3], 1, 0, .66), melt + .2)
+      .add(ink(words[1], 1, 0, .26), melt + .5)
+      .add(() => { busy = false; need = true; U.uForm.value = 1; U.uDone.value = 1; }, melt + 1.05);
   }
 })();
 </script>
-<script src="vendor/lenis.min.js?v=my43zzfp"></script>
-<script src="smooth.js?v=my43zzfp"></script>
+<script src="vendor/lenis.min.js?v=my45pj1k"></script>
+<script src="smooth.js?v=my45pj1k"></script>
 </body>
 </html>
