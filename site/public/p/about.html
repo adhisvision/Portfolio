@@ -881,16 +881,21 @@ body.about { background: var(--paper); }
 /* phone: the television sits at the top of the page, the text follows */
 @media (max-width: 809.98px) {
   .stage { position: absolute; bottom: auto; height: 100svh; }
-  .tvset { left: 0; right: 0; width: 78vw; max-width: 460px; margin: 0 auto; top: max(70px, calc((100svh - 300px) * .4)); }
+  .tvset { left: 0; right: 0; --w: min(92vw, 520px); width: var(--w); margin: 0 auto; top: 66px; transform: none; }
   .about .topbar { flex-direction: row; padding: 14px 16px 0; font-size: 10.5px; white-space: nowrap; gap: 10px; }
   .about .topbar nav { gap: 4px; }
   .about .topbar > a:first-child, .about .topbar nav a[aria-current="page"] { color: #f6ebd3; }
   .about .topbar nav a { color: rgba(246, 235, 211, 0.72); }
     .col, .hero p { margin-left: 14px; width: calc(100vw - 28px); }
-  .hero { min-height: 100svh; padding: 90px 14px 28px; justify-content: flex-end; }
-  .hero h1 { font-size: 37px; line-height: 0.98; text-align: right; margin: 0 2px 14px 0; }
+  /* the television, then his heading and words right under it */
+  .hero { min-height: 0; padding: calc(66px + min(92vw, 520px) * .665 + 38px) 16px 0; justify-content: flex-start; }
+  .hero h1 { font-size: min(14.6vw, 84px); line-height: 0.96; text-align: left; margin: 0 0 18px -2px; }
   .hero p { margin-left: 0; width: auto; }
-  .lede { font-size: 16px; line-height: 1.36; letter-spacing: -0.01em; color: #221d19; text-shadow: 0 0 6px rgba(226, 214, 190, 0.85), 0 0 14px rgba(226, 214, 190, 0.6); }
+  /* the television stays: it gets small at the top while the text moves under it (--p: 0 at the top of the page, 1 when small) */
+  .tv-stay .stage { position: fixed; z-index: 4; background: none; height: auto; inset: 0 0 auto; height: 60vh; }
+  .tv-stay .tvset { transform-origin: 50% 0; transform: translateY(calc(var(--p, 0) * -18px)) scale(calc(1 - var(--p, 0) * .5)); }
+  .tv-stay .stage-top { height: calc(58px + var(--p, 0) * (min(92vw, 520px) * .3325 + 22px)); background: linear-gradient(var(--paper) calc(100% - 22px), rgba(216, 204, 178, 0)); }
+  .lede { font-size: 17.5px; line-height: 1.4; letter-spacing: -0.01em; color: #221d19; text-shadow: 0 0 6px rgba(226, 214, 190, 0.85), 0 0 14px rgba(226, 214, 190, 0.6); }
   .sec { padding-top: 90px; }
   .sec-head { font-size: 15px; font-weight: 400; color: var(--ink-muted); margin-bottom: 30px; }
   .figure { font-size: 52px; }
@@ -898,6 +903,7 @@ body.about { background: var(--paper); }
   .num:nth-child(1) { grid-column: 2 / span 2; }
   .num:nth-child(2) { grid-column: 1 / span 2; }
   .num:nth-child(3) { grid-column: 3; }
+  .num:nth-child(3) br { display: none; }
   .stage-top { height: 58px; background: linear-gradient(var(--paper) 62%, rgba(216, 204, 178, 0)); }
   .idx { font-size: 14px; }
   .body-s { font-size: 16px; line-height: 1.45; font-weight: 500; }
@@ -948,7 +954,7 @@ body.about { background: var(--paper); }
     <div class="numbers">
       <div class="num"><div class="figure" data-count="500" data-plus>500+</div><p class="body-s ink">works animated<br>and delivered</p></div>
       <div class="num"><div class="figure" data-count="4" data-plus>4+</div><p class="body-s ink">years in animation<br>and motion graphics</p></div>
-      <div class="num"><div class="figure" data-count="4">4</div><p class="body-s ink">specialisations: 2D,<br>motion graphics,<br>concept art, AI</p></div>
+      <div class="num"><div class="figure" data-count="4">4</div><p class="body-s ink">specialisations: 2D, <br>motion graphics, <br>concept art, AI</p></div>
     </div>
   </section>
 
@@ -1017,6 +1023,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.addEventListener('visibilitychange', sync);
   if ('IntersectionObserver' in window) new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(set);
   sync();
+  let q = 0; const shrink = () => { q = 0; document.documentElement.classList.toggle('tv-stay', innerWidth < 810 && innerHeight > 540);   /* a phone held sideways has no room for it: there it scrolls away */
+    document.documentElement.style.setProperty('--p', innerWidth < 810 ? Math.min(1, Math.max(0, scrollY / (Math.min(innerWidth * .92, 520) * .3325 + 18))).toFixed(3)   /* its foot rises exactly as fast as the text, so it never covers a word */ : 0); };
+  addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(shrink); }, { passive: true }); addEventListener('resize', shrink); shrink();
 }
 
 /* ---------- Text reveal: soft blur that sharpens into crisp text (no dots) ---------- */
