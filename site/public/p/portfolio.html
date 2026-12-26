@@ -788,7 +788,7 @@ function hoverAt(x, y) {
   if (inGrid()) {
     const h = gridAt(x, y);
     gHover = h ? h.j : -1; setHot(!!h);
-    playVideo(h && list[h.j] < NP ? list[h.j] : -1);   // works play their clip; category cards stay still
+    // nothing plays under the mouse (the client's wish): a click opens the film, in its own shape
     placeGridFrame(); return;
   }
   const onBand = Math.abs(y - H / 2) < CH * 0.6, i = onBand ? slotAtX(x) : null;
