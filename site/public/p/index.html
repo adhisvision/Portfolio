@@ -788,28 +788,28 @@ input[type=file]{display:none}
 /* ---------- Phone: sizes and spacing measured from the reference's phone screenshot (320px wide) ---------- */
 @media (max-width: 809.98px) {
   .topbar { padding: 14px 16px 0; font-size: 10.5px; white-space: nowrap; }
-  .main { padding: 18px 16px 28px; }
+  .main { --x: clamp(0px, 100svh - 648px, 240px); padding: calc(18px + var(--x) * .05) 16px 16px; }   /* --x: spare height on taller phones, shared between the parts, so the page just fills the screen */
   .meta { font-size: 12px; padding-bottom: 8px; }
   .clock { gap: 6px; }
-  .portrait { height: 94px; }
+  .portrait { height: calc(94px + var(--x) * .12); }
   .social { display: grid; grid-template-columns: 1fr 1fr; flex-direction: initial; gap: 0; padding-top: 6px; }
   .social li:nth-child(even) { text-align: right; }
-  .social a { font-size: 7.2vw; line-height: 1.5; letter-spacing: -0.03em; }
-  .form { padding-top: 14px; gap: 0; }
+  .social a { font-size: 7.2vw; line-height: 1.45; letter-spacing: -0.03em; }
+  .form { padding-top: calc(10px + var(--x) * .12); gap: 0; }
   .row { gap: 0; }
   .field, .field.name, .field.reply { height: 44px; flex: none; }
   .field-label, .input, .cycling { font-size: 16px; }
-  .message { margin-top: 21px; }
+  .message { margin-top: calc(16px + var(--x) * .05); }
   .message-head { padding: 17px 12px 0 14px; gap: 10px; align-items: center; }
-  .textarea { font-size: 15px; min-height: 84px; }
+  .textarea { font-size: 15px; min-height: calc(84px + var(--x) * .4); }
   .rec-buttons { gap: 18px; }
   .rec-btn svg { width: 16px; height: 16px; }
   .rec-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hint { font-size: 12px; margin-top: 10px; }
-  .submit { height: 42px; font-size: 15px; margin-top: 18px; }
+  .submit { height: 42px; font-size: 15px; margin-top: calc(13px + var(--x) * .05); }
   .consent, .form-error { font-size: 10px; }
   .consent { margin-top: 8px; }
-  .footer { font-size: 11px; padding-top: 44px; gap: 8px; }
+  .footer { font-size: 11px; padding-top: calc(16px + var(--x) * .1); gap: 8px; flex-direction: row; justify-content: space-between; align-items: baseline; }
 }
 
 /* ---------- CRT TV frame (drawn by script) ---------- */
@@ -818,6 +818,10 @@ input[type=file]{display:none}
 
 /* ---------- Fixed menu, part of the TV ---------- */
 html { scroll-behavior: auto; }
+/* while the page scrolls, the words fade out before they reach the menu */
+.page-top { position: fixed; left: 0; right: 0; top: 0; height: 84px; z-index: 40; pointer-events: none; opacity: 0; transition: opacity .2s ease; background: linear-gradient(var(--paper) 58%, rgba(216, 204, 178, 0)); }
+.page-top.is-on { opacity: 1; }
+@media (max-width: 809.98px) { .page-top { height: 56px; } }
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 60; }
 body:not(.about) { padding-top: 48px; }
 @media (max-width: 809.98px) { body:not(.about) { padding-top: 37px; } }
@@ -908,6 +912,8 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 <link rel="stylesheet" href="vendor/lenis.css">
 </head>
 <body>
+<div class="page-top" aria-hidden="true"></div>
+<script>{ const t = document.querySelector('.page-top'); addEventListener('scroll', () => t.classList.toggle('is-on', scrollY > 12), { passive: true }); }</script>
 <header class="topbar">
   <a href="home.html">Adhithyan Sivakumar</a>
   <nav aria-label="Main"><a href="portfolio.html">Portfolio,</a><a href="about.html">About,</a><a href="index.html" aria-current="page">Contacts</a></nav>
