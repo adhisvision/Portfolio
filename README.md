@@ -22,7 +22,7 @@ Then commit and push: GitHub Pages serves the repository root.
 
 ## Project videos
 
-The originals stay in the private repository `Happy-Identity/adhi-media`. The site only carries web copies made from
+The originals stay in the private repository `adhisvision/adhi-media`. The site only carries web copies made from
 them (at most 1280 px, watermarked, plus an 8-second silent hover loop, a cover and three stills), in `p/work/`.
 To add a project: encode its web copies the same way into `site/public/p/work/` (cover as `<name>-cover.webp`, plus a
 768 x 480 crop of it as `<name>-card.webp` for the wall), add it to `PROJECTS` in `site/public/p/portfolio.html`, then
