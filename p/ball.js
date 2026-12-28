@@ -773,7 +773,7 @@
     x.scale(1 + st, 1 - st);
     x.rotate(-a);
 
-    // Draw the Golden Snitch with independently flapping wings
+    // Movie-inspired Golden Snitch wing animation
     if (
       leftWing.complete && leftWing.naturalWidth > 0 &&
       rightWing.complete && rightWing.naturalWidth > 0 &&
@@ -782,8 +782,24 @@
       const size = R * 5.4;
       const scale = size / 1024;
 
-      // Smooth wing-flapping motion
-      const flap = Math.sin(T * 18) * 0.42;
+      // Fast, delicate, slightly irregular wing flutter
+      const leftFlap =
+        Math.sin(T * 43) * 0.34 +
+        Math.sin(T * 67 + 0.5) * 0.09;
+
+      const rightFlap =
+        Math.sin(T * 46 + 0.8) * 0.34 +
+        Math.sin(T * 71 + 1.4) * 0.08;
+
+      // Subtle wing flex
+      const leftFlex =
+        1 + Math.sin(T * 43 + 0.5) * 0.055;
+
+      const rightFlex =
+        1 + Math.sin(T * 46 + 1.1) * 0.055;
+
+      // Gentle body movement
+      const bodyBob = Math.sin(T * 9) * 2.2;
 
       x.save();
       x.scale(scale, scale);
@@ -792,19 +808,25 @@
       // Left wing
       x.save();
       x.translate(260, 650);
-      x.rotate(flap);
+      x.rotate(leftFlap);
+      x.scale(leftFlex, 1);
       x.drawImage(leftWing, -110, -555);
       x.restore();
 
-      // Right wing moves in the opposite direction
+      // Right wing
       x.save();
       x.translate(400, 690);
-      x.rotate(-flap);
+      x.rotate(-rightFlap);
+      x.scale(rightFlex, 1);
       x.drawImage(rightWing, -25, -585);
       x.restore();
 
-      // Golden body stays in the centre
-      x.drawImage(snitchBody, 180, 630);
+      // Golden body
+      x.drawImage(
+        snitchBody,
+        180,
+        630 + bodyBob
+      );
 
       x.restore();
     }
