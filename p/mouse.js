@@ -1,4 +1,4 @@
-/* The mouse on every page: a small ball of red glass with a white feather floating inside (feather.webp, our own drawing). Its middle is
+/* The mouse on every page: a small ball of clear glass with a white feather floating inside (feather.webp, our own drawing). Its middle is
    the point that clicks. The feather sways slowly and drifts when the ball is moved. A little golden dust falls behind it, a click gives one
    small burst, and over anything clickable the ball grows and glows. */
 (() => {
@@ -28,7 +28,7 @@
   const ballCv = cur.lastChild, bx = ballCv.getContext('2d'), R = 10, q0 = 1.8 * Math.max(1, Math.min(2, devicePixelRatio || 1)), r = R * q0, N = Math.ceil(r) * 2 + 2, c0 = N / 2;
   ballCv.width = ballCv.height = N; ballCv.style.width = ballCv.style.height = N / q0 + 'px'; ballCv.style.left = ballCv.style.top = -N / q0 / 2 + 'px';
   const layer = f => { const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), m = g.createImageData(N, N); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = (i + .5 - c0) / r, b = (j + .5 - c0) / r, q = a * a + b * b, edge = Math.min(1, (1 - Math.sqrt(q)) * r + .5); if (edge > 0) { const v = f(a, b, Math.sqrt(Math.max(0, 1 - q)), q); m.data.set([v[0], v[1], v[2], 255 * edge * v[3]], (j * N + i) * 4); } } g.putImageData(m, 0, 0); return c; };
-  const back = layer((a, b, z, q) => { const low = Math.pow(Math.max(0, -a * .55 + b * .75), 2) * Math.min(1, q * 1.4), l = .5 + .5 * z; return [150 * l + 90 * low + 38, 10 * l + 74 * low, 16 * l + 50 * low, .8 + .16 * q]; });   // red glass, lighter where the light gathers below
+  const back = layer((a, b, z, q) => { const low = Math.pow(Math.max(0, -a * .55 + b * .75), 2) * Math.min(1, q * 1.4) * 1.5, rim = Math.pow(1 - z, 1.7), k = Math.min(1, low); return [58 + 190 * k, 54 + 186 * k, 52 + 178 * k, Math.min(.94, .34 + .5 * rim + .3 * k)]; });   // clear glass, a little smoky so that the white feather shows on white pages too
   const front = layer((a, b, z) => { const lamp = Math.pow(Math.max(0, a * .4 - b * .5 + z * .77), 60) * 1.3, win = Math.pow(Math.max(0, -a * .52 - b * .42 + z * .74), 44) * .42, rim = Math.pow(1 - z, 3) * .5, o = Math.min(1, lamp + win + rim); return [255, 236 + 19 * Math.min(1, lamp), 228 + 27 * Math.min(1, lamp), o]; });
   const quill = new Image(); let fx = 0, fy = 0, fvx = 0, fvy = 0, turn = 0, T = 0; quill.src = 'feather.webp'; quill.onload = () => paint();
   function paint() {
@@ -36,7 +36,7 @@
     if (quill.naturalWidth) {
       const s = r * 1.5; bx.save(); bx.beginPath(); bx.arc(c0, c0, r * .95, 0, 7); bx.clip();
       bx.translate(c0 + fx * q0, c0 + (fy + Math.sin(T * 1.3) * .7) * q0); bx.rotate(turn + Math.sin(T * .7) * .42 + Math.sin(T * 1.6 + 1) * .1); bx.rotate(.785); bx.scale(1, 1.45 * (.84 + .16 * Math.cos(T * .8))); bx.rotate(-.785);   // it sways, and shows a little of its edge as it turns
-      bx.drawImage(quill, -s / 2, -s / 2, s, s); bx.restore();
+      bx.shadowColor = 'rgba(20, 14, 10, .7)'; bx.shadowBlur = 1.6 * q0; bx.shadowOffsetY = .5 * q0; bx.drawImage(quill, -s / 2, -s / 2, s, s); bx.restore();
     }
     bx.drawImage(front, 0, 0);
   }
