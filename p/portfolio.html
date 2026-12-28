@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6ykl6r">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6z5gch">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -172,10 +172,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my6ykl6r">
-<link rel="stylesheet" href="transitions.css?v=my6ykl6r">
-<script src="transitions.js?v=my6ykl6r"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my6ykl6r">
+<link rel="stylesheet" href="shared.css?v=my6z5gch">
+<link rel="stylesheet" href="transitions.css?v=my6z5gch">
+<script src="transitions.js?v=my6z5gch"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my6z5gch">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -207,8 +207,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   <h1 class="ink"></h1>
 </div>
 
-<script src="tv.js?v=my6ykl6r"></script>
-<script src="vendor/gsap.min.js?v=my6ykl6r"></script>
+<script src="tv.js?v=my6z5gch"></script>
+<script src="vendor/gsap.min.js?v=my6z5gch"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -551,6 +551,7 @@ function rowsOf(a, w, gx, want, F) {   // which works share a row, and how high 
   if (pr && (!ph || z.e - z.s < pr.e - pr.s)) z.hh = Math.min(z.hh, pr.hh);   // a short last row is no bigger than the one above
   return rows;
 }
+const nameGap = F => phone() ? F * 0.55 : 26;   // the name sits clear below the + frame (12px out, its marks 7px more)
 function layoutCat() {
   const ph = phone(), w = G.cols * G.colW + (G.cols - 1) * G.gap, gx = ph ? 12 : G.gap, want = ph ? 300 : Math.min(w * 0.32, H * 0.52), F = ph ? 16 : Math.max(15, Math.min(21, W * 0.0112));
   const m = document.createElement('canvas').getContext('2d'); m.font = '600 ' + F + 'px Manrope, system-ui, sans-serif'; m.letterSpacing = '-0.02em';
@@ -571,8 +572,8 @@ function layoutCat() {
     rows.forEach((r0, k) => {
       let x = 0, lines = 1;
       for (let i = r0.s; i < r0.e; i++) { const cw = a[i] * r0.hh, t = wrap(PROJECTS[list[js[i]]].title, cw - 2); lines = Math.max(lines, t.length); rects[js[i]] = { x, y, w: cw, h: r0.hh, t }; x += cw + gx; }
-      const cap = F * (0.95 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[js[i]].cap = cap;
-      y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 0.9) : 4);
+      const cap = nameGap(F) + F * (0.4 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[js[i]].cap = cap;
+      y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 1.5) : 4);
     });
   });
   L = { w, h: y, F, rects, heads, step: rects[0].h + G.gap + F * 2 };
@@ -583,7 +584,7 @@ function buildSheet() {
   const px = o => Object.entries(o).map(([k, v]) => k + ':' + v.toFixed(2) + 'px').join(';'), esc = t => t.replace(/&/g, '&amp;');
   sheetIn.style.width = L.w + 'px'; sheetIn.style.marginLeft = -L.w / 2 + 'px';
   sheetIn.innerHTML = L.heads.map(h => '<h2 style="' + px({ left: 0, top: h.y, 'font-size': h.T }) + '">' + esc(h.title) + '</h2><p style="' + px({ left: 0, top: h.y + h.T * 1.1 + 6, width: L.w, 'font-size': L.F - 1 }) + '">' + esc(h.line) + '</p>').join('')
-    + L.rects.map((q, j) => '<a href="#' + PROJECTS[list[j]].slug + '" data-j="' + j + '" style="' + px({ left: q.x, top: q.y, width: q.w, 'font-size': L.F }) + '"><img alt="" style="height:' + q.h.toFixed(2) + 'px"><b style="margin-top:' + (L.F * 0.55).toFixed(1) + 'px">' + q.t.map(esc).join('<br>') + '</b></a>').join('');
+    + L.rects.map((q, j) => '<a href="#' + PROJECTS[list[j]].slug + '" data-j="' + j + '" style="' + px({ left: q.x, top: q.y, width: q.w, 'font-size': L.F }) + '"><img alt="" style="height:' + q.h.toFixed(2) + 'px"><b style="margin-top:' + nameGap(L.F).toFixed(1) + 'px">' + q.t.map(esc).join('<br>') + '</b></a>').join('');
   L.els = [...sheetIn.querySelectorAll('a')]; sheetNo++;
 }
 let sheetAt = '';
@@ -1046,7 +1047,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my6ykl6r"></script>
-<script src="smooth.js?v=my6ykl6r"></script>
+<script src="vendor/lenis.min.js?v=my6z5gch"></script>
+<script src="smooth.js?v=my6z5gch"></script>
 </body>
 </html>
