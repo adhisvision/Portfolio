@@ -1,69 +1,76 @@
+
 (() => {
   'use strict';
 
-  const canvas = document.getElementById('ball');
-  if (!canvas) return;
-
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  // Remove any previous animation.
+  // Stop an older copy of this animation if one exists.
   if (window.__snitchAnimation) {
     cancelAnimationFrame(window.__snitchAnimation);
   }
 
-  // Load the three separate Snitch images.
-  const snitchBody = new Image();
-  const snitchLeftWing = new Image();
-  const snitchRightWing = new Image();
+  const stage = document.getElementById('stage');
+  if (!stage) {
+    console.error('Golden Snitch: stage canvas not found.');
+    return;
+  }
 
-  snitchBody.src = './snitch-body.png';
-  snitchLeftWing.src = './snitch-left-wing.png';
-  snitchRightWing.src = './snitch-right-wing.png';
+  // Create a separate overlay. Do not draw on the Three.js canvas.
+  let canvas = document.getElementById('snitch-overlay');
+
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'snitch-overlay';
+    document.body.appendChild(canvas);
+  }
+
+  Object.assign(canvas.style, {
+    position: 'fixed',
+    inset: '0',
+    width: '100%',
+    height: '100%',
+    pointerEvents: 'none',
+    zIndex: '10'
+  });
+
+  const ctx = canvas.getContext('2d');
+
+  if (!ctx) return;
+
+  // Load the three images from the p folder.
+  const bodyImage = new Image();
+  const leftWingImage = new Image();
+  const rightWingImage = new Image();
+
+  bodyImage.src = './snitch-body.png';
+  leftWingImage.src = './snitch-left-wing.png';
+  rightWingImage.src = './snitch-right-wing.png';
 
   const images = [
-    snitchBody,
-    snitchLeftWing,
-    snitchRightWing
+    bodyImage,
+    leftWingImage,
+    rightWingImage
   ];
+
+  images.forEach((image, index) => {
+    image.onload = () => {
+      console.log('Golden Snitch image loaded:', image.src);
+    };
+
+    image.onerror = () => {
+      console.error('Golden Snitch image failed:', image.src);
+    };
+  });
 
   let width = window.innerWidth;
   let height = window.innerHeight;
   let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-  const R = 8;
-  const bodySize = 16;
-
-  let x = width * 0.72;
-  let y = height * 0.35;
-
-  let vx = 0;
-  let vy = 0;
-
-  let targetX = x;
-  let targetY = y;
-
-  let mouseX = -1000;
-  let mouseY = -1000;
-
-  let mouseActive = false;
-  let caught = false;
-
-  let time = 0;
-  let lastTime = 0;
-
-  const sparkles = [];
 
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
     pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 
-    canvas.width = width * pixelRatio;
-    canvas.height = height * pixelRatio;
-
-    canvas.style.width = width + 'px';
-    canvas.style.height = height + 'px';
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
 
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   }
@@ -71,179 +78,157 @@
   resize();
   window.addEventListener('resize', resize);
 
+  // Small, delicate Snitch.
+  const bodyWidth = 17;
+  const bodyHeight = 17;
+
+  let x = width * 0.78;
+  let y = height * 0.36;
+
+  let velocityX = 0;
+  let velocityY = 0;
+
+  let targetX = x;
+  let targetY = y;
+
+  let time = 0;
+  let lastTime = 0;
+
+  let mouseX = -1000;
+  let mouseY = -1000;
+
+  let caught = false;
+
+  const sparkles = [];
+
   function random(min, max) {
-    return Math.random() * (max - min) + min;
+    return min + Math.random() * (max - min);
   }
 
-  function createSparkle() {
-    sparkles.push({
-      x: x + random(-8, 8),
-      y: y + random(-8, 8),
-      size: random(0.7, 1.5),
-      life: 1,
-      speed: random(0.003, 0.008)
-    });
+  function chooseTarget() {
+    targetX = random(width * 0.12, width * 0.88);
+    targetY = random(height * 0.18, height * 0.75);
   }
 
-  function updateSparkles(delta) {
-    for (let i = sparkles.length - 1; i >= 0; i--) {
-      const sparkle = sparkles[i];
-
-      sparkle.life -= sparkle.speed * delta;
-      sparkle.y -= 0.015 * delta;
-
-      if (sparkle.life <= 0) {
-        sparkles.splice(i, 1);
-      }
-    }
-
-    if (Math.random() < 0.025 && sparkles.length < 18) {
-      createSparkle();
-    }
-  }
-
-  function drawSparkles() {
-    for (const sparkle of sparkles) {
-      ctx.save();
-
-      ctx.globalAlpha = sparkle.life * 0.65;
-      ctx.fillStyle = '#fff5bd';
-
-      ctx.beginPath();
-      ctx.arc(
-        sparkle.x,
-        sparkle.y,
-        sparkle.size,
-        0,
-        Math.PI * 2
-      );
-
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  function moveSnitch(delta) {
+  function update(delta) {
     if (caught) return;
 
     const seconds = delta / 16.67;
 
-    // Gentle, natural floating movement.
-    const driftX = Math.sin(time * 0.00045) * 0.7;
-    const driftY = Math.sin(time * 0.0007) * 0.55;
+    // Gentle floating movement.
+    const floatX = Math.sin(time * 0.00045) * 12;
+    const floatY = Math.sin(time * 0.00065) * 9;
 
-    const desiredX = targetX + driftX;
-    const desiredY = targetY + driftY;
+    const desiredX = targetX + floatX;
+    const desiredY = targetY + floatY;
 
     let dx = desiredX - x;
     let dy = desiredY - y;
 
-    // Keep a little distance from the mouse.
-    if (mouseActive) {
-      const mx = x - mouseX;
-      const my = y - mouseY;
-      const distance = Math.sqrt(mx * mx + my * my);
+    // Avoid the mouse gently.
+    const mouseDX = x - mouseX;
+    const mouseDY = y - mouseY;
+    const distance = Math.hypot(mouseDX, mouseDY);
 
-      if (distance < 100 && distance > 0) {
-        const force = (100 - distance) / 100;
-
-        dx += (mx / distance) * force * 2.2;
-        dy += (my / distance) * force * 2.2;
-      }
+    if (distance < 110 && distance > 0) {
+      const force = (110 - distance) / 110;
+      dx += mouseDX / distance * force * 35;
+      dy += mouseDY / distance * force * 35;
     }
 
-    // Smooth acceleration and damping.
-    vx += dx * 0.0025 * seconds;
-    vy += dy * 0.0025 * seconds;
+    velocityX += dx * 0.0008 * seconds;
+    velocityY += dy * 0.0008 * seconds;
 
-    vx *= Math.pow(0.965, seconds);
-    vy *= Math.pow(0.965, seconds);
+    velocityX *= Math.pow(0.985, seconds);
+    velocityY *= Math.pow(0.985, seconds);
 
-    x += vx * seconds;
-    y += vy * seconds;
+    x += velocityX * seconds;
+    y += velocityY * seconds;
 
-    // Keep the Snitch inside the screen.
-    x = Math.max(30, Math.min(width - 30, x));
-    y = Math.max(30, Math.min(height - 30, y));
+    x = Math.max(35, Math.min(width - 35, x));
+    y = Math.max(35, Math.min(height - 35, y));
 
-    // Slowly choose a new destination.
-    if (
-      Math.abs(x - targetX) < 25 &&
-      Math.abs(y - targetY) < 25
-    ) {
-      if (Math.random() < 0.008 * seconds) {
-        targetX = random(width * 0.15, width * 0.85);
-        targetY = random(height * 0.15, height * 0.8);
-      }
+    if (Math.hypot(targetX - x, targetY - y) < 35) {
+      chooseTarget();
     }
   }
 
   function drawWing(image, side, flap) {
-    const wingWidth = 13;
-    const wingHeight = 8;
+    const wingWidth = 15;
+    const wingHeight = 9;
 
     ctx.save();
 
-    // Wings sit behind the body.
+    // Rotate gently around the wing root.
     if (side === 'left') {
       ctx.translate(-5, -2);
       ctx.rotate(-flap);
+      ctx.drawImage(
+        image,
+        -wingWidth,
+        -wingHeight / 2,
+        wingWidth,
+        wingHeight
+      );
     } else {
       ctx.translate(5, -2);
       ctx.rotate(flap);
+      ctx.drawImage(
+        image,
+        0,
+        -wingHeight / 2,
+        wingWidth,
+        wingHeight
+      );
     }
-
-    ctx.drawImage(
-      image,
-      side === 'left' ? -wingWidth : 0,
-      -wingHeight / 2,
-      wingWidth,
-      wingHeight
-    );
 
     ctx.restore();
   }
 
-  function drawSnitch() {
+  function draw() {
+    const loaded = images.every(
+      image => image.complete && image.naturalWidth > 0
+    );
+
+    if (!loaded) return;
+
     ctx.save();
     ctx.translate(x, y);
 
-    // Gentle wing movement: one slow, smooth flap.
-    // The low speed and small angle avoid a twitchy look.
+    // Slow, smooth wing flutter.
+    // Approximately one gentle cycle every 2.6 seconds.
     const flap = Math.sin(time * 0.0024) * 0.20;
 
     // Soft golden glow.
     ctx.save();
-    ctx.globalAlpha = 0.18;
+    ctx.globalAlpha = 0.2;
     ctx.shadowColor = '#ffd75a';
-    ctx.shadowBlur = 15;
+    ctx.shadowBlur = 14;
     ctx.fillStyle = '#ffd75a';
 
     ctx.beginPath();
     ctx.arc(0, 0, 7, 0, Math.PI * 2);
     ctx.fill();
-
     ctx.restore();
 
-    // Draw wings first so they appear behind the body.
-    drawWing(snitchLeftWing, 'left', flap);
-    drawWing(snitchRightWing, 'right', flap);
+    // Wings behind the body.
+    drawWing(leftWingImage, 'left', flap);
+    drawWing(rightWingImage, 'right', flap);
 
-    // Draw the golden body.
+    // Golden body.
     ctx.save();
-    ctx.shadowColor = 'rgba(255, 190, 30, 0.55)';
+    ctx.shadowColor = 'rgba(255, 190, 30, 0.5)';
     ctx.shadowBlur = 5;
 
     ctx.drawImage(
-      snitchBody,
-      -bodySize / 2,
-      -bodySize / 2,
-      bodySize,
-      bodySize
+      bodyImage,
+      -bodyWidth / 2,
+      -bodyHeight / 2,
+      bodyWidth,
+      bodyHeight
     );
 
     ctx.restore();
-
     ctx.restore();
   }
 
@@ -252,51 +237,29 @@
 
     const delta = Math.min(now - lastTime, 40);
     lastTime = now;
-
     time += delta;
 
     ctx.clearRect(0, 0, width, height);
 
-    moveSnitch(delta);
-    updateSparkles(delta);
-
-    drawSparkles();
-
-    const allLoaded = images.every(
-      image => image.complete && image.naturalWidth > 0
-    );
-
-    if (allLoaded) {
-      drawSnitch();
-    }
+    update(delta);
+    draw();
 
     window.__snitchAnimation = requestAnimationFrame(animate);
   }
 
-  // Mouse interaction.
   window.addEventListener('mousemove', event => {
     mouseX = event.clientX;
     mouseY = event.clientY;
-    mouseActive = true;
   });
 
-  window.addEventListener('mouseleave', () => {
-    mouseActive = false;
+  window.addEventListener('blur', () => {
+    mouseX = -1000;
+    mouseY = -1000;
   });
 
-  // Click to catch and release the Snitch.
-  canvas.addEventListener('click', () => {
-    caught = !caught;
+  chooseTarget();
 
-    if (caught) {
-      vx = 0;
-      vy = 0;
-    } else {
-      targetX = random(width * 0.2, width * 0.8);
-      targetY = random(height * 0.2, height * 0.8);
-    }
-  });
-
-  // Start the animation.
   window.__snitchAnimation = requestAnimationFrame(animate);
+
+  console.log('Golden Snitch animation started.');
 })();
