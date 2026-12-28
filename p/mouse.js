@@ -1,4 +1,4 @@
-/* The mouse on every page: a small glass ball with a ribbon of colour inside, drawn here in code. Its middle is the point that clicks.
+/* The mouse on every page: a small glass ball with a red ribbon inside, drawn here in code. Its middle is the point that clicks.
    It rolls the way it is moved and lets fall a little golden dust; a click gives one small burst, and over anything clickable it grows and glows. */
 (() => {
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -13,9 +13,9 @@
 .cur.is-visible { opacity: 1; } .cur.is-visible.is-text { opacity: 0; }
 .cur i { position: absolute; left: 0; top: 0; border-radius: 50%; transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
 .cur .ball { position: absolute; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
-.cur .halo { width: 92px; height: 92px; margin: -46px; opacity: 0; transform: scale(.6); background: radial-gradient(closest-side, rgba(255, 176, 72, .62), rgba(255, 150, 50, .2) 50%, rgba(255, 150, 50, 0)); }
-.cur .shadow { width: 38px; height: 38px; margin: -16px 0 0 -18px; background: radial-gradient(closest-side, rgba(24, 12, 5, .5) 45%, rgba(24, 12, 5, 0)); }
-.cur.is-hot .halo { transform: none; opacity: 1; } .cur.is-hot .ball { transform: scale(1.4); } .cur.is-hot .shadow { transform: scale(1.4); }`;
+.cur .halo { width: 64px; height: 64px; margin: -32px; opacity: 0; transform: scale(.6); background: radial-gradient(closest-side, rgba(255, 176, 72, .62), rgba(255, 150, 50, .2) 50%, rgba(255, 150, 50, 0)); }
+.cur .shadow { width: 23px; height: 23px; margin: -9.5px 0 0 -10.5px; background: radial-gradient(closest-side, rgba(24, 12, 5, .5) 45%, rgba(24, 12, 5, 0)); }
+.cur.is-hot .halo { transform: none; opacity: 1; } .cur.is-hot .ball { transform: scale(1.7); } .cur.is-hot .shadow { transform: scale(1.7); }`;
   document.head.appendChild(css);
   const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
   cur.innerHTML = '<i class="halo"></i><i class="shadow"></i><canvas class="ball"></canvas>';
@@ -24,7 +24,7 @@
   document.documentElement.classList.add('has-cur');
 
   /* ---- the glass ball ---- */
-  const ballCv = cur.lastChild, bx = ballCv.getContext('2d'), R = 15, q0 = 1.4 * Math.max(1.5, Math.min(2, devicePixelRatio || 1)), r = R * q0, N = Math.ceil(r) * 2 + 2, shot = bx.createImageData(N, N), sph = [];
+  const ballCv = cur.lastChild, bx = ballCv.getContext('2d'), R = 8.5, q0 = 1.7 * Math.max(1.5, Math.min(2, devicePixelRatio || 1)), r = R * q0, N = Math.ceil(r) * 2 + 2, shot = bx.createImageData(N, N), sph = [];
   ballCv.width = ballCv.height = N; ballCv.style.width = ballCv.style.height = N / q0 + 'px'; ballCv.style.left = ballCv.style.top = -N / q0 / 2 + 'px';
   {
     const c0 = N / 2;                 // every point of the glass that faces us, with its light worked out once
@@ -52,8 +52,8 @@
         if (h > R1 || R1 < 0) continue;
         const tw = 2.1 * v, cs = Math.cos(tw), sn = Math.sin(tw), e = u * cs + w * sn, f = -u * sn + w * cs;   // a flat ribbon, twisted along its length: e across it, f off its face
         const th = .15, a = Math.min(1, Math.max(0, (th - Math.abs(f)) * 9)) * Math.min(1, (R1 - h) * 9) * .8 * (1 - o); if (a <= 0) continue;
-        const s1 = Math.max(0, Math.min(1, (e / R1 + .12) * 5)), s2 = Math.max(0, Math.min(1, (Math.abs(e / R1) - .62) * 9)), li = 1.06 - n * .07 + f * .5;   // red running into cream, with a fine turquoise edge
-        r += (232 + 23 * s1 - (190 + 0) * s2) * li * a; g += (44 + 184 * s1 - 24 * s1 * s2 + 150 * s2 * (1 - s1)) * li * a; b += (30 + 160 * s1 + 160 * s2 * (1 - s1) + 6 * s2) * li * a;
+        const s1 = Math.max(0, Math.min(1, (e / R1 + .12) * 5)), s2 = Math.max(0, Math.min(1, (Math.abs(e / R1) - .62) * 9)), li = 1.06 - n * .07 + f * .5;   // all in reds: deep red running into coral, with a dark crimson edge
+        r += (214 + 41 * s1 - 74 * s2) * li * a; g += (22 + 96 * s1 * (1 - s2) - 8 * s2) * li * a; b += (24 + 74 * s1 * (1 - s2) + 6 * s2) * li * a;
         o += a;
       }
       const fr = p[4], hi = p[5] * 255, po = p[6], q = (1 - o) * (.1 + .62 * fr), dk = (1 - o) * .62 * Math.pow(p[1] * p[1] + p[2] * p[2], 3) * (1 - fr), k = p[0], al = Math.min(1, o + q + dk + p[5] + po * .55);
