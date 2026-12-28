@@ -2,18 +2,17 @@
 (() => {
   'use strict';
 
-  // Stop an older copy of this animation if one exists.
   if (window.__snitchAnimation) {
     cancelAnimationFrame(window.__snitchAnimation);
   }
 
   const stage = document.getElementById('stage');
+
   if (!stage) {
     console.error('Golden Snitch: stage canvas not found.');
     return;
   }
 
-  // Create a separate overlay. Do not draw on the Three.js canvas.
   let canvas = document.getElementById('snitch-overlay');
 
   if (!canvas) {
@@ -32,42 +31,37 @@
   });
 
   const ctx = canvas.getContext('2d');
-
   if (!ctx) return;
 
-  // Load the three images from the p folder.
+  // Resolve images relative to ball.js, not the homepage URL.
+  const script = document.querySelector('script[src*="ball.js"]');
+  const assetBase = script
+    ? new URL('.', script.src)
+    : new URL('/Portfolio/p/', location.origin);
+
   const bodyImage = new Image();
   const leftWingImage = new Image();
   const rightWingImage = new Image();
 
-  bodyImage.src = './snitch-body.png';
-  leftWingImage.src = './snitch-left-wing.png';
-  rightWingImage.src = './snitch-right-wing.png';
+  bodyImage.src = new URL('snitch-body.png', assetBase).href;
+  leftWingImage.src = new URL('snitch-left-wing.png', assetBase).href;
+  rightWingImage.src = new URL('snitch-right-wing.png', assetBase).href;
 
-  const images = [
-    bodyImage,
-    leftWingImage,
-    rightWingImage
-  ];
+  const images = [bodyImage, leftWingImage, rightWingImage];
 
-  images.forEach((image, index) => {
-    image.onload = () => {
-      console.log('Golden Snitch image loaded:', image.src);
-    };
-
-    image.onerror = () => {
-      console.error('Golden Snitch image failed:', image.src);
-    };
+  images.forEach(image => {
+    image.onload = () => console.log('Snitch image loaded:', image.src);
+    image.onerror = () => console.error('Snitch image failed:', image.src);
   });
 
-  let width = window.innerWidth;
-  let height = window.innerHeight;
-  let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  let width = innerWidth;
+  let height = innerHeight;
+  let pixelRatio = Math.min(devicePixelRatio || 1, 2);
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    width = innerWidth;
+    height = innerHeight;
+    pixelRatio = Math.min(devicePixelRatio || 1, 2);
 
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
@@ -78,7 +72,7 @@
   resize();
   window.addEventListener('resize', resize);
 
-  // Small, delicate Snitch.
+  // Preserve the existing Snitch size.
   const bodyWidth = 17;
   const bodyHeight = 17;
 
@@ -99,8 +93,6 @@
 
   let caught = false;
 
-  const sparkles = [];
-
   function random(min, max) {
     return min + Math.random() * (max - min);
   }
@@ -110,12 +102,12 @@
     targetY = random(height * 0.18, height * 0.75);
   }
 
+  // Original flying movement preserved.
   function update(delta) {
     if (caught) return;
 
     const seconds = delta / 16.67;
 
-    // Gentle floating movement.
     const floatX = Math.sin(time * 0.00045) * 12;
     const floatY = Math.sin(time * 0.00065) * 9;
 
@@ -125,7 +117,6 @@
     let dx = desiredX - x;
     let dy = desiredY - y;
 
-    // Avoid the mouse gently.
     const mouseDX = x - mouseX;
     const mouseDY = y - mouseY;
     const distance = Math.hypot(mouseDX, mouseDY);
@@ -153,16 +144,17 @@
     }
   }
 
+  // Smooth wing rotation around the roots.
   function drawWing(image, side, flap) {
     const wingWidth = 15;
     const wingHeight = 9;
 
     ctx.save();
 
-    // Rotate gently around the wing root.
     if (side === 'left') {
       ctx.translate(-5, -2);
       ctx.rotate(-flap);
+
       ctx.drawImage(
         image,
         -wingWidth,
@@ -173,6 +165,7 @@
     } else {
       ctx.translate(5, -2);
       ctx.rotate(flap);
+
       ctx.drawImage(
         image,
         0,
@@ -195,9 +188,9 @@
     ctx.save();
     ctx.translate(x, y);
 
-    // Slow, smooth wing flutter.
-    // Approximately one gentle cycle every 2.6 seconds.
-    const flap = Math.sin(time * 0.0024) * 0.20;
+    // Slower, more delicate flutter.
+    // One complete cycle takes approximately 4.2 seconds.
+    const flap = Math.sin(time * 0.0015) * 0.15;
 
     // Soft golden glow.
     ctx.save();
@@ -209,6 +202,7 @@
     ctx.beginPath();
     ctx.arc(0, 0, 7, 0, Math.PI * 2);
     ctx.fill();
+
     ctx.restore();
 
     // Wings behind the body.
