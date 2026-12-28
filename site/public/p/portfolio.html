@@ -114,7 +114,18 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 .pop h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(22px, 1.9vw, 36px); line-height: 1.15; letter-spacing: -0.02em; color: #fff6e0; text-align: center; margin: 26px 24px 0; }
 .pop-x { position: absolute; right: -4px; top: -44px; width: 36px; height: 36px; display: grid; place-items: center; color: var(--light); opacity: .8; transition: opacity .2s ease; }
 .pop-x:hover, .pop-x:focus-visible { opacity: 1; } .pop-x svg { width: 18px; height: 18px; }
-#wall, .grid { transition: filter .5s ease; } body.is-open #wall, body.is-open .grid { filter: blur(14px); }
+#wall, .grid, .sheet { transition: filter .5s ease; } body.is-open #wall, body.is-open .grid, body.is-open .sheet { filter: blur(14px); }
+/* inside a category: each group has its title, one line, and its works below. The canvas above takes the mouse and the finger */
+.sheet { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; }
+.sheet-in { position: absolute; left: 50%; top: 0; will-change: transform; }
+.sheet a, .sheet h2, .sheet p { position: absolute; margin: 0; text-decoration: none; }
+.sheet h2 { font-family: var(--font-display); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: #fff6e0; }
+.sheet p { line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: rgba(246, 235, 211, .72); }
+.sheet img { display: block; width: 100%; background: rgba(0, 0, 0, .35); }
+.sheet b { display: block; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.sheet a:focus-visible { outline: 1px solid var(--light); outline-offset: 8px; }
+.grid h2 { grid-column: 1 / -1; margin: 18px 0 -12px; font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -.02em; }
+.grid h2 small { display: block; margin-top: 6px; font: 500 15px/1.4 var(--font-body); letter-spacing: -.01em; color: rgba(246, 235, 211, .72); }
 .flyer { position: fixed; z-index: 7; object-fit: cover; border-radius: 4px; pointer-events: none; will-change: left, top, width, height, opacity; transition: opacity .45s ease; }
 .js .ink.pre { opacity: 0; }
 
@@ -187,6 +198,7 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 <div class="caption" aria-live="polite"><b class="ink">&nbsp;</b><span class="ink">&nbsp;</span></div>
 
 <div class="grid" aria-label="All works"></div>
+<div class="sheet"><div class="sheet-in"></div></div>
 <p class="soon">Coming soon</p>
 <div class="gframe" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
 
@@ -198,7 +210,143 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 <script src="tv.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script>
-const PROJECTS = [{"slug": "zivy-promo", "title": "Zivy Promo Video", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.7778, "len": "0:53", "format": "Landscape · 16:9"}, {"slug": "celio-naruto", "title": "Celio × Naruto", "type": "Celio", "cat": "brand", "folder": "Celio", "client": "", "work": "", "sub1": "Celio", "sub2": "", "a": 0.5625, "len": "0:20", "format": "Vertical reel · 9:16"}, {"slug": "bfc-the-boys", "title": "BFC Match Day — The Boys", "type": "Sports · BFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · BFC", "sub2": "", "a": 0.5625, "len": "0:15", "format": "Vertical reel · 9:16"}, {"slug": "colorshine", "title": "Colorshine — Built to Last", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 1.7778, "len": "0:42", "format": "Landscape · 16:9"}, {"slug": "mysore-dasara", "title": "CA Dasara Mysore", "type": "Motion Graphic Reels · Vox style", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels · Vox style", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "mario-hiring", "title": "Mario Hiring", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 1.0, "len": "0:53", "format": "Square · 1:1"}, {"slug": "dabl-edcon", "title": "Dabl EDCON Recap", "type": "Dabl", "cat": "dabl", "folder": "Dabl", "client": "", "work": "", "sub1": "Dabl", "sub2": "", "a": 1.7778, "len": "0:35", "format": "Landscape · 16:9"}, {"slug": "king-of-kotha", "title": "King of Kotha Poster Animation", "type": "Sports · KBFC", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports · KBFC", "sub2": "", "a": 0.5625, "len": "0:16", "format": "Vertical reel · 9:16"}, {"slug": "tdh-christmas", "title": "TDH Christmas", "type": "AI", "cat": "ai", "folder": "AI", "client": "", "work": "", "sub1": "AI", "sub2": "", "a": 0.5625, "len": "0:46", "format": "Vertical reel · 9:16"}, {"slug": "white-gold-reel", "title": "White Gold New Reel", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:54", "format": "Vertical reel · 9:16"}, {"slug": "ganesh-chaturthi", "title": "ISH Ganesh Chaturthi", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:18", "format": "Vertical reel · 9:16"}, {"slug": "yrg-logo", "title": "YRG New Logo Animation", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "1:20", "format": "Landscape · 16:9"}, {"slug": "vijay-malik", "title": "Vijay Malik", "type": "Sports", "cat": "sports", "folder": "Sports", "client": "", "work": "", "sub1": "Sports", "sub2": "", "a": 0.5625, "len": "0:14", "format": "Vertical reel · 9:16"}, {"slug": "kalai-launch", "title": "Kalai Launching", "type": "Motion Graphic Reels", "cat": "motion", "folder": "Motion Graphic Reels", "client": "", "work": "", "sub1": "Motion Graphic Reels", "sub2": "", "a": 0.5625, "len": "0:33", "format": "Vertical reel · 9:16"}, {"slug": "core-leadership", "title": "Core Leadership", "type": "2D animation", "cat": "2d", "folder": "2D animation", "client": "", "work": "", "sub1": "2D animation", "sub2": "", "a": 0.5625, "len": "0:34", "format": "Vertical reel · 9:16"}, {"slug": "wg-comment-reel", "title": "WG Comment Reel", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:30", "format": "Vertical reel · 9:16"}, {"slug": "rcb-ooh", "title": "RCB", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-onam", "title": "WG Festive Ad — Onam", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 0.5625, "len": "0:09", "format": "Vertical reel · 9:16"}, {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 0.8, "len": "0:06", "format": "Portrait · 4:5"}, {"slug": "kantara-ooh", "title": "Kantara", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "wg-sale", "title": "WG Sale Ad", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "amudham-logo", "title": "Amudham Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}, {"slug": "bfc-ooh", "title": "BFC", "type": "OoH", "cat": "ooh", "folder": "OoH", "client": "", "work": "", "sub1": "OoH", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "rukmani", "title": "Rukmani Post", "type": "Brand stories & reels", "cat": "brand", "folder": "Brand stories & reels", "client": "", "work": "", "sub1": "Brand stories & reels", "sub2": "", "a": 1.7778, "len": "0:10", "format": "Landscape · 16:9"}, {"slug": "life-at-unico", "title": "Life @ Unico Logo", "type": "Logos & Titles", "cat": "logos", "folder": "Logos & Titles", "client": "", "work": "", "sub1": "Logos & Titles", "sub2": "", "a": 1.0, "len": "0:05", "format": "Square · 1:1"}];
+const PROJECTS = [
+  {"slug": "mario-hiring", "title": "Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
+  {"slug": "unico-mario", "title": "Unico Mario", "cat": "2d", "g": 0, "a": 1.7778},
+  {"slug": "core-leadership", "title": "Core Leadership", "cat": "2d", "g": 1, "a": 0.5625},
+  {"slug": "work-smarter", "title": "Work Smarter, Not Harder", "cat": "2d", "g": 1, "a": 0.5625},
+  {"slug": "ganesh-chaturthi", "title": "Ganesh Chaturthi", "cat": "2d", "g": 2, "a": 0.5625},
+  {"slug": "deepavali", "title": "Deepavali", "cat": "2d", "g": 2, "a": 0.5625},
+  {"slug": "zivy-promo", "title": "Zivy Promo", "cat": "2d", "g": 3, "a": 1.7778},
+  {"slug": "ideazmeet-promo", "title": "Ideazmeet Promo", "cat": "2d", "g": 3, "a": 1.7778},
+  {"slug": "hiring-now", "title": "Hiring Now", "cat": "2d", "g": 3, "a": 1.0},
+  {"slug": "bfc-gta", "title": "BFC × GTA", "cat": "ai", "g": 0, "a": 0.5625},
+  {"slug": "bfc-james-bond", "title": "BFC × James Bond", "cat": "ai", "g": 0, "a": 0.5625},
+  {"slug": "bfc-odyssey", "title": "BFC × Odyssey", "cat": "ai", "g": 0, "a": 0.5625},
+  {"slug": "bfc-goalfest", "title": "BFC Goalfest", "cat": "ai", "g": 0, "a": 0.5625},
+  {"slug": "bfc-attackers", "title": "BFC Attackers", "cat": "ai", "g": 0, "a": 0.5625},
+  {"slug": "colorshine", "title": "Colorshine, Built to Last", "cat": "ai", "g": 1, "a": 1.7778},
+  {"slug": "tdh-christmas", "title": "TDH Christmas", "cat": "ai", "g": 1, "a": 0.5625},
+  {"slug": "foxtale", "title": "Foxtale", "cat": "ai", "g": 1, "a": 0.5625},
+  {"slug": "bowl-of-sin", "title": "Bowl of Sin", "cat": "ai", "g": 1, "a": 0.8},
+  {"slug": "wg-comment-reel", "title": "Comment Reel", "cat": "brand", "g": 0, "a": 0.5625},
+  {"slug": "wg-aadhar-reel", "title": "No Extra Forms", "cat": "brand", "g": 0, "a": 0.5625},
+  {"slug": "wg-onam", "title": "Onam", "cat": "brand", "g": 0, "a": 0.5625},
+  {"slug": "wg-sankranti", "title": "Makara Sankranti", "cat": "brand", "g": 0, "a": 0.5625},
+  {"slug": "wg-karnataka", "title": "United by Karnataka", "cat": "brand", "g": 0, "a": 0.5625},
+  {"slug": "wg-sale", "title": "Sale Ad", "cat": "brand", "g": 0, "a": 1.7778},
+  {"slug": "wg-8-years", "title": "8 Years of White Gold", "cat": "brand", "g": 0, "a": 1.7778},
+  {"slug": "wg-360", "title": "360 Ways", "cat": "brand", "g": 0, "a": 1.7778},
+  {"slug": "wg-drone", "title": "Drone Film", "cat": "brand", "g": 0, "a": 1.7778},
+  {"slug": "rukmani", "title": "Rukmini", "cat": "brand", "g": 1, "a": 1.7778},
+  {"slug": "rishab", "title": "Rishab", "cat": "brand", "g": 1, "a": 1.7778},
+  {"slug": "unico-showreel", "title": "Unico Showreel", "cat": "brand", "g": 2, "a": 1.7778},
+  {"slug": "unico-six", "title": "Unico Six", "cat": "brand", "g": 2, "a": 1.25},
+  {"slug": "sai-frustration", "title": "Frustration", "cat": "brand", "g": 3, "a": 0.5625},
+  {"slug": "sai-pass-through", "title": "Pass Through", "cat": "brand", "g": 3, "a": 0.5625},
+  {"slug": "upavihar", "title": "Upavihar", "cat": "brand", "g": 4, "a": 0.5625},
+  {"slug": "ctr-podcast", "title": "CTR Podcast", "cat": "brand", "g": 4, "a": 0.5625},
+  {"slug": "confident-greenville", "title": "Confident Greenville", "cat": "brand", "g": 4, "a": 0.5625},
+  {"slug": "firedrops-rewards", "title": "Firedrops Rewards", "cat": "brand", "g": 4, "a": 0.5625},
+  {"slug": "from-scratch", "title": "From Scratch", "cat": "brand", "g": 4, "a": 0.5625},
+  {"slug": "yrg-logo", "title": "YRG New Logo", "cat": "brand", "g": 4, "a": 1.7778},
+  {"slug": "dabl-sf-build-week", "title": "SF Build Week", "cat": "dabl", "g": 0, "a": 1.7778},
+  {"slug": "dabl-sf-day-2", "title": "SF Build Week, Day 2", "cat": "dabl", "g": 0, "a": 1.7778},
+  {"slug": "dabl-edcon", "title": "EDCON Recap", "cat": "dabl", "g": 0, "a": 1.7778},
+  {"slug": "dabl-insta", "title": "Build Week Reel", "cat": "dabl", "g": 0, "a": 0.5625},
+  {"slug": "dabl-intro", "title": "Dabl Intro", "cat": "dabl", "g": 1, "a": 1.7778},
+  {"slug": "dabl-community", "title": "Dabl Community", "cat": "dabl", "g": 1, "a": 1.7778},
+  {"slug": "polygon-village", "title": "Polygon Village Grants", "cat": "dabl", "g": 1, "a": 1.7778},
+  {"slug": "dabl-mixer", "title": "Dabl Club Mixer", "cat": "dabl", "g": 1, "a": 0.5625},
+  {"slug": "dabl-logo", "title": "Dabl Logo", "cat": "dabl", "g": 1, "a": 1.0},
+  {"slug": "parandhu-pogindren", "title": "Parandhu Pogindren", "cat": "im", "g": 0, "a": 1.7778},
+  {"slug": "elements-of-baththa", "title": "Elements of Baththa", "cat": "im", "g": 0, "a": 0.5625},
+  {"slug": "amudham-logo", "title": "Amudham", "cat": "logos", "g": 0, "a": 1.0},
+  {"slug": "life-at-unico", "title": "Life @ Unico", "cat": "logos", "g": 0, "a": 1.0},
+  {"slug": "unico-logo", "title": "Unico", "cat": "logos", "g": 0, "a": 1.0},
+  {"slug": "one-root", "title": "One Root", "cat": "logos", "g": 0, "a": 1.7778},
+  {"slug": "klayzo-logo", "title": "Klayzo", "cat": "logos", "g": 0, "a": 0.5625},
+  {"slug": "gibbon-xx", "title": "Gibbon XX", "cat": "logos", "g": 0, "a": 1.7778},
+  {"slug": "pulse-of-indiranagar", "title": "Pulse of Indiranagar", "cat": "logos", "g": 1, "a": 0.8},
+  {"slug": "dosa-wars", "title": "Dosa Wars", "cat": "logos", "g": 1, "a": 0.8},
+  {"slug": "bangalore-karga", "title": "Bangalore Karga", "cat": "logos", "g": 1, "a": 0.5625},
+  {"slug": "avinashi-title", "title": "Avinashi", "cat": "logos", "g": 1, "a": 1.7778},
+  {"slug": "good-great-golden", "title": "Good Great Golden", "cat": "logos", "g": 1, "a": 1.7778},
+  {"slug": "mysore-dasara", "title": "Mysore Dasara", "cat": "motion", "g": 0, "a": 0.5625},
+  {"slug": "ctr-kuvempu", "title": "Kuvempu", "cat": "motion", "g": 0, "a": 0.5625},
+  {"slug": "ctr-shakuntala", "title": "Shakuntala Devi", "cat": "motion", "g": 0, "a": 0.5625},
+  {"slug": "ctr-visvesvaraya", "title": "Visvesvaraya", "cat": "motion", "g": 0, "a": 0.5625},
+  {"slug": "gubbi-veeranna", "title": "Gubbi Veeranna", "cat": "motion", "g": 0, "a": 0.5625},
+  {"slug": "dan-koe-ep12", "title": "Season 2, Episode 12", "cat": "motion", "g": 1, "a": 0.5625},
+  {"slug": "dan-koe-ep11", "title": "Season 2, Episode 11", "cat": "motion", "g": 1, "a": 0.5625},
+  {"slug": "dan-koe-first", "title": "First Study", "cat": "motion", "g": 1, "a": 0.5625},
+  {"slug": "celio-naruto", "title": "Celio × Naruto", "cat": "motion", "g": 2, "a": 0.5625},
+  {"slug": "celio-solo-leveling", "title": "Celio × Solo Leveling", "cat": "motion", "g": 2, "a": 0.5625},
+  {"slug": "celio-infiniti-mall", "title": "Celio Infiniti Mall", "cat": "motion", "g": 2, "a": 0.5625},
+  {"slug": "white-gold-reel", "title": "Freedom", "cat": "motion", "g": 3, "a": 0.5625},
+  {"slug": "wg-break-free", "title": "Time to Break Free", "cat": "motion", "g": 3, "a": 0.5625},
+  {"slug": "wg-dubai", "title": "Gold from Dubai", "cat": "motion", "g": 3, "a": 0.5625},
+  {"slug": "wg-super-league", "title": "Super League Kerala", "cat": "motion", "g": 3, "a": 0.5625},
+  {"slug": "wg-rajyotsava", "title": "Kannada Rajyotsava", "cat": "motion", "g": 3, "a": 0.5625},
+  {"slug": "thums-up-firedrops", "title": "Thums Up × Firedrops", "cat": "motion", "g": 4, "a": 0.5625},
+  {"slug": "firedrops-new-year", "title": "Firedrops New Year", "cat": "motion", "g": 4, "a": 0.5625},
+  {"slug": "kalai-launch", "title": "Kalai Launch", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "ish-50-stores", "title": "India Sweet House, 50 Stores", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "chai-waale", "title": "Chai Waale", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "fawn-24", "title": "Fawn 24", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "klayzo-owl", "title": "Know-It-Owl", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "sunita", "title": "Sunita", "cat": "motion", "g": 5, "a": 0.5625},
+  {"slug": "wg-l-shape", "title": "L Shape Screen", "cat": "ooh", "g": 0, "a": 1.7778},
+  {"slug": "wg-bus-shelter", "title": "Bus Shelter", "cat": "ooh", "g": 0, "a": 1.7778},
+  {"slug": "wg-three-anchors", "title": "Three Anchors", "cat": "ooh", "g": 0, "a": 2.8},
+  {"slug": "wg-gold-to-money", "title": "Gold to Money", "cat": "ooh", "g": 0, "a": 0.6667},
+  {"slug": "wg-top-panel", "title": "Top Panel", "cat": "ooh", "g": 0, "a": 6.0},
+  {"slug": "rcb-ooh", "title": "RCB Billboard", "cat": "ooh", "g": 1, "a": 1.7778},
+  {"slug": "bfc-ooh", "title": "BFC Billboard", "cat": "ooh", "g": 1, "a": 1.7778},
+  {"slug": "bfc-square", "title": "BFC Square Screen", "cat": "ooh", "g": 1, "a": 1.0},
+  {"slug": "rcb-screen", "title": "RCB Tall Screen", "cat": "ooh", "g": 1, "a": 0.75},
+  {"slug": "bfc-top-panel", "title": "BFC Top Panel", "cat": "ooh", "g": 1, "a": 6.0},
+  {"slug": "rcb-top-panel", "title": "RCB Top Panel", "cat": "ooh", "g": 1, "a": 6.0},
+  {"slug": "kantara-ooh", "title": "Kantara Billboard", "cat": "ooh", "g": 2, "a": 1.7778},
+  {"slug": "kantara-reel", "title": "Golden Stories", "cat": "ooh", "g": 2, "a": 0.5625},
+  {"slug": "kantara-kannada", "title": "Kantara, Kannada", "cat": "ooh", "g": 2, "a": 1.7778},
+  {"slug": "kantara-english", "title": "Kantara, English", "cat": "ooh", "g": 2, "a": 1.7778},
+  {"slug": "aarohi-led", "title": "Aarohi LED", "cat": "ooh", "g": 3, "a": 1.7778},
+  {"slug": "appanna-led", "title": "Appanna LED", "cat": "ooh", "g": 3, "a": 1.7778},
+  {"slug": "ckc-led", "title": "CKC LED", "cat": "ooh", "g": 3, "a": 1.7778},
+  {"slug": "gokulam-banner", "title": "Gokulam Banner", "cat": "ooh", "g": 3, "a": 0.5625},
+  {"slug": "sashwatha-cafe", "title": "Sashwatha Cafe", "cat": "ooh", "g": 3, "a": 0.5625},
+  {"slug": "see-it", "title": "See.it", "cat": "ooh", "g": 3, "a": 1.7778},
+  {"slug": "brands-of-madras", "title": "Brands of Madras", "cat": "ooh", "g": 3, "a": 0.5625},
+  {"slug": "dome-screen", "title": "Celio Dome Screen", "cat": "ooh", "g": 3, "a": 18.0},
+  {"slug": "bfc-the-boys", "title": "The Boys", "cat": "sports", "g": 0, "a": 0.5625},
+  {"slug": "bfc-kanteerava", "title": "Kanteerava", "cat": "sports", "g": 0, "a": 0.5625},
+  {"slug": "bfc-strikers", "title": "Strikers", "cat": "sports", "g": 0, "a": 0.5625},
+  {"slug": "bfc-bow-to-the-blues", "title": "Bow to the Blues", "cat": "sports", "g": 0, "a": 0.5625},
+  {"slug": "bfc-tackle", "title": "Tackle It All", "cat": "sports", "g": 0, "a": 0.5625},
+  {"slug": "bfc-wide", "title": "Bengaluru Sells Gold", "cat": "sports", "g": 0, "a": 1.7785},
+  {"slug": "king-of-kotha", "title": "King of Kotha", "cat": "sports", "g": 1, "a": 0.5625},
+  {"slug": "kbfc-blasters", "title": "Blasters on Duty", "cat": "sports", "g": 1, "a": 0.5625},
+  {"slug": "rcb-champions", "title": "Champions", "cat": "sports", "g": 2, "a": 0.5625},
+  {"slug": "rcb-go-bold", "title": "Go Bold, Sell Gold", "cat": "sports", "g": 2, "a": 0.5625},
+  {"slug": "rcb-wide", "title": "Bengaluru Sells Gold", "cat": "sports", "g": 2, "a": 1.7785},
+  {"slug": "slk-trophy", "title": "Trophy Outro", "cat": "sports", "g": 3, "a": 0.5625},
+  {"slug": "slk-golden-players", "title": "Golden Player Intro", "cat": "sports", "g": 3, "a": 0.5625},
+  {"slug": "vijay-malik", "title": "Vijay Malik", "cat": "sports", "g": 4, "a": 0.5625},
+  {"slug": "yogesh-dahiya", "title": "Yogesh Dahiya", "cat": "sports", "g": 4, "a": 0.5625}
+];
+/* The groups inside each category, in order: title, one line. A work names its group with "g" (0 = the first). */
+const GROUPS = {
+  "2d": [["Unico", "Super Mario style hiring films for Unico Creative Studios."], ["Core", "Short animated lessons for Core."], ["Festivals", "Festive wishes, animated for Indian brands."], ["Promos", "Product and hiring promos, told with simple shapes."]],
+  "ai": [["BFC", "Match day films for Bengaluru FC, styled like movies and games."], ["Brands", "Brand films made with AI pictures and motion."]],
+  "brand": [["White Gold", "Ads and reels for the gold buying brand White Gold."], ["Kantara × White Gold", "Screen ads for the film Kantara with White Gold."], ["Unico", "Films about Unico Creative Studios and its work."], ["Sai", "Talking reels with motion graphics for Sai."], ["More brands", "Stories and explainers for different brands."]],
+  "dabl": [["Events", "Recaps of Dabl build weeks and meetups."], ["Community", "Intro films and promos for the Dabl community."]],
+  "im": [["Personal work", "My own films, outside client work."]],
+  "logos": [["Logos", "Brand logos that move."], ["Titles", "Title animations for shows and series."]],
+  "motion": [["Vox style", "Paper cut-out stories about people and places of Karnataka."], ["Dan Koe style", "Simple white shapes on black that explain an idea."], ["Celio", "Fashion reels for Celio."], ["White Gold", "Reels that explain selling gold, step by step."], ["Firedrops", "Reels for the rewards app Firedrops."], ["More reels", "Launches, food, fashion and learning."]],
+  "ooh": [["White Gold", "Billboards and city screens for White Gold."], ["BFC and RCB", "City screens for Bengaluru’s teams with White Gold."], ["Kantara", "Screens for the release of the film Kantara."], ["More screens", "LED boards and street screens for other brands."]],
+  "sports": [["BFC", "Match day posters in motion for Bengaluru FC."], ["KBFC", "Match day posters in motion for Kerala Blasters FC."], ["RCB", "Team films for Royal Challengers Bengaluru."], ["SLK", "Openers and closers for Super League Kerala."], ["Kabaddi", "Golden Player of the Match reveals."]]
+};
 
 
 /* The categories, in the client's order: the horizontal wall shows these. Picture: cats/<key>-wide.webp (768 x 480).
@@ -246,9 +394,8 @@ const gl = cv.getContext('webgl2', { antialias: false, premultipliedAlpha: true,
 // the graphics card can drop the drawing (other tabs, sleep, a driver reset): rebuild it rather than stay blank
 cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }, false);
 cv.addEventListener('webglcontextrestored', () => { location.replace(location.pathname + location.search + location.hash); }, false);
-const NP = PROJECTS.length, COLS = 5, ROWS = Math.ceil((NP + CATS.length) / 5), CELL_W = 768, CELL_H = 480;   // the cover sheet holds every project
-let CAP_H = 120;   // caption cell height: phone captions are bigger (measured from the reference phone recording)   // cover cells are 1.6:1; caption cells sit under them in a second atlas
-const wallList = CATS.map((c, k) => NP + k);   // the wall holds the categories (after the projects on the cover sheet)
+const NP = PROJECTS.length, COLS = 5, ROWS = Math.ceil(CATS.length / 5), CELL_W = 768, CELL_H = 480;   // the cover sheet holds the category pictures
+const wallList = CATS.map((c, k) => NP + k);   // numbers from NP on are the categories, below it the works
 let list = wallList, cat = null, catFrom = false;   // the grid: the categories, or one category's works (and whether it was opened from the grid)
 let ez = 1;   // the arrival from Home: the wall itself starts close up (2x) and pulls back
 let scroll = 0, target = 0, lastWheel = 0, zoom = 1, fade = 1, fadeTarget = 1, others = 1, hideSlot = 1e9, dpr = 1;
@@ -261,29 +408,17 @@ const VS = `#version 300 es
 in vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }`;
 const FS = `#version 300 es
 precision highp float; precision highp int;
-uniform sampler2D uAtlas, uCap, uVid;
+uniform sampler2D uAtlas;
 uniform vec2 uRes; uniform vec3 uCard;
 uniform float uBlur; uniform vec2 uTilt;   // the wall coming into focus; the mouse, -1..1 from the middle
-uniform float uVidA, uVidIn;   // the playing video's width / height; how far it has come in (0..1)
-uniform float uEz; uniform float uScroll, uZoom, uFade, uOthers, uHide, uN, uBendOn, uDpr, uA, uK, uQ, uMode, uAlpha, uHasVid, uVidProg;
-uniform int uIdx[40]; uniform int uVidItem, uGHide;
-uniform sampler2D uSheet; uniform vec4 uSh, uVR;   // a category's own page: left, top (scrolled), width, height; where its playing film sits on it
+uniform float uEz; uniform float uScroll, uZoom, uFade, uOthers, uHide, uN, uBendOn, uDpr, uA, uK, uQ, uMode, uAlpha;
+uniform int uIdx[40]; uniform int uGHide;
 uniform vec4 uG; uniform vec4 uG2; uniform vec3 uGR;   // grid: colW, gap, pitch, capH | cols, top, scroll, centreY
 out vec4 o;
 
 vec3 itemRGB(int idx, vec2 uv){
   vec2 cell = vec2(float(idx % ${COLS}), float(idx / ${COLS}));
   vec2 st = (cell + uv * vec2(${(CELL_W - 2) / CELL_W}, ${(CELL_H - 2) / CELL_H}) + vec2(${1 / CELL_W}, ${1 / CELL_H})) / vec2(${COLS}., ${ROWS}.);
-  if (idx == uVidItem && uHasVid > .5) {   // the centre card: its banner, with the film playing inside in its own shape
-    float ca = ${CELL_W / CELL_H};
-    float inn = 1. - pow(1. - uVidIn, 3.);
-    vec3 ban = textureLod(uAtlas, st, 0.).rgb * (1. - .55 * inn);          // the cover, dimmed
-    float sc = min(.74 * ca / uVidA, .84);                                // the film: three quarters of the card, whole
-    vec2 sz = vec2(sc * uVidA / ca, sc), lo = .5 - sz / 2.;   // it appears in place, no slide
-    vec2 f = (uv - lo) / sz;
-    if (f.x >= 0. && f.y >= 0. && f.x <= 1. && f.y <= 1.) return mix(ban, texture(uVid, f).rgb, inn);
-    return ban;
-  }
   return texture(uAtlas, st, uBlur).rgb;
 }
 
@@ -346,33 +481,17 @@ vec4 gridAt(float x, float y, float aa){
     float my = clamp((imgH * .5 - abs(ly - imgH * .5)) / aa + .5, 0., 1.);
     return vec4(itemRGB(idx, vec2(cx / colW, ly / imgH)), 1.) * mx * my;
   }
-  float v = (ly - imgH) / capH;
-  if (v > 1.) return vec4(0.);
-  vec2 cell = vec2(float(idx % ${COLS}), float(idx / ${COLS}));
-  vec4 t = texture(uCap, (cell + vec2(cx / colW, v)) / vec2(${COLS}., ${ROWS}.));
-  return t * mx;   // caption atlas is premultiplied white text
+  return vec4(0.);
 }
 vec4 grid(vec2 f, vec2 res){
   // flat cards, plain scroll, no effects: they run off the bottom of the screen and pass out of sight just under the menu
   return gridAt(f.x - res.x * .5, f.y - uG2.y + uG2.z, 1.2) * clamp(f.y - uGR.x + .5, 0., 1.);
 }
 
-// ---- one category: every work in its own shape, laid out on one sheet; the film plays exactly over its cover
-vec4 sheet(vec2 f){
-  vec2 q = f - uSh.xy;
-  if (q.x < 0. || q.y < 0. || q.x > uSh.z || q.y > uSh.w) return vec4(0.);
-  vec4 c = texture(uSheet, q / uSh.zw);
-  if (uHasVid > .5 && uVR.z > 0.) {
-    vec2 v = (q - uVR.xy) / uVR.zw;
-    if (v.x >= 0. && v.y >= 0. && v.x <= 1. && v.y <= 1.) c = mix(c, vec4(texture(uVid, v).rgb, 1.), 1. - pow(1. - uVidIn, 3.));
-  }
-  return c * clamp(f.y - uGR.x + .5, 0., 1.);
-}
-
 void main(){
   vec2 f = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr;
   vec2 res = uRes / uDpr;
-  o = (uMode < .5 ? wall(f, res) : uMode < 1.5 ? grid(f, res) : sheet(f)) * uAlpha;
+  o = (uMode < .5 ? wall(f, res) : grid(f, res)) * uAlpha;
 }`;
 function compile() {
   const sh = (t, src) => { const x = gl.createShader(t); gl.shaderSource(x, src); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) { console.warn(gl.getShaderInfoLog(x)); return null; } return x; };
@@ -384,8 +503,8 @@ function compile() {
   const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  ['uAtlas', 'uCap', 'uVid', 'uRes', 'uCard', 'uScroll', 'uZoom', 'uEz', 'uFade', 'uOthers', 'uHide', 'uN', 'uBendOn', 'uDpr', 'uIdx', 'uA', 'uK', 'uQ',
-   'uMode', 'uAlpha', 'uVidA', 'uVidIn', 'uBlur', 'uTilt', 'uHasVid', 'uVidProg', 'uVidItem', 'uGHide', 'uG', 'uG2', 'uGR', 'uSheet', 'uSh', 'uVR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
+  ['uAtlas', 'uRes', 'uCard', 'uScroll', 'uZoom', 'uEz', 'uFade', 'uOthers', 'uHide', 'uN', 'uBendOn', 'uDpr', 'uIdx', 'uA', 'uK', 'uQ',
+   'uMode', 'uAlpha', 'uBlur', 'uTilt', 'uGHide', 'uG', 'uG2', 'uGR'].forEach(n => u[n] = gl.getUniformLocation(prog, n));
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   return true;
 }
@@ -415,12 +534,11 @@ function size() {
 }
 /* one category's works, each in its own real shape: rows that fill the width, all pictures of a row equally high.
    Which works share a row is chosen so that the rows come out as close as possible to a comfortable height. */
-let L = null, sheetCv = null, sheetTex = null, sheetDirty = false, sheetNo = 0;   // the page of the open category (null: the category cards)
-const covers = {};
-function layoutCat() {
-  const ph = phone(), w = G.cols * G.colW + (G.cols - 1) * G.gap, gx = ph ? 12 : G.gap, n = list.length, want = ph ? 300 : Math.min(w * 0.32, H * 0.52);
-  const a = list.map(i => PROJECTS[i].a || 1.7778), F = ph ? 16 : Math.max(15, Math.min(21, W * 0.0112));
-  const best = [{ cost: 0, from: 0 }];
+let L = null, sheetNo = 0;   // the page of the open category (null: the category cards)
+const covers = {}, sheetEl = $('.sheet'), sheetIn = $('.sheet-in');
+const coverOf = p => 'work/' + p.slug + '-cover.webp?v=2';
+function rowsOf(a, w, gx, want, F) {   // which works share a row, and how high each row is
+  const ph = phone(), n = a.length, best = [{ cost: 0, from: 0 }];
   for (let e = 1; e <= n; e++) {
     let sum = 0;
     for (let s = e - 1; s >= 0; s--) {
@@ -429,58 +547,63 @@ function layoutCat() {
     }
   }
   const rows = []; for (let e = n; e > 0; e = best[e].from) rows.unshift({ s: best[e].from, e, hh: Math.min(best[e].hh, ph ? want * 1.5 : Math.min(want * 1.22, Math.max(220, H - G.top - F * 4))) });
-  if (!ph && rows.length > 1) { const z = rows[rows.length - 1]; z.hh = Math.min(z.hh, rows[rows.length - 2].hh); }   // a short last row is no bigger than the one above
-  const end = rows[rows.length - 1], prev = rows[rows.length - 2], left = ph && prev && end.e - end.s < prev.e - prev.s;   // phones: a leftover picture keeps the size of the row above and sits on the left
-  if (left) end.hh = Math.min(end.hh, prev.hh);
+  const z = rows[rows.length - 1], pr = rows[rows.length - 2];
+  if (pr && (!ph || z.e - z.s < pr.e - pr.s)) z.hh = Math.min(z.hh, pr.hh);   // a short last row is no bigger than the one above
+  return rows;
+}
+function layoutCat() {
+  const ph = phone(), w = G.cols * G.colW + (G.cols - 1) * G.gap, gx = ph ? 12 : G.gap, want = ph ? 300 : Math.min(w * 0.32, H * 0.52), F = ph ? 16 : Math.max(15, Math.min(21, W * 0.0112));
   const m = document.createElement('canvas').getContext('2d'); m.font = '600 ' + F + 'px Manrope, system-ui, sans-serif'; m.letterSpacing = '-0.02em';
   const wrap = (t, mw) => {   // the name under a narrow picture takes two lines
     const out = ['']; for (const word of t.split(' ')) { const k = out.length - 1, x = out[k] ? out[k] + ' ' + word : word; if (m.measureText(x).width <= mw || !out[k]) out[k] = x; else out.push(word); }
     if (out.length > 2) { let x = out.slice(1).join(' '); while (x && m.measureText(x + '…').width > mw) x = x.slice(0, -1); out.length = 1; out.push(x.trim() + '…'); }
     return out;
   };
-  const rects = []; let y = 0;
-  rows.forEach((r0, k) => {
-    let rw = gx * (r0.e - r0.s - 1), lines = 1; for (let i = r0.s; i < r0.e; i++) rw += a[i] * r0.hh;
-    let x = left && r0 === end ? 0 : (w - rw) / 2;
-    for (let i = r0.s; i < r0.e; i++) { const cw = a[i] * r0.hh, t = wrap(PROJECTS[list[i]].title, cw - 2); lines = Math.max(lines, t.length); rects.push({ x, y, w: cw, h: r0.hh, t }); x += cw + gx; }
-    const cap = F * (0.95 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[i].cap = cap;
-    y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 0.9) : 4);
+  const T = ph ? 25 : Math.max(26, Math.min(42, W * 0.0215)), rects = [], heads = []; let y = 0;   // T: the size of a group's title
+  const p0 = PROJECTS[list[0]], groups = GROUPS[p0.cat];
+  groups.forEach(([title, line], g) => {
+    const js = list.map((v, j) => j).filter(j => PROJECTS[list[j]].g === g); if (!js.length) return;
+    if (heads.length) y += ph ? 46 : Math.max(56, T * 2.1);   // the space before the next group
+    m.font = '500 ' + (F - 1) + 'px Manrope, system-ui, sans-serif'; const two = m.measureText(line).width > w * 0.95 ? 2 : 1; m.font = '600 ' + F + 'px Manrope, system-ui, sans-serif';
+    heads.push({ y, T, title, line });
+    y += T * 1.1 + 6 + (F - 1) * 1.4 * two + (ph ? 18 : 24);
+    const a = js.map(j => PROJECTS[list[j]].a || 1.7778), rows = rowsOf(a, w, gx, want, F);
+    rows.forEach((r0, k) => {
+      let x = 0, lines = 1;
+      for (let i = r0.s; i < r0.e; i++) { const cw = a[i] * r0.hh, t = wrap(PROJECTS[list[js[i]]].title, cw - 2); lines = Math.max(lines, t.length); rects[js[i]] = { x, y, w: cw, h: r0.hh, t }; x += cw + gx; }
+      const cap = F * (0.95 + 1.2 * lines); for (let i = r0.s; i < r0.e; i++) rects[js[i]].cap = cap;
+      y += r0.hh + cap + (k < rows.length - 1 ? (ph ? 22 : G.gap * 0.9) : 4);
+    });
   });
-  L = { w, h: y, F, rects, step: rows.length ? rows[0].hh + G.gap + F * 2 : H * 0.5 };
+  L = { w, h: y, F, rects, heads, step: rects[0].h + G.gap + F * 2 };
   G.pitch = L.step;
   buildSheet();
 }
 function buildSheet() {
-  if (!gl) return;
-  const no = ++sheetNo, max = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE)), k = Math.min(dpr, max / L.w, max / L.h), c = sheetCv || (sheetCv = document.createElement('canvas'));
-  c.width = Math.max(1, Math.round(L.w * k)); c.height = Math.max(1, Math.round(L.h * k));
-  const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
-  L.rects.forEach((q, j) => {
-    const p = PROJECTS[list[j]], X = Math.round(q.x * k), Y = Math.round(q.y * k), WW = Math.round((q.x + q.w) * k) - X, HH = Math.round((q.y + q.h) * k) - Y;
-    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(X, Y, WW, HH);   // its place, until the picture is here
-    x.fillStyle = 'rgb(246,235,211)'; x.font = '600 ' + L.F * k + 'px Manrope, system-ui, sans-serif'; x.letterSpacing = '-0.02em'; x.textBaseline = 'alphabetic';
-    q.t.forEach((t, i) => x.fillText(t, X + k, (q.y + q.h + L.F * (1.5 + 1.2 * i)) * k));
-    const im = covers[p.slug] || (covers[p.slug] = Object.assign(new Image(), { src: 'work/' + p.slug + '-cover.webp?v=2' }));
-    const put = () => { if (no !== sheetNo) return; x.drawImage(im, X, Y, WW, HH); sheetDirty = true; kick(); };
-    if (im.complete && im.naturalWidth) put(); else im.addEventListener('load', put, { once: true });
-  });
-  sheetDirty = true;
+  const px = o => Object.entries(o).map(([k, v]) => k + ':' + v.toFixed(2) + 'px').join(';'), esc = t => t.replace(/&/g, '&amp;');
+  sheetIn.style.width = L.w + 'px'; sheetIn.style.marginLeft = -L.w / 2 + 'px';
+  sheetIn.innerHTML = L.heads.map(h => '<h2 style="' + px({ left: 0, top: h.y, 'font-size': h.T }) + '">' + esc(h.title) + '</h2><p style="' + px({ left: 0, top: h.y + h.T * 1.1 + 6, width: L.w, 'font-size': L.F - 1 }) + '">' + esc(h.line) + '</p>').join('')
+    + L.rects.map((q, j) => '<a href="#' + PROJECTS[list[j]].slug + '" data-j="' + j + '" style="' + px({ left: q.x, top: q.y, width: q.w, 'font-size': L.F }) + '"><img alt="" style="height:' + q.h.toFixed(2) + 'px"><b style="margin-top:' + (L.F * 0.55).toFixed(1) + 'px">' + q.t.map(esc).join('<br>') + '</b></a>').join('');
+  L.els = [...sheetIn.querySelectorAll('a')]; sheetNo++;
 }
-function uploadSheet() {
-  gl.activeTexture(gl.TEXTURE3);
-  if (!sheetTex) {
-    sheetTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, sheetTex);
-    for (const [n, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, n, v);
-  } else gl.bindTexture(gl.TEXTURE_2D, sheetTex);
-  gl.uniform1i(u.uSheet, 3);
-  if (sheetDirty) { sheetDirty = false; gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sheetCv); }
+let sheetAt = '';
+function placeSheet() {   // the page follows the scroll; a picture is fetched when it is about a screen away
+  const on = !!L && S.grid > 0.001, y = G.top - gScroll + S.off, key = on ? [sheetNo, y.toFixed(2), (S.grid * fade).toFixed(3), G.cut].join() : '';
+  if (key === sheetAt) return; sheetAt = key;
+  sheetEl.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+  sheetEl.style.clipPath = 'inset(' + G.cut.toFixed(1) + 'px 0 0 0)'; sheetEl.style.opacity = (S.grid * fade).toFixed(3);
+  sheetIn.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+  L.rects.forEach((q, j) => { if (!q.up && y + q.y < H * 2 && y + q.y + q.h > -H) { q.up = true; L.els[j].firstChild.src = coverOf(PROJECTS[list[j]]); } });
 }
+// the keyboard: Tab goes through the works and brings each into view, Enter opens it
+addEventListener('keydown', e => { if (e.key !== 'Tab') return; setTimeout(() => {
+  sheetEl.scrollTop = 0; const a = document.activeElement, q = L && sheetIn.contains(a) && L.rects[+a.dataset.j]; if (q) { gTarget = Math.max(0, Math.min(gMax(), q.y - 40)); kick(); }
+}, 0); });
+sheetIn.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); if (!tr) openCell(+a.dataset.j, gridRect(+a.dataset.j)); });
 function fitRows() {   // works carry their name under the picture; category cards have only the picture
   if (list !== wallList && list.length) { layoutCat(); return; }
   L = null;
-  const cats = list === wallList, img = G.colW / 1.6;
-  G.capH = cats ? 1 : G.colW * CAP_H / CELL_W;
-  G.pitch = img + (phone() ? 18 : G.gap) + (cats ? 0 : G.capH - (phone() ? 4 : 0));
+  G.capH = 1; G.pitch = G.colW / 1.6 + (phone() ? 18 : G.gap);
 }
 const gRows = () => Math.ceil(list.length / G.cols);
 // the scroll ends with the last row's caption line just above the bottom of the screen
@@ -488,40 +611,32 @@ const gMax = () => L ? Math.max(0, G.top + L.h - H + (phone() ? 20 : 28)) : Math
 function loadAtlas() {
   const atlas = document.createElement('canvas'); atlas.width = COLS * CELL_W; atlas.height = ROWS * CELL_H;
   const ax = atlas.getContext('2d', { willReadFrequently: true });
-  // caption atlas: just the work's name; the cell is sized so the text comes out at its own size on screen
-  const capF = (phone() ? 16 : Math.max(15, Math.min(21, W * 0.0112))) * CELL_W / G.colW; CAP_H = Math.round(capF * 2.3); capPhone = phone(); fitRows();
-  const cap = document.createElement('canvas'); cap.width = COLS * CELL_W; cap.height = ROWS * CAP_H;
-  const cx = cap.getContext('2d');
+  fitRows();
   const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  const cell = i => {   // a cover that arrives after the wall is up goes straight into its place
+  const cell = k => {   // a cover that arrives after the wall is up goes straight into its place
     if (!atlasUp) return;
-    const x0 = (i % COLS) * CELL_W, y0 = Math.floor(i / COLS) * CELL_H;
+    const x0 = (k % COLS) * CELL_W, y0 = Math.floor(k / COLS) * CELL_H;
     gl.activeTexture(gl.TEXTURE0); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, x0, y0, gl.RGBA, gl.UNSIGNED_BYTE, ax.getImageData(x0, y0, CELL_W, CELL_H));
     gl.generateMipmap(gl.TEXTURE_2D); kick();
   };
   let atlasUp = false;
-  const cover = i => new Promise(res => {
-    const c = CATS[i - NP], p = PROJECTS[i];
+  const cover = k => new Promise(res => {
+    const c = CATS[k];
     const im = new Image(); im.onload = () => {
-      const x0 = (i % COLS) * CELL_W, y0 = Math.floor(i / COLS) * CELL_H;
+      const x0 = (k % COLS) * CELL_W, y0 = Math.floor(k / COLS) * CELL_H;
       const s = Math.max(CELL_W / im.width, CELL_H / im.height), w = im.width * s, h = im.height * s;
       ax.save(); ax.beginPath(); ax.rect(x0, y0, CELL_W, CELL_H); ax.clip();
       ax.drawImage(im, x0 + (CELL_W - w) / 2, y0 + (CELL_H - h) / 2, w, h);
-      ax.restore(); cell(i); res();
+      ax.restore(); cell(k); res();
     };
-    im.onerror = () => { im.onerror = res; const q = p || PROJECTS[c.items[0]]; if (!q) { res(); return; } im.src = 'work/' + q.slug + '-cover.webp?v=2'; };
-    im.src = c ? 'cats/' + c.key + '-wide.webp' : 'work/' + p.slug + '-card.webp';
+    im.onerror = () => { im.onerror = res; const q = PROJECTS[c.items[0]]; if (!q) { res(); return; } im.src = coverOf(q); };
+    im.src = 'cats/' + c.key + '-wide.webp';
   });
   // the cards on screen first (the middle one and two each side); the wall opens with them, the rest follow
-  const n = wallList.length, first = [...new Set([0, 1, n - 1, 2, n - 2].map(k => wallList[(k + n) % n]))], rest = [...wallList, ...PROJECTS.map((p, i) => i)].filter(i => !first.includes(i));
-  const covers = Promise.all(first.map(cover));
-  return Promise.all([covers, fontsReady]).then(() => {
-    PROJECTS.forEach((p, i) => {
-      const x0 = (i % COLS) * CELL_W, y0 = Math.floor(i / COLS) * CAP_H;
-      cx.fillStyle = 'rgba(246,235,211,1)'; cx.font = '600 ' + capF + 'px Manrope, system-ui, sans-serif'; cx.textBaseline = 'alphabetic';
-      cx.fillText(p.title, x0 + 2, y0 + capF * 1.6, CELL_W - 6);
-    });
+  const n = CATS.length, first = [...new Set([0, 1, n - 1, 2, n - 2])], rest = CATS.map((c, k) => k).filter(k => !first.includes(k));
+  return Promise.all([Promise.all(first.map(cover)), fontsReady]).then(() => {
+    fitRows();   // the names are measured again with the real font
     const tex = (unit, src, mip) => {
       const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
@@ -534,46 +649,8 @@ function loadAtlas() {
     };
     tex(0, atlas, true); atlasUp = true;
     if (document.readyState === 'complete') rest.forEach(cover); else addEventListener('load', () => rest.forEach(cover), { once: true });
-    capTex = tex(1, cap, true);
-    vidTex = tex(2, document.createElement('canvas'), false);
-    gl.uniform1i(u.uAtlas, 0); gl.uniform1i(u.uCap, 1); gl.uniform1i(u.uVid, 2);
+    gl.uniform1i(u.uAtlas, 0);
   });
-}
-
-/* ---------- hover video: the card under the mouse plays its clip, straight into the GPU ---------- */
-let vidTex = null, vid = null, vidItem = -1, vidReady = false, capPhone = false, capTex = null;
-const vids = {};
-let want = -1, vidIn = 0;   // the card that should be playing; how far its film has come in (0..1)
-function playVideo(cell) { if (cell !== want) { want = cell; kick(); } }
-function stopVideo() { want = -1; if (vid) vid.pause(); vid = null; vidItem = -1; vidReady = false; vidIn = 0; kick(); }
-function startVideo(cell) {
-  if (vid) vid.pause();
-  vidItem = cell; vidReady = false; vid = null; vidIn = 0;
-  if (cell < 0) return;
-  const slug = PROJECTS[cell].slug;
-  let v = vids[slug];
-  if (!v) {
-    v = document.createElement('video'); v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-    v.src = 'work/' + slug + '.mp4'; vids[slug] = v;
-  }
-  vid = v; v.currentTime = 0;
-  const go = () => { if (vid === v) { vidReady = true; kick(); } };
-  v.play().then(go, () => {});
-  if (v.readyState >= 2) go(); else v.addEventListener('loadeddata', go, { once: true });
-}
-function stepVideo(dt) {
-  if (want !== vidItem) {   // the old film leaves first
-    vidIn = vidReady && !reduce ? Math.max(0, vidIn - dt / (inGrid() ? 0.25 : 0.4)) : 0;
-    if (vidIn === 0) startVideo(want);
-  } else if (vidReady) vidIn = reduce ? 1 : Math.min(1, vidIn + dt / 0.5);
-}
-function uploadVideo() {
-  if (!vid || !vidReady || vid.readyState < 2) return false;
-  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, vidTex);
-  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, vid);
-  gl.uniform1f(u.uVidA, vid.videoWidth / vid.videoHeight || 1.6);
-  return true;
 }
 
 /* Home <-> Portfolio (reference 23-42): the Shell drives this each frame. The wall is drawn bigger inside WebGL, so the
@@ -591,25 +668,19 @@ window.__wallZoom = z => {
 };
 function draw() {
   gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-  const hasVid = uploadVideo();
   gl.uniform2f(u.uRes, cv.width, cv.height); gl.uniform1f(u.uDpr, dpr);
   gl.uniform3f(u.uCard, CW, CH, GAP);
   gl.uniform1f(u.uScroll, scroll); gl.uniform1f(u.uZoom, zoom * ez * S.zoom); gl.uniform1f(u.uEz, ez);
   gl.uniform1f(u.uFade, fade); gl.uniform1f(u.uOthers, others * S.side); gl.uniform1f(u.uHide, hideSlot);
   gl.uniform1f(u.uBendOn, 1);
   gl.uniform1f(u.uA, BEND.a); gl.uniform1f(u.uK, BEND.k); gl.uniform1f(u.uQ, BEND.q);
-  gl.uniform1f(u.uVidIn, vidIn); gl.uniform2f(u.uTilt, tilt.x, tilt.y);
-  gl.uniform1i(u.uVidItem, vidItem); gl.uniform1f(u.uHasVid, hasVid ? 1 : 0);
-  gl.uniform1f(u.uVidProg, vid && vid.duration ? vid.currentTime / vid.duration : 0);
+  gl.uniform2f(u.uTilt, tilt.x, tilt.y);
   gl.uniform1i(u.uGHide, gHide);
   gl.uniform4f(u.uG, G.colW, G.gap, G.pitch, G.capH); gl.uniform4f(u.uG2, G.cols, G.top, gScroll - S.off, G.cz); gl.uniform3f(u.uGR, G.cut, 0, 0);
-  const use = l => { const idx = new Int32Array(40); l.forEach((v, k) => idx[k] = v); gl.uniform1iv(u.uIdx, idx); gl.uniform1f(u.uN, l.length); };
+  const use = l => { const idx = new Int32Array(40); l.forEach((v, k) => idx[k] = v - NP); gl.uniform1iv(u.uIdx, idx); gl.uniform1f(u.uN, l.length); };
   if (S.wall > 0.001) { use(wallList); gl.uniform1f(u.uBlur, S.blur); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uAlpha, S.wall); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-  if (S.grid > 0.001 && L) {
-    uploadSheet(); const c = hasVid ? L.rects[list.indexOf(vidItem)] : null;
-    gl.uniform4f(u.uSh, W / 2 - L.w / 2, G.top - gScroll + S.off, L.w, L.h); gl.uniform4f(u.uVR, c ? c.x : 0, c ? c.y : 0, c ? c.w : 0, c ? c.h : 0);
-    gl.uniform1f(u.uMode, 2); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  } else if (S.grid > 0.001) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  placeSheet();
+  if (S.grid > 0.001 && !L) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 }
 
 /* ---------- changing view (timed from the client's recording): the wall draws back and fades, the grid rises from below;
@@ -671,10 +742,8 @@ function loop(now) {
   draw();
   const sl = slotNow();
   if (!inGrid() && sl !== shown && Math.abs(scroll - sl * PITCH) < PITCH * 0.5) { shown = sl; setCaption(catAt(sl)); }
-  stepVideo(dt);
   placeGridFrame();
-  const playing = vid && vidReady && !vid.paused;
-  if (again || playing || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || tr || want !== vidItem || tilt.x !== tilt.tx || tilt.y !== tilt.ty || gScroll !== gTarget || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; }
+  if (again || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || tr || tilt.x !== tilt.tx || tilt.y !== tilt.ty || gScroll !== gTarget || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; }
 }
 const frameEl = $('.frame'); let sp = 0;
 function spread() {
@@ -786,7 +855,7 @@ let gHover = -1;
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 function hoverAt(x, y) {
   if (!canHover) return;
-  if (isOpen() || x < 0 || tr) { setHot(false); gHover = -1; if (!isOpen() && inGrid()) playVideo(-1); placeGridFrame(); return; }
+  if (isOpen() || x < 0 || tr) { setHot(false); gHover = -1; placeGridFrame(); return; }
   if (inGrid()) {
     const h = gridAt(x, y);
     gHover = h ? h.j : -1; setHot(!!h);
@@ -829,11 +898,11 @@ function show(grid, c) {
     $('.cn').textContent = cat ? cat.name : '';
     document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.v === 'grid') === grid && !(grid && cat))));
   };
-  playVideo(-1); gHover = -1; placeGridFrame();
+  gHover = -1; placeGridFrame();
   if (noGl || reduce) {
     gmixTarget = grid ? 1 : 0; setList(); setHead(); if (!grid) shown = -1;
     Object.assign(S, { wall: grid ? 0 : 1, grid: grid ? 1 : 0, side: 1, zoom: 1, blur: 0, off: 0 });
-    if (!noGl) { stopVideo(); kick(); } return;
+    if (!noGl) kick(); return;
   }
   document.body.classList.add('is-switch');
   if (grid && !was) setList();
@@ -848,7 +917,7 @@ function show(grid, c) {
 const showCats = () => show(catFrom && !noGl);   // back to where the category was opened
 function openCat(c, rect, j) {
   if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect); return; }
-  if (!noGl) c.items.forEach(i => { const s = PROJECTS[i].slug; covers[s] = covers[s] || Object.assign(new Image(), { src: 'work/' + s + '-cover.webp?v=2' }); });
+  if (!noGl) c.items.slice(0, 6).forEach(i => { const p = PROJECTS[i]; covers[p.slug] = covers[p.slug] || Object.assign(new Image(), { src: coverOf(p) }); });
   if (!tr) catFrom = inGrid();
   show(true, c);
 }
@@ -859,8 +928,12 @@ const fallback = $('.grid');
 let noGl = false;   // the plain grid's pictures are only fetched when that grid is what people see
 function buildFallback(grid) {
   const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
+  if (!noGl && !cats) { fallback.innerHTML = ''; return; }   // the works are in .sheet
   fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"></a>').join('')
-    : list.map(i => { const p = PROJECTS[i]; return '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="work/' + p.slug + '-cover.webp?v=2"><b>' + p.title + '</b></a>'; }).join('');
+    : list.map((i, j) => {
+      const p = PROJECTS[i], h = !j || PROJECTS[list[j - 1]].g !== p.g ? GROUPS[p.cat][p.g] : null;
+      return (h ? '<h2>' + h[0] + '<small>' + h[1] + '</small></h2>' : '') + '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="' + coverOf(p) + '"><b>' + p.title + '</b></a>';
+    }).join('');
 }
 fallback.addEventListener('click', e => {
   const a = e.target.closest('a'); if (!a) return; e.preventDefault();
@@ -899,7 +972,6 @@ function flyTo(img, from, to, dur, done, o = {}) {
 }
 function openProject(pi, animate, fromRect) {
   if (busy || openIdx === pi) return; busy = true; openIdx = pi;
-  stopVideo();
   fill(pi);
   history.replaceState(null, '', '#' + PROJECTS[pi].slug);
   lastFocus = document.activeElement;

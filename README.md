@@ -23,9 +23,10 @@ Then commit and push: GitHub Pages serves the repository root.
 ## Project videos
 
 The originals stay in the private repository `adhisvision/adhi-media`. The site only carries web copies made from
-them (at most 1280 px, watermarked, plus an 8-second silent hover loop, a cover and three stills), in `p/work/`.
-To add a project: encode its web copies the same way into `site/public/p/work/` (cover as `<name>-cover.webp`, plus a
-768 x 480 crop of it as `<name>-card.webp` for the wall), add it to `PROJECTS` in `site/public/p/portfolio.html`, then
+them (about 720 px on the short side, with a small name mark), in `p/work/`.
+To add a project: put the film in `p/work/<name>-film.mp4` and a clean still of the same shape in
+`site/public/p/work/<name>-cover.webp`, then add it to `PROJECTS` in `site/public/p/portfolio.html` (`cat`: the category,
+`g`: its group, counted from 0, `a`: width / height). `GROUPS` just below holds each group's title and one line. Then
 `npm run publish-site`. Publishing never deletes anything from `p/work/`.
 
 ## Loading speed
