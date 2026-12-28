@@ -1,155 +1,94 @@
 
 /*
-  GOLDEN SNITCH — Home page animation
-  Uses:
+  Golden Snitch animation for p/home.html
+  Uses three transparent PNG images:
   snitch-body.png
   snitch-left-wing.png
   snitch-right-wing.png
-
-  Keep these three images in the same folder as ball.js.
 */
 
 (() => {
-  'use strict';
-
   const cover = window.__homeCover;
-  if (typeof cover !== 'function') {
-    console.warn('Golden Snitch: Home cover system was not found.');
-    return;
-  }
+  if (typeof cover !== 'function') return;
 
-  if (document.getElementById('golden-snitch-canvas')) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const PW = 1920, PH = 1080;
 
-  const reduceMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-
-  const PW = 1920;
-  const PH = 1080;
-
-  // --------------------------------------------------
-  // Load the three Snitch images
-  // --------------------------------------------------
-
-  const body = new Image();
-  const leftWing = new Image();
-  const rightWing = new Image();
-
-  const loadImage = (image, src) => new Promise((resolve, reject) => {
-    image.onload = () => resolve(image);
-    image.onerror = () => reject(new Error('Could not load ' + src));
-    image.src = src;
-  });
-
-  const imagesReady = Promise.all([
-    loadImage(body, './snitch-body.png'),
-    loadImage(leftWing, './snitch-left-wing.png'),
-    loadImage(rightWing, './snitch-right-wing.png')
-  ]);
-
-  // --------------------------------------------------
-  // Canvas
-  // --------------------------------------------------
-
-  const canvas = document.createElement('canvas');
-  canvas.id = 'golden-snitch-canvas';
-  canvas.setAttribute('aria-hidden', 'true');
-
-  canvas.style.cssText = `
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 3;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity .8s ease;
-    will-change: transform;
-  `;
+  const cv = document.createElement('canvas');
+  cv.id = 'ball';
+  cv.setAttribute('aria-hidden', 'true');
+  cv.style.cssText =
+    'position:fixed;left:0;top:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .8s ease;will-change:transform';
 
   const shade = document.querySelector('.shade');
+  if (!shade) return;
+  shade.after(cv);
 
-  if (shade) {
-    shade.after(canvas);
-  } else {
-    document.body.appendChild(canvas);
-  }
+  const x = cv.getContext('2d');
 
-  const ctx = canvas.getContext('2d');
+  // Load the three Snitch parts.
+  const snitchBody = new Image();
+  const snitchLeftWing = new Image();
+  const snitchRightWing = new Image();
 
-  // Separate canvas for the dust trail
-  const dust = document.createElement('canvas');
-  const dustCtx = dust.getContext('2d');
+  const snitchParts = [
+    snitchBody,
+    snitchLeftWing,
+    snitchRightWing
+  ];
 
-  dust.setAttribute('aria-hidden', 'true');
+  snitchBody.src = './snitch-body.png';
+  snitchLeftWing.src = './snitch-left-wing.png';
+  snitchRightWing.src = './snitch-right-wing.png';
 
-  dust.style.cssText = `
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 2;
-    pointer-events: none;
-  `;
+  let mask = null;
 
-  canvas.before(dust);
+  // Portrait image used for collision avoidance.
+  const pic = new Image();
 
-  // --------------------------------------------------
-  // Animation settings
-  // --------------------------------------------------
+  pic.onload = () => {
+    const m = document.createElement('canvas');
+    m.width = pic.naturalWidth;
+    m.height = pic.naturalHeight;
 
-  let view = [0, 0, 1, 1];
-  let scale = 1;
-  let dpr = 1;
+    const c = m.getContext('2d');
+    c.drawImage(pic, 0, 0);
 
-  let radius = 22;
-  let canvasSize = 0;
+    const d = c.getImageData(0, 0, m.width, m.height);
 
-  let time = 0;
-  let lastTime = 0;
+    for (let k = 0; k < d.data.length; k += 4) {
+      d.data[k + 3] = d.data[k];
+    }
 
-  let x = 0;
-  let y = 0;
-
-  let vx = 0;
-  let vy = 0;
-
-  let targetX = 0;
-  let targetY = 0;
-
-  let moving = false;
-  let resting = 0;
-
-  let caught = 0;
-  let hidden = false;
-  let away = false;
-
-  let mouseX = -10000;
-  let mouseY = -10000;
-
-  let scareTimer = 0;
-
-  let particles = [];
-
-  const random = (min, max) =>
-    min + Math.random() * (max - min);
-
-  const smooth = (a, b, value) => {
-    const t = Math.max(0, Math.min(1, (value - a) / (b - a)));
-    return t * t * (3 - 2 * t);
+    c.putImageData(d, 0, 0);
+    mask = m;
   };
 
-  // Convert original homepage coordinates to screen coordinates
-  const screenX = value =>
-    (value / PW - view[0]) * PW * scale;
+  pic.src = (window.HOME || {}).person || '';
 
-  const screenY = value =>
-    (value / PH - view[1]) * PH * scale;
+  const LAMP = [.8195 * PW, .44 * PH];
 
-  // --------------------------------------------------
-  // Resize and positioning
-  // --------------------------------------------------
+  let full = null;
 
-  function resize() {
+  // Dust particle canvas.
+  const dust = document.createElement('canvas');
+  const dx2 = dust.getContext('2d');
+
+  let bits = [], dirty = null;
+
+  dust.setAttribute('aria-hidden', 'true');
+  dust.style.cssText =
+    'position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none';
+
+  cv.before(dust);
+
+  let S = 1;
+  let view = [0, 0, 1, 1];
+  let dpr = 1;
+  let R = 16;
+  let side = 0;
+
+  function fit() {
     const c = cover();
 
     view = [
@@ -159,431 +98,827 @@
       c[3] + c[1]
     ];
 
-    scale = innerWidth / (c[0] * PW);
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    S = innerWidth / (c[0] * PW);
+    dpr = Math.min(2, devicePixelRatio || 1);
 
-    radius = innerWidth < 810
-      ? 17
-      : Math.max(20, Math.min(32, innerWidth * 0.016));
+    R = innerWidth < 810
+      ? 14
+      : Math.max(17, Math.min(30, innerWidth * .0148));
 
-    canvasSize = Math.round(radius * 7);
+    // Extra canvas room for both wings.
+    side = Math.round(R * 8);
 
-    canvas.style.width = canvasSize + 'px';
-    canvas.style.height = canvasSize + 'px';
+    cv.style.width = cv.style.height = side + 'px';
+    cv.width = cv.height = Math.round(side * dpr);
 
-    canvas.width = Math.round(canvasSize * dpr);
-    canvas.height = Math.round(canvasSize * dpr);
+    full = null;
+    chart = null;
 
-    dust.width = Math.round(innerWidth * dpr);
-    dust.height = Math.round(innerHeight * dpr);
+    dust.width = innerWidth;
+    dust.height = innerHeight;
 
-    dustCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    particles = [];
+    bits = [];
   }
 
-  // --------------------------------------------------
-  // Choose a new flying destination
-  // --------------------------------------------------
+  function sprinkle(X, Y, n, sp) {
+    for (let k = 0; k < n; k++) {
+      const a = Math.random() * 6.28;
+      const q = Math.random() * sp;
 
-  function chooseDestination() {
-    const padding = radius * 3;
-
-    targetX = random(
-      padding,
-      Math.max(padding + 1, innerWidth - padding)
-    );
-
-    targetY = random(
-      innerHeight * 0.12,
-      innerHeight * 0.86
-    );
-
-    // Avoid choosing a destination too close to the mouse
-    if (
-      Math.hypot(targetX - mouseX, targetY - mouseY) < 230
-    ) {
-      targetX = random(padding, innerWidth - padding);
-      targetY = random(innerHeight * 0.12, innerHeight * 0.86);
-    }
-
-    moving = true;
-  }
-
-  // --------------------------------------------------
-  // Dust particles
-  // --------------------------------------------------
-
-  function sprinkle(px, py, amount, speed) {
-    for (let i = 0; i < amount; i++) {
-      const angle = Math.random() * Math.PI * 2;
-      const velocity = Math.random() * speed;
-
-      particles.push({
-        x: px,
-        y: py,
-        vx: Math.cos(angle) * velocity,
-        vy: Math.sin(angle) * velocity,
-        age: 0,
-        life: random(0.5, 1.3),
-        size: random(0.7, 1.8),
-        color: Math.random()
-      });
+      bits.push([
+        X + Math.cos(a) * R * .5,
+        Y + Math.sin(a) * R * .5,
+        Math.cos(a) * q,
+        Math.sin(a) * q,
+        0,
+        .5 + Math.random() * .8,
+        .5 + Math.random() * 1,
+        Math.random()
+      ]);
     }
   }
 
   function drawDust(dt) {
-    dustCtx.clearRect(0, 0, innerWidth, innerHeight);
-
-    particles = particles.filter(p => p.age < p.life);
-
-    for (const p of particles) {
-      p.age += dt;
-
-      p.vx *= Math.exp(-dt * 2.5);
-      p.vy = p.vy * Math.exp(-dt * 2.5) + 12 * dt;
-
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-
-      const opacity = Math.pow(1 - p.age / p.life, 2);
-
-      dustCtx.globalAlpha = opacity * 0.85;
-
-      dustCtx.fillStyle =
-        p.color < 0.2 ? '#ff7956' :
-        p.color < 0.4 ? '#9cebe0' :
-        '#ffe6ae';
-
-      dustCtx.beginPath();
-      dustCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      dustCtx.fill();
+    if (dirty) {
+      dx2.clearRect(
+        dirty[0],
+        dirty[1],
+        dirty[2] - dirty[0],
+        dirty[3] - dirty[1]
+      );
     }
 
-    dustCtx.globalAlpha = 1;
+    dirty = null;
+    if (!bits.length) return;
+
+    let q = [1e9, 1e9, -1e9, -1e9];
+
+    bits = bits.filter(b => (b[4] += dt) < b[5]);
+
+    for (const b of bits) {
+      const dr = Math.exp(-dt * 2.6);
+
+      b[2] *= dr;
+      b[3] = b[3] * dr + 14 * dt;
+
+      b[0] += b[2] * dt;
+      b[1] += b[3] * dt;
+
+      const l = 1 - b[4] / b[5];
+
+      dx2.globalAlpha = l * l * .85;
+
+      dx2.fillStyle =
+        b[7] < .16 ? '#ff6a4d'
+        : b[7] < .3 ? '#8fe6df'
+        : '#fff1d6';
+
+      dx2.beginPath();
+      dx2.arc(
+        b[0],
+        b[1],
+        b[6] * (.5 + .5 * l),
+        0,
+        7
+      );
+
+      dx2.fill();
+
+      q = [
+        Math.min(q[0], b[0] - 3),
+        Math.min(q[1], b[1] - 3),
+        Math.max(q[2], b[0] + 3),
+        Math.max(q[3], b[1] + 3)
+      ];
+    }
+
+    dx2.globalAlpha = 1;
+    if (q[2] > q[0]) dirty = q;
   }
 
-  // --------------------------------------------------
-  // Draw the Golden Snitch
-  // --------------------------------------------------
+  const rnd = (a, b) => a + Math.random() * (b - a);
 
+  const sm = (a, b, v) => {
+    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
+
+  const toX = v => (v / PW - view[0]) * PW * S;
+  const toY = v => (v / PH - view[1]) * PH * S;
+
+  // Portrait collision detection.
+  let body = null;
+
+  function onHim(X, Y, a = 0, b = 0) {
+    if (!body && mask) {
+      const c = document.createElement('canvas');
+      c.width = 192;
+      c.height = 108;
+
+      const g = c.getContext('2d');
+      g.drawImage(mask, 0, 0, 192, 108);
+
+      body = g.getImageData(0, 0, 192, 108).data;
+    }
+
+    if (!body) return false;
+
+    const i = Math.floor((X / S / PW + view[0] + a) * 192);
+    const j = Math.floor((Y / S / PH + view[1] + b) * 108);
+
+    return (
+      i >= 0 &&
+      i < 192 &&
+      j >= 0 &&
+      j < 108 &&
+      body[(j * 192 + i) * 4 + 3] > 90
+    );
+  }
+
+  // Screen navigation map.
+  let chart = null;
+
+  function map() {
+    if (chart && (chart.ok || !mask)) return chart;
+
+    const Q = Math.max(11, Math.min(18, innerWidth / 60));
+    const w = Math.ceil(innerWidth / Q);
+    const h = Math.ceil(innerHeight / Q);
+
+    const cost = new Float32Array(w * h).fill(1);
+    const near = new Uint8Array(w * h);
+
+    const F = (window.HOME || {}).face || [.55, .28];
+
+    const ring = (r, X, Y) => {
+      if (onHim(X, Y)) return true;
+
+      for (let k = 0; k < 12; k++) {
+        if (onHim(
+          X + Math.cos(k * .5236) * r,
+          Y + Math.sin(k * .5236) * r
+        )) return true;
+      }
+
+      return false;
+    };
+
+    for (let j = 0; j < h; j++) {
+      for (let i = 0; i < w; i++) {
+        const X = (i + .5) * Q;
+        const Y = (j + .5) * Q;
+        const k = j * w + i;
+
+        if (!mask) continue;
+
+        if (ring(R * 1.35, X, Y) || ring(R * .7, X, Y)) {
+          cost[k] =
+            Y / S / PH + view[1] > .855 ? 5 : 40;
+        } else if (ring(R * 2, X, Y)) {
+          near[k] = 1;
+        }
+
+        const fx =
+          (X / S / PW + view[0] - F[0]) *
+          PW / (120 + R / S);
+
+        const fy =
+          (Y / S / PH + view[1] - F[1] + .01) *
+          PH / (165 + R / S);
+
+        if (fx * fx + fy * fy < 1) cost[k] = 0;
+      }
+    }
+
+    return chart = {
+      ok: !!mask,
+      Q, w, h, cost, near,
+
+      at: (X, Y) =>
+        Math.max(0, Math.min(h - 1, Math.floor(Y / Q))) * w +
+        Math.max(0, Math.min(w - 1, Math.floor(X / Q)))
+    };
+  }
+
+  function clear(a, b) {
+    const m = map();
+
+    const n =
+      Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / m.Q * 2) + 1;
+
+    let top = 1;
+
+    for (let k = 0; k <= n; k++) {
+      const c = m.cost[m.at(
+        a[0] + (b[0] - a[0]) * k / n,
+        a[1] + (b[1] - a[1]) * k / n
+      )];
+
+      if (!c) return Infinity;
+      top = Math.max(top, c);
+    }
+
+    return top;
+  }
+
+  function route(A, B) {
+    if (clear(A, B) === 1) return [A, B];
+
+    const m = map();
+    const { w, h, cost } = m;
+
+    const s0 = m.at(A[0], A[1]);
+    const g1 = m.at(B[0], B[1]);
+
+    const dist = new Float32Array(w * h).fill(1e9);
+    const from = new Int32Array(w * h).fill(-1);
+
+    const open = [[0, s0]];
+    dist[s0] = 0;
+
+    const gx = g1 % w;
+    const gy = (g1 / w) | 0;
+
+    while (open.length) {
+      let b = 0;
+
+      for (let k = 1; k < open.length; k++) {
+        if (open[k][0] < open[b][0]) b = k;
+      }
+
+      const c = open[b][1];
+      open[b] = open[open.length - 1];
+      open.pop();
+
+      if (c === g1) break;
+
+      const cx = c % w;
+      const cy = (c / w) | 0;
+
+      for (let y = -1; y < 2; y++) {
+        for (let xx = -1; xx < 2; xx++) {
+          const X = cx + xx;
+          const Y = cy + y;
+
+          if (
+            (!xx && !y) ||
+            X < 0 || Y < 0 || X >= w || Y >= h
+          ) continue;
+
+          const n = Y * w + X;
+          if (!cost[n] && cost[c]) continue;
+
+          const d =
+            dist[c] +
+            Math.hypot(xx, y) *
+            ((cost[n] || 90) + m.near[n] * .6);
+
+          if (d < dist[n] - 1e-4) {
+            dist[n] = d;
+            from[n] = c;
+            open.push([
+              d + Math.hypot(X - gx, Y - gy),
+              n
+            ]);
+          }
+        }
+      }
+    }
+
+    let P = [B];
+    let c = from[g1];
+
+    while (c >= 0 && c !== s0) {
+      P.push([
+        (c % w + .5) * m.Q,
+        (((c / w) | 0) + .5) * m.Q
+      ]);
+
+      c = from[c];
+    }
+
+    P.push(A);
+    P.reverse();
+
+    const out = [P[0]];
+    let i = 0;
+
+    while (i < P.length - 1) {
+      let k = P.length - 1;
+
+      for (; k > i + 1; k--) {
+        let top = 1;
+
+        for (let q = i; q <= k; q++) {
+          top = Math.max(top, m.cost[m.at(P[q][0], P[q][1])] || 1);
+        }
+
+        if (
+          clear(P[i], P[k]) <= top &&
+          (top === 1 || k - i < 5)
+        ) break;
+      }
+
+      out.push(P[k]);
+      i = k;
+    }
+
+    return out;
+  }
+
+  function taken(X, Y) {
+    if (!full) {
+      full = [
+        ...document.querySelectorAll('.words span, .topbar a, .foot')
+      ]
+        .map(e => e.getBoundingClientRect())
+        .filter(r => r.width);
+    }
+
+    const m = R * 2;
+
+    if (full.some(r =>
+      X > r.left - m &&
+      X < r.right + m &&
+      Y > r.top - m * .6 &&
+      Y < r.bottom + m * .6
+    )) return true;
+
+    const m2 = map();
+    const c = m2.at(X, Y);
+
+    return m2.cost[c] !== 1 || !!m2.near[c];
+  }
+
+  // Movement state.
+  let px = 0, py = 0;
+  let vx = 0, vy = 0;
+  let T = 0, last = 0;
+  let away = false;
+  let leg = null;
+  let rest = 0;
+  let seen = [];
+
+  let mx = -1e4, my = -1e4;
+  let scare = 0, quick = 0;
+  let gone = 0, drop = 0;
+
+  function pick(hop) {
+    let best = null;
+    let top = -1;
+
+    for (let k = 0, ok = 0; k < 260 && ok < 26; k++) {
+      const X = rnd(R * 3, innerWidth - R * 3);
+      const Y = rnd(innerHeight * .11, innerHeight * .88);
+
+      if (taken(X, Y)) continue;
+      ok++;
+
+      const x1 = (X / S / PW + view[0]) * PW;
+      const y1 = (Y / S / PH + view[1]) * PH;
+
+      const d = Math.min(
+        1,
+        ...seen.map((q, n) =>
+          Math.hypot(toX(q[0]) - X, toY(q[1]) - Y) /
+          Math.hypot(innerWidth, innerHeight) *
+          (n ? 2 : 1.7) + n * .12
+        )
+      );
+
+      const w =
+        (hop
+          ? .5 - Math.abs(
+              Math.hypot(toX(px) - X, toY(py) - Y) /
+              innerWidth - .16
+            ) * 2
+          : d) +
+        Math.random() * .4 -
+        (Math.hypot(X - mx, Y - my) < 260 ? 1.2 : 0);
+
+      if (w > top) {
+        top = w;
+        best = [x1, y1];
+      }
+    }
+
+    return best || [px, py];
+  }
+
+  function go(to, fast) {
+    let P = route(
+      [toX(px), toY(py)],
+      [toX(to[0]), toY(to[1])]
+    );
+
+    if (P.length === 2) {
+      const [a, b] = P;
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+
+      for (let n = 0; n < 6; n++) {
+        const k = rnd(-.26, .26);
+
+        const q = [
+          a[0] + dx * rnd(.35, .6) - dy * k,
+          a[1] + dy * .5 + dx * k
+        ];
+
+        if (
+          q[1] > R * 2 &&
+          q[1] < innerHeight - R * 2 &&
+          clear(a, q) === 1 &&
+          clear(q, b) === 1
+        ) {
+          P = [a, q, b];
+          break;
+        }
+      }
+    }
+
+    const worst = Q => {
+      let t = 1;
+
+      for (let k = 1; k < Q.length; k++) {
+        t = Math.max(t, clear(Q[k - 1], Q[k]));
+      }
+
+      return t;
+    };
+
+    const limit = worst(P);
+
+    for (let n = 0, c = .25; n < 4 && P.length > 2; n++) {
+      const o = [P[0]];
+
+      for (let k = 0; k < P.length - 1; k++) {
+        const a = P[k];
+        const b = P[k + 1];
+
+        if (k) {
+          o.push([
+            a[0] + (b[0] - a[0]) * c,
+            a[1] + (b[1] - a[1]) * c
+          ]);
+        }
+
+        if (k < P.length - 2) {
+          o.push([
+            b[0] + (a[0] - b[0]) * c,
+            b[1] + (a[1] - b[1]) * c
+          ]);
+        }
+      }
+
+      o.push(P[P.length - 1]);
+
+      if (worst(o) <= limit) {
+        P = o;
+      } else if (c > .06) {
+        c *= .5;
+        n--;
+      } else {
+        break;
+      }
+    }
+
+    const L = [0];
+
+    for (let k = 1; k < P.length; k++) {
+      L.push(
+        L[k - 1] +
+        Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1])
+      );
+    }
+
+    const d = L[L.length - 1] / S || 1;
+
+    leg = {
+      p: P.map(q => [
+        (q[0] / S / PW + view[0]) * PW,
+        (q[1] / S / PH + view[1]) * PH
+      ]),
+      l: L,
+      k: 0,
+      t: 0,
+      d: Math.max(
+        fast ? .34 : .55,
+        d / (fast ? 1100 : rnd(560, 820)) * (S > .5 ? 1 : 1.1)
+      )
+    };
+
+    seen.unshift(to);
+    seen.length = Math.min(4, seen.length);
+  }
+
+  function place() {
+    fit();
+    leg = null;
+    rest = .2;
+
+    const a = pick();
+    px = a[0];
+    py = a[1];
+
+    vx = vy = 0;
+    seen = [a];
+  }
+
+  // Draw the Snitch with separate wings and body.
   function render() {
-    const centre = canvasSize / 2;
+    const c = side / 2;
 
-    const speed = Math.hypot(vx, vy);
+    const slow =
+      1 - sm(20, 260, Math.hypot(vx, vy));
 
-    // Gentle hovering when it pauses
-    const hover = 1 - smooth(20, 260, speed);
+    const sx =
+      toX(px) +
+      (
+        Math.sin(T * 7.3) * .1 +
+        Math.sin(T * 2.1) * .16
+      ) * R * slow;
 
-    const drawX =
-      screenX(x) +
-      Math.sin(time * 7.3) * radius * 0.12 * hover;
+    const sy =
+      toY(py) +
+      (
+        Math.sin(T * 5.9 + 1) * .1 +
+        Math.sin(T * 2.7) * .26
+      ) * R * slow;
 
-    const drawY =
-      screenY(y) +
-      Math.sin(time * 5.9) * radius * 0.22 * hover;
+    const sp = Math.hypot(vx, vy);
+    const a = Math.atan2(vy, vx);
+    const st = Math.min(.12, sp / 9000);
 
-    const angle = Math.atan2(vy, vx);
-    const stretch = Math.min(0.12, speed / 9000);
+    const warm =
+      1 - sm(
+        60,
+        430,
+        Math.hypot(px - LAMP[0], py - LAMP[1])
+      );
 
-    canvas.style.transform =
-      `translate3d(${drawX - centre}px, ${drawY - centre}px, 0)`;
+    cv.style.transform =
+      `translate3d(${(sx - c).toFixed(1)}px,${(sy - c).toFixed(1)}px,0)`;
 
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, cv.width, cv.height);
 
-    ctx.setTransform(
-      dpr, 0, 0, dpr,
-      centre * dpr,
-      centre * dpr
-    );
+    x.setTransform(dpr, 0, 0, dpr, c * dpr, c * dpr);
 
-    // Soft golden glow
-    const glow = ctx.createRadialGradient(
-      0, 0,
-      radius * 0.6,
-      0, 0,
-      radius * 2.8
-    );
+    if (warm > .01) {
+      const g = x.createRadialGradient(0, 0, R * .8, 0, 0, R * 2.6);
 
-    glow.addColorStop(0, 'rgba(255, 190, 90, 0.38)');
-    glow.addColorStop(1, 'rgba(255, 170, 60, 0)');
+      g.addColorStop(0, `rgba(255,190,96,${(.42 * warm).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,176,80,0)');
 
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 2.8, 0, Math.PI * 2);
-    ctx.fill();
+      x.fillStyle = g;
+      x.beginPath();
+      x.arc(0, 0, R * 2.6, 0, 7);
+      x.fill();
+    }
 
-    // Tilt slightly in the direction of flight
-    ctx.rotate(angle);
-    ctx.scale(1 + stretch, 1 - stretch);
+    x.rotate(a);
+    x.scale(1 + st, 1 - st);
 
-    const size = radius * 5.2;
-    const wingWidth = size * 0.9;
-    const wingHeight = size * 0.72;
+    const wingFlap = Math.sin(T * 17) * 0.48;
+    const wingWidth = R * 2.45;
+    const wingHeight = R * 1.45;
+    const bodyWidth = R * 2.25;
+    const bodyHeight = R * 2.05;
 
-    // Wing flapping
-    const flap = Math.sin(time * 13) * 0.55;
+    // Left wing: pivot at the left shoulder.
+    if (snitchLeftWing.complete && snitchLeftWing.naturalWidth) {
+      x.save();
+      x.translate(-R * .72, -R * .12);
+      x.rotate(-wingFlap - .12);
 
-    // Left wing
-    ctx.save();
+      x.drawImage(
+        snitchLeftWing,
+        -wingWidth * .88,
+        -wingHeight * .5,
+        wingWidth,
+        wingHeight
+      );
 
-    ctx.translate(-size * 0.25, -size * 0.06);
-    ctx.rotate(-flap - 0.1);
+      x.restore();
+    }
 
-    ctx.drawImage(
-      leftWing,
-      -wingWidth * 0.9,
-      -wingHeight / 2,
-      wingWidth,
-      wingHeight
-    );
+    // Right wing: pivot at the right shoulder.
+    if (snitchRightWing.complete && snitchRightWing.naturalWidth) {
+      x.save();
+      x.translate(R * .72, -R * .12);
+      x.rotate(wingFlap + .12);
 
-    ctx.restore();
+      x.drawImage(
+        snitchRightWing,
+        -wingWidth * .12,
+        -wingHeight * .5,
+        wingWidth,
+        wingHeight
+      );
 
-    // Right wing
-    ctx.save();
+      x.restore();
+    }
 
-    ctx.translate(size * 0.25, -size * 0.06);
-    ctx.rotate(flap + 0.1);
+    // Body drawn last so the wing joints sit behind it.
+    if (snitchBody.complete && snitchBody.naturalWidth) {
+      x.drawImage(
+        snitchBody,
+        -bodyWidth / 2,
+        -bodyHeight / 2,
+        bodyWidth,
+        bodyHeight
+      );
+    }
 
-    ctx.drawImage(
-      rightWing,
-      -wingWidth * 0.1,
-      -wingHeight / 2,
-      wingWidth,
-      wingHeight
-    );
-
-    ctx.restore();
-
-    // Body drawn last so it sits above the wings
-    ctx.drawImage(
-      body,
-      -size / 2,
-      -size / 2,
-      size,
-      size
-    );
+    x.setTransform(1, 0, 0, 1, 0, 0);
   }
 
-  // --------------------------------------------------
-  // Main animation
-  // --------------------------------------------------
+  // Main animation loop.
+  function step(now) {
+    requestAnimationFrame(step);
 
-  function animate(now) {
-    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : .016);
+    last = now;
 
-    const dt = Math.min(
-      0.05,
-      lastTime ? (now - lastTime) / 1000 : 0.016
-    );
+    if (away) return;
 
-    lastTime = now;
+    T += dt;
 
-    if (away || hidden) return;
+    const ox = px;
+    const oy = py;
 
-    time += dt;
-
-    // Return after being caught
-    if (caught > 0) {
-      caught -= dt;
+    if (gone > 0) {
       drawDust(dt);
 
-      if (caught <= 0) {
-        x = view[0] * PW - radius * 3 / scale;
-        y = random(0.14, 0.24) * PH;
+      if ((gone -= dt) <= 0) {
+        px = view[0] * PW - R * 3 / S;
+        py = rnd(.14, .24) * PH;
 
-        vx = 0;
-        vy = 0;
+        vx = vy = 0;
+        seen = [];
+        leg = null;
+        rest = 0;
 
-        moving = false;
-        resting = 0;
-
-        canvas.style.opacity = 1;
+        cv.style.transition = 'none';
+        cv.style.opacity = 1;
       }
 
       return;
     }
 
-    const sx = screenX(x);
-    const sy = screenY(y);
+    const mdx = toX(px) - mx;
+    const mdy = toY(py) - my;
+    const md = Math.hypot(mdx, mdy);
 
-    // Dodge the mouse
-    const mouseDistance = Math.hypot(
-      sx - mouseX,
-      sy - mouseY
-    );
+    scare = Math.max(0, scare - dt);
 
-    scareTimer = Math.max(0, scareTimer - dt);
+    if (md < R * 4.2 && scare <= 0) {
+      scare = .42;
+      leg = null;
 
-    if (mouseDistance < radius * 4.5 && scareTimer <= 0) {
-      scareTimer = 0.5;
-      chooseDestination();
-      resting = 0;
+      go(pick(Math.random() < .6), true);
+      quick = Math.random() < .4 ? 1 : 0;
     }
 
-    const oldX = x;
-    const oldY = y;
+    if (leg) {
+      leg.t = Math.min(1, leg.t + dt / leg.d);
 
-    if (moving) {
-      const targetPhotoX =
-        (targetX / scale / PW + view[0]) * PW;
+      const t = leg.t;
 
-      const targetPhotoY =
-        (targetY / scale / PH + view[1]) * PH;
+      const e =
+        1 - Math.pow(
+          1 - Math.min(1, t * (.35 + .65 * Math.min(1, t * 5))),
+          2.6
+        );
 
-      const dx = targetPhotoX - x;
-      const dy = targetPhotoY - y;
+      const P = leg.p;
+      const L = leg.l;
+      const at = e * L[L.length - 1];
 
-      const distance = Math.hypot(dx, dy);
-
-      const speed = 650 + Math.min(450, distance * 0.35);
-
-      if (distance < speed * dt + 4) {
-        x = targetPhotoX;
-        y = targetPhotoY;
-
-        moving = false;
-        resting = random(0.8, 2.2);
-      } else {
-        const amount = Math.min(1, speed * dt / distance);
-
-        x += dx * amount;
-        y += dy * amount;
+      while (leg.k < L.length - 2 && L[leg.k + 1] < at) {
+        leg.k++;
       }
-    } else {
-      resting -= dt;
 
-      if (resting <= 0) {
-        chooseDestination();
+      const k = leg.k;
+      const u = Math.min(1, (at - L[k]) / (L[k + 1] - L[k] || 1));
+
+      px = P[k][0] + (P[k + 1][0] - P[k][0]) * u;
+      py = P[k][1] + (P[k + 1][1] - P[k][1]) * u;
+
+      if (t === 1) {
+        leg = null;
+
+        if (quick > 0) {
+          quick--;
+          rest = .08;
+        } else {
+          rest = rnd(.8, 2.4);
+        }
       }
+    } else if ((rest -= dt) <= 0) {
+      if (!quick && Math.random() < .35) {
+        quick = 1 + (Math.random() < .4);
+      }
+
+      go(pick(quick > 0), quick > 0);
     }
 
-    vx = (x - oldX) / Math.max(dt, 0.001);
-    vy = (y - oldY) / Math.max(dt, 0.001);
+    vx = (px - ox) / dt;
+    vy = (py - oy) / dt;
 
-    // Leave a trail while flying
-    const speed = Math.hypot(vx, vy);
+    const sp = Math.hypot(vx, vy);
+    drop += sp * S * dt;
 
-    if (speed > 30 && Math.random() < 0.75) {
-      sprinkle(screenX(x), screenY(y), 1, 28);
+    while (drop > 13) {
+      drop -= 13;
+      sprinkle(toX(px), toY(py), 1, 34);
     }
 
     drawDust(dt);
     render();
   }
 
-  // --------------------------------------------------
-  // Mouse interaction
-  // --------------------------------------------------
-
-  window.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse') {
-      mouseX = event.clientX;
-      mouseY = event.clientY;
+  // Mouse movement.
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+      mx = e.clientX;
+      my = e.clientY;
     }
   }, { passive: true });
 
   document.documentElement.addEventListener('pointerleave', () => {
-    mouseX = -10000;
-    mouseY = -10000;
+    mx = my = -1e4;
   });
 
-  // --------------------------------------------------
-  // Click to catch the Snitch
-  // --------------------------------------------------
-
-  window.addEventListener('pointerdown', event => {
+  // Click to catch the Snitch.
+  addEventListener('pointerdown', e => {
     if (
-      reduceMotion ||
+      reduce ||
       away ||
-      caught > 0 ||
-      hidden
+      gone > 0 ||
+      Math.hypot(e.clientX - toX(px), e.clientY - toY(py)) >
+      R * (e.pointerType === 'mouse' ? 1.7 : 2.4)
     ) return;
 
-    const distance = Math.hypot(
-      event.clientX - screenX(x),
-      event.clientY - screenY(y)
-    );
+    sprinkle(toX(px), toY(py), 70, 330);
 
-    if (distance > radius * (
-      event.pointerType === 'mouse' ? 2 : 2.6
-    )) return;
+    cv.style.transition = 'opacity .12s ease';
+    cv.style.opacity = 0;
 
-    sprinkle(
-      screenX(x),
-      screenY(y),
-      65,
-      300
-    );
-
-    canvas.style.opacity = 0;
-    caught = 2.5;
+    gone = 3;
   }, { passive: true });
 
-  // --------------------------------------------------
-  // Hide during homepage transitions
-  // --------------------------------------------------
+  // Resize handling.
+  let rt;
 
-  const oldZoom = window.__homeZoom;
-
-  if (oldZoom) {
-    window.__homeZoom = (zoom, content) => {
-      oldZoom(zoom, content);
-
-      away = zoom !== 1;
-
-      canvas.style.opacity = away ? 0 : 1;
-      dust.style.opacity = away ? 0 : 1;
-    };
-  }
-
-  // --------------------------------------------------
-  // Start
-  // --------------------------------------------------
-
-  async function start() {
-    try {
-      await imagesReady;
-    } catch (error) {
-      console.error('Golden Snitch images could not be loaded:', error);
-      return;
-    }
-
-    const waitForHome = () => {
-      if (
-        !document.body ||
-        document.body.classList.contains('intro') ||
-        !cover()[0]
-      ) {
-        setTimeout(waitForHome, 300);
-        return;
-      }
-
-      resize();
-
-      x = view[0] * PW - radius * 3 / scale;
-      y = random(0.14, 0.24) * PH;
-
-      chooseDestination();
-
-      render();
-
-      canvas.style.opacity = 1;
-
-      if (!reduceMotion) {
-        requestAnimationFrame(animate);
-      }
-    };
-
-    waitForHome();
-  }
-
-  window.addEventListener('resize', () => {
-    resize();
+  addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(place, 180);
   });
 
-  start();
+  // Hide when navigating away from Home.
+  const z0 = window.__homeZoom;
 
+  if (z0) {
+    window.__homeZoom = (z, c) => {
+      z0(z, c);
+      away = z !== 1;
+
+      cv.style.transition =
+        away ? 'opacity .15s ease' : 'opacity .8s ease';
+
+      cv.style.opacity = dust.style.opacity = away ? 0 : 1;
+    };
+  }
+
+  // Start after the page and all three Snitch images are ready.
+  const start = () => {
+    place();
+
+    if (!reduce) {
+      px = view[0] * PW - R * 3 / S;
+      py = rnd(.14, .24) * PH;
+      rest = 0;
+    }
+
+    render();
+    cv.style.opacity = 1;
+
+    if (!reduce) requestAnimationFrame(step);
+  };
+
+  const wait = () => {
+    if (
+      document.body.classList.contains('intro') ||
+      !cover()[0] ||
+      snitchParts.some(part => !part.complete || !part.naturalWidth) ||
+      ((window.HOME || {}).person && !mask)
+    ) {
+      setTimeout(wait, 300);
+    } else {
+      setTimeout(start, 900);
+    }
+  };
+
+  wait();
 })();
