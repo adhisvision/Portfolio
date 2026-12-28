@@ -1,7 +1,7 @@
-
 /*
   Golden Snitch flying animation for the Home page.
-  Keeps the original roaming, mouse avoidance, portrait avoidance,
+  Replaces the original glass marble with a custom image.
+  Keeps the existing roaming, mouse avoidance, portrait avoidance,
   dust effect and click-to-catch behaviour.
 */
 
@@ -12,6 +12,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PW = 1920, PH = 1080;
 
+  // Create the animated canvas
   const cv = document.createElement('canvas');
   cv.id = 'ball';
   cv.setAttribute('aria-hidden', 'true');
@@ -22,17 +23,19 @@
 
   const x = cv.getContext('2d');
 
-  // Golden Snitch images
-  const snitchBody = new Image();
-  const snitchLeftWing = new Image();
-  const snitchRightWing = new Image();
+  // Load the three Golden Snitch parts
+  const leftWing = new Image();
+  leftWing.src = './snitch-left-wing.png';
 
-  snitchBody.src = '/Portfolio/p/snitch-body.png';
-  snitchLeftWing.src = '/Portfolio/p/snitch-left-wing.png';
-  snitchRightWing.src = '/Portfolio/p/snitch-right-wing.png';
+  const rightWing = new Image();
+  rightWing.src = './snitch-right-wing.png';
+
+  const snitchBody = new Image();
+  snitchBody.src = './snitch-body.png';
 
   let mask = null;
 
+  // Load the portrait mask used to avoid flying through the person
   const pic = new Image();
 
   pic.onload = () => {
@@ -59,6 +62,7 @@
 
   let full = null;
 
+  // Dust particle canvas
   const dust = document.createElement('canvas');
   const dx2 = dust.getContext('2d');
 
@@ -107,6 +111,7 @@
     bits = [];
   }
 
+  // Dust particles
   function sprinkle(X, Y, n, sp) {
     for (let k = 0; k < n; k++) {
       const a = Math.random() * 6.28;
@@ -185,6 +190,7 @@
     if (q[2] > q[0]) dirty = q;
   }
 
+  // Movement helpers
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   const sm = (a, b, v) => {
@@ -199,6 +205,7 @@
   const toX = v => (v / PW - view[0]) * PW * S;
   const toY = v => (v / PH - view[1]) * PH * S;
 
+  // Portrait collision detection
   let body = null;
 
   function onHim(X, Y, a = 0, b = 0) {
@@ -235,6 +242,7 @@
     );
   }
 
+  // Screen navigation map
   let chart = null;
 
   function map() {
@@ -493,6 +501,7 @@
     return m2.cost[c] !== 1 || !!m2.near[c];
   }
 
+  // Movement state
   let px = 0, py = 0;
   let vx = 0, vy = 0;
   let T = 0, last = 0;
@@ -684,6 +693,7 @@
     seen = [a];
   }
 
+  // Render the Golden Snitch
   function render() {
     const c = side / 2;
 
@@ -733,7 +743,7 @@
       c * dpr
     );
 
-    // Original soft golden glow
+    // Soft golden glow
     if (warm > .01) {
       const g = x.createRadialGradient(
         0, 0,
@@ -758,60 +768,71 @@
       x.fill();
     }
 
+    // Rotate and stretch slightly according to flight direction
     x.rotate(a);
     x.scale(1 + st, 1 - st);
     x.rotate(-a);
 
-    // Snitch body and independently animated wings
-    if (snitchBody.complete && snitchBody.naturalWidth > 0) {
-      const bodySize = R * 2.35;
-      const wingW = R * 2.25;
-      const wingH = R * 1.18;
+    // Movie-inspired Golden Snitch wing animation
+    if (
+      leftWing.complete && leftWing.naturalWidth > 0 &&
+      rightWing.complete && rightWing.naturalWidth > 0 &&
+      snitchBody.complete && snitchBody.naturalWidth > 0
+    ) {
+      const size = R * 5.4;
+      const scale = size / 1024;
 
-      const flap = Math.sin(T * 15.5) * 0.48;
+      // Fast, delicate, slightly irregular wing flutter
+      const leftFlap =
+        Math.sin(T * 43) * 0.34 +
+        Math.sin(T * 67 + 0.5) * 0.09;
+
+      const rightFlap =
+        Math.sin(T * 46 + 0.8) * 0.34 +
+        Math.sin(T * 71 + 1.4) * 0.08;
+
+      // Subtle wing flex
+      const leftFlex =
+        1 + Math.sin(T * 43 + 0.5) * 0.055;
+
+      const rightFlex =
+        1 + Math.sin(T * 46 + 1.1) * 0.055;
+
+      // Gentle body movement
+      const bodyBob = Math.sin(T * 9) * 2.2;
 
       x.save();
+      x.scale(scale, scale);
+      x.translate(-512, -512);
 
-      if (snitchLeftWing.complete && snitchLeftWing.naturalWidth > 0) {
-        x.save();
-        x.translate(-bodySize * 0.34, -bodySize * 0.04);
-        x.rotate(-flap - 0.06);
-        x.drawImage(
-          snitchLeftWing,
-          -wingW * 0.88,
-          -wingH * 0.52,
-          wingW,
-          wingH
-        );
-        x.restore();
-      }
+      // Left wing
+      x.save();
+      x.translate(260, 650);
+      x.rotate(leftFlap);
+      x.scale(leftFlex, 1);
+      x.drawImage(leftWing, -110, -555);
+      x.restore();
 
-      if (snitchRightWing.complete && snitchRightWing.naturalWidth > 0) {
-        x.save();
-        x.translate(bodySize * 0.34, -bodySize * 0.04);
-        x.rotate(flap + 0.06);
-        x.drawImage(
-          snitchRightWing,
-          -wingW * 0.12,
-          -wingH * 0.52,
-          wingW,
-          wingH
-        );
-        x.restore();
-      }
+      // Right wing
+      x.save();
+      x.translate(400, 690);
+      x.rotate(-rightFlap);
+      x.scale(rightFlex, 1);
+      x.drawImage(rightWing, -25, -585);
+      x.restore();
 
+      // Golden body
       x.drawImage(
         snitchBody,
-        -bodySize / 2,
-        -bodySize / 2,
-        bodySize,
-        bodySize
+        180,
+        630 + bodyBob
       );
 
       x.restore();
     }
   }
 
+  // Main animation loop
   function step(now) {
     requestAnimationFrame(step);
 
@@ -829,6 +850,7 @@
     const ox = px;
     const oy = py;
 
+    // Respawn after being caught
     if (gone > 0) {
       drawDust(dt);
 
@@ -848,6 +870,7 @@
       return;
     }
 
+    // Move away from the mouse
     const mdx = toX(px) - mx;
     const mdy = toY(py) - my;
     const md = Math.hypot(mdx, mdy);
@@ -936,6 +959,7 @@
     render();
   }
 
+  // Mouse movement
   addEventListener(
     'pointermove',
     e => {
@@ -954,6 +978,7 @@
     }
   );
 
+  // Click to catch the Snitch
   addEventListener(
     'pointerdown',
     e => {
@@ -983,6 +1008,7 @@
     { passive: true }
   );
 
+  // Resize handling
   let rt;
 
   addEventListener('resize', () => {
@@ -990,6 +1016,7 @@
     rt = setTimeout(place, 180);
   });
 
+  // Hide when navigating away from Home
   const z0 = window.__homeZoom;
 
   if (z0) {
@@ -1009,6 +1036,7 @@
     };
   }
 
+  // Start animation after image and page are ready
   const start = () => {
     place();
 
@@ -1030,12 +1058,12 @@
     if (
       document.body.classList.contains('intro') ||
       !cover()[0] ||
+      !leftWing.complete ||
+      !leftWing.naturalWidth ||
+      !rightWing.complete ||
+      !rightWing.naturalWidth ||
       !snitchBody.complete ||
       !snitchBody.naturalWidth ||
-      !snitchLeftWing.complete ||
-      !snitchLeftWing.naturalWidth ||
-      !snitchRightWing.complete ||
-      !snitchRightWing.naturalWidth ||
       ((window.HOME || {}).person && !mask)
     ) {
       setTimeout(wait, 300);
@@ -1045,4 +1073,5 @@
   };
 
   wait();
+
 })();
