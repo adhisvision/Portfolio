@@ -1313,6 +1313,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
   scene.add(light);
 
   let snitch = null;
+  let leftWingPivot = null;
+  let rightWingPivot = null;
   let time = 0;
 
   const loader = new GLTFLoader();
@@ -1322,9 +1324,30 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     (gltf) => {
       snitch = gltf.scene;
-
-      snitch.scale.setScalar(1.5);
+      snitch.scale.setScalar(2.0);
       scene.add(snitch);
+
+      // The GLB has separate wing meshes but no animation clips.
+      // Give each wing its own hinge so the wings can flap independently.
+      const leftWing = snitch.getObjectByName('polySurface1254_wing_1_0');
+      const rightWing = snitch.getObjectByName('polySurface1254_wing_2_0');
+
+      function makeWingPivot(wing, x, y, z) {
+        if (!wing || !wing.parent) return null;
+        const parent = wing.parent;
+        const pivot = new THREE.Group();
+        pivot.position.set(x, y, z);
+        parent.add(pivot);
+        parent.remove(wing);
+        wing.position.x -= x;
+        wing.position.y -= y;
+        wing.position.z -= z;
+        pivot.add(wing);
+        return pivot;
+      }
+
+      leftWingPivot = makeWingPivot(leftWing, -1.6, 3.9, -2.8);
+      rightWingPivot = makeWingPivot(rightWing, 2.2, 3.9, -2.8);
     },
 
     undefined,
@@ -1336,16 +1359,20 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
   function animate() {
     requestAnimationFrame(animate);
-
     time += 0.016;
 
     if (snitch) {
-      snitch.position.x = Math.sin(time * 0.65) * 2.5;
-      snitch.position.y = Math.sin(time * 1.4) * 0.65;
+      // Smooth forward flight with a gentle hovering path.
+      snitch.position.x = Math.sin(time * 0.55) * 1.8;
+      snitch.position.y = Math.sin(time * 1.25) * 0.38;
+      snitch.rotation.y = Math.sin(time * 0.7) * 0.12;
+      snitch.rotation.z = Math.sin(time * 0.9) * 0.08;
+      snitch.rotation.x = Math.sin(time * 0.6) * 0.06;
 
-      snitch.rotation.y += 0.012;
-      snitch.rotation.z = Math.sin(time * 1.5) * 0.18;
-      snitch.rotation.x = Math.sin(time * 0.8) * 0.12;
+      // Fast, alternating wing beats.
+      const flap = Math.sin(time * 15) * 0.62;
+      if (leftWingPivot) leftWingPivot.rotation.z = flap;
+      if (rightWingPivot) rightWingPivot.rotation.z = -flap;
     }
 
     renderer.render(scene, camera);
