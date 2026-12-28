@@ -506,38 +506,37 @@
   let vx = 0, vy = 0;
   let T = 0, last = 0;
   let away = false;
-  let leg = null;
+  let gone = 0;
   let rest = 0;
+  let quick = 0;
+  let scare = 0;
+  let drop = 0;
+  let mx = -1e4, my = -1e4;
+  let leg = null;
   let seen = [];
 
-  let mx = -1e4, my = -1e4;
-  let scare = 0, quick = 0;
-  let gone = 0, drop = 0;
-
-  function pick(hop) {
+  function pick(hop = false) {
     let best = null;
-    let top = -1;
+    let top = -Infinity;
 
-    for (let k = 0, ok = 0; k < 260 && ok < 26; k++) {
+    for (let n = 0; n < 100; n++) {
       const X = rnd(R * 3, innerWidth - R * 3);
-      const Y = rnd(innerHeight * .11, innerHeight * .88);
+      const Y = rnd(R * 3, innerHeight - R * 3);
 
       if (taken(X, Y)) continue;
-
-      ok++;
 
       const x1 = (X / S / PW + view[0]) * PW;
       const y1 = (Y / S / PH + view[1]) * PH;
 
+      if (
+        seen.some(p =>
+          Math.hypot(p[0] - x1, p[1] - y1) < 150
+        )
+      ) continue;
+
       const d = Math.min(
         1,
-        ...seen.map((q, n) =>
-          Math.hypot(
-            toX(q[0]) - X,
-            toY(q[1]) - Y
-          ) / Math.hypot(innerWidth, innerHeight) *
-          (n ? 2 : 1.7) + n * .12
-        )
+        Math.hypot(X - mx, Y - my) / 300
       );
 
       const w =
@@ -773,7 +772,7 @@
     x.scale(1 + st, 1 - st);
     x.rotate(-a);
 
-    // Movie-inspired Golden Snitch wing animation
+    // More natural Golden Snitch wing animation
     if (
       leftWing.complete && leftWing.naturalWidth > 0 &&
       rightWing.complete && rightWing.naturalWidth > 0 &&
@@ -782,24 +781,21 @@
       const size = R * 5.4;
       const scale = size / 1024;
 
-      // Fast, delicate, slightly irregular wing flutter
+      // Fast, slightly irregular wing beats
       const leftFlap =
-        Math.sin(T * 43) * 0.34 +
-        Math.sin(T * 67 + 0.5) * 0.09;
+        Math.sin(T * 48) * 0.42 +
+        Math.sin(T * 100.8) * 0.10 +
+        Math.sin(T * 163.2) * 0.045;
 
       const rightFlap =
-        Math.sin(T * 46 + 0.8) * 0.34 +
-        Math.sin(T * 71 + 1.4) * 0.08;
+        Math.sin(T * 51 + 0.7) * 0.42 +
+        Math.sin(T * 107.1 + 0.7) * 0.10 +
+        Math.sin(T * 173.4 + 1.1) * 0.045;
 
-      // Subtle wing flex
-      const leftFlex =
-        1 + Math.sin(T * 43 + 0.5) * 0.055;
-
-      const rightFlex =
-        1 + Math.sin(T * 46 + 1.1) * 0.055;
-
-      // Gentle body movement
-      const bodyBob = Math.sin(T * 9) * 2.2;
+      // Subtle flex to make the wings feel less rigid
+      const leftFlex = 1 + Math.sin(T * 48 + 0.4) * 0.09;
+      const rightFlex = 1 + Math.sin(T * 51 + 1.1) * 0.09;
+      const bodyBob = Math.sin(T * 10) * 2.5;
 
       x.save();
       x.scale(scale, scale);
@@ -810,24 +806,21 @@
       x.translate(260, 650);
       x.rotate(leftFlap);
       x.scale(leftFlex, 1);
+      x.translate(0, Math.sin(T * 48) * 5);
       x.drawImage(leftWing, -110, -555);
       x.restore();
 
-      // Right wing
+      // Right wing: a slightly different rhythm
       x.save();
       x.translate(400, 690);
       x.rotate(-rightFlap);
       x.scale(rightFlex, 1);
+      x.translate(0, Math.sin(T * 51 + 0.7) * 5);
       x.drawImage(rightWing, -25, -585);
       x.restore();
 
       // Golden body
-      x.drawImage(
-        snitchBody,
-        180,
-        630 + bodyBob
-      );
-
+      x.drawImage(snitchBody, 180, 630 + bodyBob);
       x.restore();
     }
   }
