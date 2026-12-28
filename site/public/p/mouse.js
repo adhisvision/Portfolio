@@ -13,9 +13,9 @@
 .cur.is-visible { opacity: 1; } .cur.is-visible.is-text { opacity: 0; }
 .cur i { position: absolute; left: 0; top: 0; border-radius: 50%; transition: transform .3s cubic-bezier(.22, 1, .36, 1), opacity .3s ease; }
 .cur .ball { position: absolute; transition: transform .3s cubic-bezier(.22, 1, .36, 1); }
-.cur .halo { width: 64px; height: 64px; margin: -32px; opacity: 0; transform: scale(.6); background: radial-gradient(closest-side, rgba(255, 176, 72, .62), rgba(255, 150, 50, .2) 50%, rgba(255, 150, 50, 0)); }
-.cur .shadow { width: 23px; height: 23px; margin: -9.5px 0 0 -10.5px; background: radial-gradient(closest-side, rgba(24, 12, 5, .5) 45%, rgba(24, 12, 5, 0)); }
-.cur.is-hot .halo { transform: none; opacity: 1; } .cur.is-hot .ball { transform: scale(1.7); } .cur.is-hot .shadow { transform: scale(1.7); }`;
+.cur .halo { width: 48px; height: 48px; margin: -24px; opacity: 0; transform: scale(.6); background: radial-gradient(closest-side, rgba(255, 176, 72, .62), rgba(255, 150, 50, .2) 50%, rgba(255, 150, 50, 0)); }
+.cur .shadow { width: 15px; height: 15px; margin: -6px 0 0 -6.8px; background: radial-gradient(closest-side, rgba(24, 12, 5, .5) 45%, rgba(24, 12, 5, 0)); }
+.cur.is-hot .halo { transform: none; opacity: 1; } .cur.is-hot .ball { transform: scale(1.9); } .cur.is-hot .shadow { transform: scale(1.9); }`;
   document.head.appendChild(css);
   const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
   cur.innerHTML = '<i class="halo"></i><i class="shadow"></i><canvas class="ball"></canvas>';
@@ -24,7 +24,7 @@
   document.documentElement.classList.add('has-cur');
 
   /* ---- the glass ball ---- */
-  const ballCv = cur.lastChild, bx = ballCv.getContext('2d'), R = 8.5, q0 = 1.7 * Math.max(1.5, Math.min(2, devicePixelRatio || 1)), r = R * q0, N = Math.ceil(r) * 2 + 2, shot = bx.createImageData(N, N), sph = [];
+  const ballCv = cur.lastChild, bx = ballCv.getContext('2d'), R = 5.5, q0 = 2 * Math.max(1, Math.min(2, devicePixelRatio || 1)), r = R * q0, N = Math.ceil(r) * 2 + 2, shot = bx.createImageData(N, N), sph = [];
   ballCv.width = ballCv.height = N; ballCv.style.width = ballCv.style.height = N / q0 + 'px'; ballCv.style.left = ballCv.style.top = -N / q0 / 2 + 'px';
   {
     const c0 = N / 2;                 // every point of the glass that faces us, with its light worked out once
@@ -48,15 +48,15 @@
       const z = p[3], len = 2 * z, kx = -p[1] * .36, ky = -p[2] * .36;
       for (let n = 0; n < 7 && o < .97; n++) {
         const t = (n + .5) / 7 * len, X = p[1] + kx * t, Y = p[2] + ky * t, Z = z - t;
-        const u = X * m[0] + Y * m[3] + Z * m[6], v = X * m[1] + Y * m[4] + Z * m[7], w = X * m[2] + Y * m[5] + Z * m[8], h = Math.sqrt(u * u + w * w), R1 = .56 * (1 - v * v * 1.35);
+        const u = X * m[0] + Y * m[3] + Z * m[6], v = X * m[1] + Y * m[4] + Z * m[7], w = X * m[2] + Y * m[5] + Z * m[8], h = Math.sqrt(u * u + w * w), R1 = .8 * (1 - v * v * .95);
         if (h > R1 || R1 < 0) continue;
         const tw = 2.1 * v, cs = Math.cos(tw), sn = Math.sin(tw), e = u * cs + w * sn, f = -u * sn + w * cs;   // a flat ribbon, twisted along its length: e across it, f off its face
-        const th = .15, a = Math.min(1, Math.max(0, (th - Math.abs(f)) * 9)) * Math.min(1, (R1 - h) * 9) * .8 * (1 - o); if (a <= 0) continue;
+        const th = .3, a = Math.min(1, Math.max(0, (th - Math.abs(f)) * 9)) * Math.min(1, (R1 - h) * 9) * .8 * (1 - o); if (a <= 0) continue;
         const s1 = Math.max(0, Math.min(1, (e / R1 + .12) * 5)), s2 = Math.max(0, Math.min(1, (Math.abs(e / R1) - .62) * 9)), li = 1.06 - n * .07 + f * .5;   // all in reds: deep red running into coral, with a dark crimson edge
         r += (214 + 41 * s1 - 74 * s2) * li * a; g += (22 + 96 * s1 * (1 - s2) - 8 * s2) * li * a; b += (24 + 74 * s1 * (1 - s2) + 6 * s2) * li * a;
         o += a;
       }
-      const fr = p[4], hi = p[5] * 255, po = p[6], q = (1 - o) * (.1 + .62 * fr), dk = (1 - o) * .62 * Math.pow(p[1] * p[1] + p[2] * p[2], 3) * (1 - fr), k = p[0], al = Math.min(1, o + q + dk + p[5] + po * .55);
+      const fr = p[4], hi = p[5] * 255, po = p[6], q = (1 - o) * (.1 + .62 * fr), dk = (1 - o) * .4 * Math.pow(p[1] * p[1] + p[2] * p[2], 3) * (1 - fr), k = p[0], al = Math.min(1, o + q + dk + p[5] + po * .55);
       r += 214 * q + hi + 255 * po * .6 + 46 * warm * al; g += 236 * q + hi + 206 * po * .6 + 18 * warm * al; b += 236 * q + hi * .94 + 160 * po * .6;
       d[k] = r / al; d[k + 1] = g / al; d[k + 2] = b / al; d[k + 3] = 255 * al * p[7];
     }
@@ -68,7 +68,7 @@
   { const c = spot.getContext('2d'), g = c.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, '#fff3cf'); g.addColorStop(.16, '#ffd98c'); g.addColorStop(.34, 'rgba(255,160,50,.5)'); g.addColorStop(1, 'rgba(255,140,30,0)'); c.fillStyle = g; c.fillRect(0, 0, 32, 32); }
   let mx = 0, my = 0, px = 0, py = 0, sx = 0, sy = 0, carry = 0, bits = [], dirty = null, raf = 0, last = 0, dpr = 1;
   const size = () => { dpr = Math.min(1.5, devicePixelRatio || 1); cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; dirty = null; }; size(); addEventListener('resize', size);
-  const speck = (X, Y, vx, vy, big) => { if (bits.length < 140) bits.push([X, Y, vx, vy, 0, .45 + Math.random() * .6, (1.6 + Math.random() * 3.2) * big, Math.random() * 6.28]); };
+  const speck = (X, Y, vx, vy, big) => { if (bits.length < 140) bits.push([X, Y, vx, vy, 0, .45 + Math.random() * .6, (1.2 + Math.random() * 2.2) * big, Math.random() * 6.28]); };
   function frame(now) {
     const dt = Math.min(.04, last ? (now - last) / 1000 : .016); last = now;
     const sp = Math.hypot(sx, sy);   // it rolls on a little after the hand stops
