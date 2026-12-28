@@ -1,8 +1,5 @@
 /*
-  Golden Snitch flying animation for the Home page.
-  Replaces the original glass marble with a custom image.
-  Keeps the existing roaming, mouse avoidance, portrait avoidance,
-  dust effect and click-to-catch behaviour.
+  Golden Snitch animation for the Home page.
 */
 
 (() => {
@@ -12,7 +9,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const PW = 1920, PH = 1080;
 
-  // Create the animated canvas
   const cv = document.createElement('canvas');
   cv.id = 'ball';
   cv.setAttribute('aria-hidden', 'true');
@@ -23,7 +19,7 @@
 
   const x = cv.getContext('2d');
 
-  // Load the three Golden Snitch parts
+  // Golden Snitch images
   const leftWing = new Image();
   leftWing.src = './snitch-left-wing.png';
 
@@ -35,7 +31,6 @@
 
   let mask = null;
 
-  // Load the portrait mask used to avoid flying through the person
   const pic = new Image();
 
   pic.onload = () => {
@@ -61,8 +56,8 @@
   const LAMP = [.8195 * PW, .44 * PH];
 
   let full = null;
+  let chart = null;
 
-  // Dust particle canvas
   const dust = document.createElement('canvas');
   const dx2 = dust.getContext('2d');
 
@@ -111,7 +106,6 @@
     bits = [];
   }
 
-  // Dust particles
   function sprinkle(X, Y, n, sp) {
     for (let k = 0; k < n; k++) {
       const a = Math.random() * 6.28;
@@ -141,7 +135,6 @@
     }
 
     dirty = null;
-
     if (!bits.length) return;
 
     let q = [1e9, 1e9, -1e9, -1e9];
@@ -167,14 +160,7 @@
         : '#fff1d6';
 
       dx2.beginPath();
-      dx2.arc(
-        b[0],
-        b[1],
-        b[6] * (.5 + .5 * l),
-        0,
-        7
-      );
-
+      dx2.arc(b[0], b[1], b[6] * (.5 + .5 * l), 0, 7);
       dx2.fill();
 
       q = [
@@ -190,48 +176,34 @@
     if (q[2] > q[0]) dirty = q;
   }
 
-  // Movement helpers
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   const sm = (a, b, v) => {
-    const t = Math.min(
-      1,
-      Math.max(0, (v - a) / (b - a))
-    );
-
+    const t = Math.min(1, Math.max(0, (v - a) / (b - a)));
     return t * t * (3 - 2 * t);
   };
 
   const toX = v => (v / PW - view[0]) * PW * S;
   const toY = v => (v / PH - view[1]) * PH * S;
 
-  // Portrait collision detection
   let body = null;
 
   function onHim(X, Y, a = 0, b = 0) {
     if (!body && mask) {
       const c = document.createElement('canvas');
-
       c.width = 192;
       c.height = 108;
 
       const g = c.getContext('2d');
       g.drawImage(mask, 0, 0, 192, 108);
 
-      body = g.getImageData(
-        0, 0, 192, 108
-      ).data;
+      body = g.getImageData(0, 0, 192, 108).data;
     }
 
     if (!body) return false;
 
-    const i = Math.floor(
-      (X / S / PW + view[0] + a) * 192
-    );
-
-    const j = Math.floor(
-      (Y / S / PH + view[1] + b) * 108
-    );
+    const i = Math.floor((X / S / PW + view[0] + a) * 192);
+    const j = Math.floor((Y / S / PH + view[1] + b) * 108);
 
     return (
       i >= 0 &&
@@ -242,17 +214,10 @@
     );
   }
 
-  // Screen navigation map
-  let chart = null;
-
   function map() {
     if (chart && (chart.ok || !mask)) return chart;
 
-    const Q = Math.max(
-      11,
-      Math.min(18, innerWidth / 60)
-    );
-
+    const Q = Math.max(11, Math.min(18, innerWidth / 60));
     const w = Math.ceil(innerWidth / Q);
     const h = Math.ceil(innerHeight / Q);
 
@@ -265,12 +230,10 @@
       if (onHim(X, Y)) return true;
 
       for (let k = 0; k < 12; k++) {
-        if (
-          onHim(
-            X + Math.cos(k * .5236) * r,
-            Y + Math.sin(k * .5236) * r
-          )
-        ) return true;
+        if (onHim(
+          X + Math.cos(k * .5236) * r,
+          Y + Math.sin(k * .5236) * r
+        )) return true;
       }
 
       return false;
@@ -284,14 +247,9 @@
 
         if (!mask) continue;
 
-        if (
-          ring(R * 1.35, X, Y) ||
-          ring(R * .7, X, Y)
-        ) {
+        if (ring(R * 1.35, X, Y) || ring(R * .7, X, Y)) {
           cost[k] =
-            Y / S / PH + view[1] > .855
-              ? 5
-              : 40;
+            Y / S / PH + view[1] > .855 ? 5 : 40;
         } else if (ring(R * 2, X, Y)) {
           near[k] = 1;
         }
@@ -304,9 +262,7 @@
           (Y / S / PH + view[1] - F[1] + .01) *
           PH / (165 + R / S);
 
-        if (fx * fx + fy * fy < 1) {
-          cost[k] = 0;
-        }
+        if (fx * fx + fy * fy < 1) cost[k] = 0;
       }
     }
 
@@ -317,16 +273,9 @@
       h,
       cost,
       near,
-
       at: (X, Y) =>
-        Math.max(
-          0,
-          Math.min(h - 1, Math.floor(Y / Q))
-        ) * w +
-        Math.max(
-          0,
-          Math.min(w - 1, Math.floor(X / Q))
-        )
+        Math.max(0, Math.min(h - 1, Math.floor(Y / Q))) * w +
+        Math.max(0, Math.min(w - 1, Math.floor(X / Q)))
     };
   }
 
@@ -334,25 +283,17 @@
     const m = map();
 
     const n =
-      Math.ceil(
-        Math.hypot(
-          b[0] - a[0],
-          b[1] - a[1]
-        ) / m.Q * 2
-      ) + 1;
+      Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / m.Q * 2) + 1;
 
     let top = 1;
 
     for (let k = 0; k <= n; k++) {
-      const c = m.cost[
-        m.at(
-          a[0] + (b[0] - a[0]) * k / n,
-          a[1] + (b[1] - a[1]) * k / n
-        )
-      ];
+      const c = m.cost[m.at(
+        a[0] + (b[0] - a[0]) * k / n,
+        a[1] + (b[1] - a[1]) * k / n
+      )];
 
       if (!c) return Infinity;
-
       top = Math.max(top, c);
     }
 
@@ -385,7 +326,6 @@
       }
 
       const c = open[b][1];
-
       open[b] = open[open.length - 1];
       open.pop();
 
@@ -395,16 +335,14 @@
       const cy = (c / w) | 0;
 
       for (let y = -1; y < 2; y++) {
-        for (let x = -1; x < 2; x++) {
-          const X = cx + x;
+        for (let xx = -1; xx < 2; xx++) {
+          const X = cx + xx;
           const Y = cy + y;
 
           if (
-            (!x && !y) ||
-            X < 0 ||
-            Y < 0 ||
-            X >= w ||
-            Y >= h
+            (!xx && !y) ||
+            X < 0 || Y < 0 ||
+            X >= w || Y >= h
           ) continue;
 
           const n = Y * w + X;
@@ -413,13 +351,12 @@
 
           const d =
             dist[c] +
-            Math.hypot(x, y) *
+            Math.hypot(xx, y) *
             ((cost[n] || 90) + m.near[n] * .6);
 
           if (d < dist[n] - 1e-4) {
             dist[n] = d;
             from[n] = c;
-
             open.push([
               d + Math.hypot(X - gx, Y - gy),
               n
@@ -454,16 +391,10 @@
         let top = 1;
 
         for (let q = i; q <= k; q++) {
-          top = Math.max(
-            top,
-            m.cost[m.at(P[q][0], P[q][1])] || 1
-          );
+          top = Math.max(top, m.cost[m.at(P[q][0], P[q][1])] || 1);
         }
 
-        if (
-          clear(P[i], P[k]) <= top &&
-          (top === 1 || k - i < 5)
-        ) break;
+        if (clear(P[i], P[k]) <= top && (top === 1 || k - i < 5)) break;
       }
 
       out.push(P[k]);
@@ -476,9 +407,7 @@
   function taken(X, Y) {
     if (!full) {
       full = [
-        ...document.querySelectorAll(
-          '.words span, .topbar a, .foot'
-        )
+        ...document.querySelectorAll('.words span, .topbar a, .foot')
       ]
         .map(e => e.getBoundingClientRect())
         .filter(r => r.width);
@@ -486,14 +415,12 @@
 
     const m = R * 2;
 
-    if (
-      full.some(r =>
-        X > r.left - m &&
-        X < r.right + m &&
-        Y > r.top - m * .6 &&
-        Y < r.bottom + m * .6
-      )
-    ) return true;
+    if (full.some(r =>
+      X > r.left - m &&
+      X < r.right + m &&
+      Y > r.top - m * .6 &&
+      Y < r.bottom + m * .6
+    )) return true;
 
     const m2 = map();
     const c = m2.at(X, Y);
@@ -501,51 +428,45 @@
     return m2.cost[c] !== 1 || !!m2.near[c];
   }
 
-  // Movement state
   let px = 0, py = 0;
   let vx = 0, vy = 0;
   let T = 0, last = 0;
   let away = false;
-  let gone = 0;
-  let rest = 0;
-  let quick = 0;
-  let scare = 0;
-  let drop = 0;
-  let mx = -1e4, my = -1e4;
   let leg = null;
+  let rest = 0;
   let seen = [];
 
-  function pick(hop = false) {
-    let best = null;
-    let top = -Infinity;
+  let mx = -1e4, my = -1e4;
+  let scare = 0, quick = 0;
+  let gone = 0, drop = 0;
 
-    for (let n = 0; n < 100; n++) {
+  function pick(hop) {
+    let best = null;
+    let top = -1;
+
+    for (let k = 0, ok = 0; k < 260 && ok < 26; k++) {
       const X = rnd(R * 3, innerWidth - R * 3);
-      const Y = rnd(R * 3, innerHeight - R * 3);
+      const Y = rnd(innerHeight * .11, innerHeight * .88);
 
       if (taken(X, Y)) continue;
+      ok++;
 
       const x1 = (X / S / PW + view[0]) * PW;
       const y1 = (Y / S / PH + view[1]) * PH;
 
-      if (
-        seen.some(p =>
-          Math.hypot(p[0] - x1, p[1] - y1) < 150
-        )
-      ) continue;
-
       const d = Math.min(
         1,
-        Math.hypot(X - mx, Y - my) / 300
+        ...seen.map((q, n) =>
+          Math.hypot(toX(q[0]) - X, toY(q[1]) - Y) /
+          Math.hypot(innerWidth, innerHeight) *
+          (n ? 2 : 1.7) + n * .12
+        )
       );
 
       const w =
         (hop
           ? .5 - Math.abs(
-              Math.hypot(
-                toX(px) - X,
-                toY(py) - Y
-              ) / innerWidth - .16
+              Math.hypot(toX(px) - X, toY(py) - Y) / innerWidth - .16
             ) * 2
           : d) +
         Math.random() * .4 -
@@ -595,10 +516,7 @@
       let t = 1;
 
       for (let k = 1; k < Q.length; k++) {
-        t = Math.max(
-          t,
-          clear(Q[k - 1], Q[k])
-        );
+        t = Math.max(t, clear(Q[k - 1], Q[k]));
       }
 
       return t;
@@ -606,11 +524,7 @@
 
     const limit = worst(P);
 
-    for (
-      let n = 0, c = .25;
-      n < 4 && P.length > 2;
-      n++
-    ) {
+    for (let n = 0, c = .25; n < 4 && P.length > 2; n++) {
       const o = [P[0]];
 
       for (let k = 0; k < P.length - 1; k++) {
@@ -647,13 +561,10 @@
     const L = [0];
 
     for (let k = 1; k < P.length; k++) {
-      L.push(
-        L[k - 1] +
-        Math.hypot(
-          P[k][0] - P[k - 1][0],
-          P[k][1] - P[k - 1][1]
-        )
-      );
+      L.push(L[k - 1] + Math.hypot(
+        P[k][0] - P[k - 1][0],
+        P[k][1] - P[k - 1][1]
+      ));
     }
 
     const d = L[L.length - 1] / S || 1;
@@ -679,7 +590,6 @@
 
   function place() {
     fit();
-
     leg = null;
     rest = .2;
 
@@ -692,22 +602,19 @@
     seen = [a];
   }
 
-  // Render the Golden Snitch
+  // Draw the Golden Snitch and animate its wings
   function render() {
     const c = side / 2;
 
-    const slow =
-      1 - sm(20, 260, Math.hypot(vx, vy));
+    const slow = 1 - sm(20, 260, Math.hypot(vx, vy));
 
-    const sx =
-      toX(px) +
+    const sx = toX(px) +
       (
         Math.sin(T * 7.3) * .1 +
         Math.sin(T * 2.1) * .16
       ) * R * slow;
 
-    const sy =
-      toY(py) +
+    const sy = toY(py) +
       (
         Math.sin(T * 5.9 + 1) * .1 +
         Math.sin(T * 2.7) * .26
@@ -717,15 +624,11 @@
     const a = Math.atan2(vy, vx);
     const st = Math.min(.12, sp / 9000);
 
-    const warm =
-      1 - sm(
-        60,
-        430,
-        Math.hypot(
-          px - LAMP[0],
-          py - LAMP[1]
-        )
-      );
+    const warm = 1 - sm(
+      60,
+      430,
+      Math.hypot(px - LAMP[0], py - LAMP[1])
+    );
 
     cv.style.transform =
       `translate3d(${(sx - c).toFixed(1)}px,${(sy - c).toFixed(1)}px,0)`;
@@ -733,33 +636,13 @@
     x.setTransform(1, 0, 0, 1, 0, 0);
     x.clearRect(0, 0, cv.width, cv.height);
 
-    x.setTransform(
-      dpr,
-      0,
-      0,
-      dpr,
-      c * dpr,
-      c * dpr
-    );
+    x.setTransform(dpr, 0, 0, dpr, c * dpr, c * dpr);
 
-    // Soft golden glow
     if (warm > .01) {
-      const g = x.createRadialGradient(
-        0, 0,
-        R * .8,
-        0, 0,
-        R * 2.6
-      );
+      const g = x.createRadialGradient(0, 0, R * .8, 0, 0, R * 2.6);
 
-      g.addColorStop(
-        0,
-        `rgba(255,190,96,${(.42 * warm).toFixed(3)})`
-      );
-
-      g.addColorStop(
-        1,
-        'rgba(255,176,80,0)'
-      );
+      g.addColorStop(0, `rgba(255,190,96,${(.42 * warm).toFixed(3)})`);
+      g.addColorStop(1, 'rgba(255,176,80,0)');
 
       x.fillStyle = g;
       x.beginPath();
@@ -767,12 +650,10 @@
       x.fill();
     }
 
-    // Rotate and stretch slightly according to flight direction
     x.rotate(a);
     x.scale(1 + st, 1 - st);
     x.rotate(-a);
 
-    // More natural Golden Snitch wing animation
     if (
       leftWing.complete && leftWing.naturalWidth > 0 &&
       rightWing.complete && rightWing.naturalWidth > 0 &&
@@ -781,21 +662,16 @@
       const size = R * 5.4;
       const scale = size / 1024;
 
-      // Fast, slightly irregular wing beats
-      const leftFlap =
-        Math.sin(T * 48) * 0.42 +
-        Math.sin(T * 100.8) * 0.10 +
-        Math.sin(T * 163.2) * 0.045;
+      // Smooth, quick wing movement
+      const phase = T * 19;
 
-      const rightFlap =
-        Math.sin(T * 51 + 0.7) * 0.42 +
-        Math.sin(T * 107.1 + 0.7) * 0.10 +
-        Math.sin(T * 173.4 + 1.1) * 0.045;
+      const leftFlap = Math.sin(phase) * .48;
+      const rightFlap = Math.sin(phase + .16) * .48;
 
-      // Subtle flex to make the wings feel less rigid
-      const leftFlex = 1 + Math.sin(T * 48 + 0.4) * 0.09;
-      const rightFlex = 1 + Math.sin(T * 51 + 1.1) * 0.09;
-      const bodyBob = Math.sin(T * 10) * 2.5;
+      const leftFlex = 1 + Math.sin(phase + .5) * .035;
+      const rightFlex = 1 + Math.sin(phase + .7) * .035;
+
+      const bodyBob = Math.sin(phase * .5) * 1.5;
 
       x.save();
       x.scale(scale, scale);
@@ -806,34 +682,28 @@
       x.translate(260, 650);
       x.rotate(leftFlap);
       x.scale(leftFlex, 1);
-      x.translate(0, Math.sin(T * 48) * 5);
       x.drawImage(leftWing, -110, -555);
       x.restore();
 
-      // Right wing: a slightly different rhythm
+      // Right wing
       x.save();
       x.translate(400, 690);
       x.rotate(-rightFlap);
       x.scale(rightFlex, 1);
-      x.translate(0, Math.sin(T * 51 + 0.7) * 5);
       x.drawImage(rightWing, -25, -585);
       x.restore();
 
-      // Golden body
+      // Body in front of the wing attachments
       x.drawImage(snitchBody, 180, 630 + bodyBob);
+
       x.restore();
     }
   }
 
-  // Main animation loop
   function step(now) {
     requestAnimationFrame(step);
 
-    const dt = Math.min(
-      .05,
-      last ? (now - last) / 1000 : .016
-    );
-
+    const dt = Math.min(.05, last ? (now - last) / 1000 : .016);
     last = now;
 
     if (away) return;
@@ -843,7 +713,6 @@
     const ox = px;
     const oy = py;
 
-    // Respawn after being caught
     if (gone > 0) {
       drawDust(dt);
 
@@ -863,7 +732,6 @@
       return;
     }
 
-    // Move away from the mouse
     const mdx = toX(px) - mx;
     const mdy = toY(py) - my;
     const md = Math.hypot(mdx, mdy);
@@ -883,23 +751,16 @@
 
       const t = leg.t;
 
-      const e =
-        1 - Math.pow(
-          1 - Math.min(
-            1,
-            t * (.35 + .65 * Math.min(1, t * 5))
-          ),
-          2.6
-        );
+      const e = 1 - Math.pow(
+        1 - Math.min(1, t * (.35 + .65 * Math.min(1, t * 5))),
+        2.6
+      );
 
       const P = leg.p;
       const L = leg.l;
       const at = e * L[L.length - 1];
 
-      while (
-        leg.k < L.length - 2 &&
-        L[leg.k + 1] < at
-      ) {
+      while (leg.k < L.length - 2 && L[leg.k + 1] < at) {
         leg.k++;
       }
 
@@ -910,13 +771,8 @@
         (at - L[k]) / (L[k + 1] - L[k] || 1)
       );
 
-      px =
-        P[k][0] +
-        (P[k + 1][0] - P[k][0]) * u;
-
-      py =
-        P[k][1] +
-        (P[k + 1][1] - P[k][1]) * u;
+      px = P[k][0] + (P[k + 1][0] - P[k][0]) * u;
+      py = P[k][1] + (P[k + 1][1] - P[k][1]) * u;
 
       if (t === 1) {
         leg = null;
@@ -952,56 +808,34 @@
     render();
   }
 
-  // Mouse movement
-  addEventListener(
-    'pointermove',
-    e => {
-      if (e.pointerType === 'mouse') {
-        mx = e.clientX;
-        my = e.clientY;
-      }
-    },
-    { passive: true }
-  );
-
-  document.documentElement.addEventListener(
-    'pointerleave',
-    () => {
-      mx = my = -1e4;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'mouse') {
+      mx = e.clientX;
+      my = e.clientY;
     }
-  );
+  }, { passive: true });
 
-  // Click to catch the Snitch
-  addEventListener(
-    'pointerdown',
-    e => {
-      if (
-        reduce ||
-        away ||
-        gone > 0 ||
-        Math.hypot(
-          e.clientX - toX(px),
-          e.clientY - toY(py)
-        ) >
-        R * (e.pointerType === 'mouse' ? 1.7 : 2.4)
-      ) return;
+  document.documentElement.addEventListener('pointerleave', () => {
+    mx = my = -1e4;
+  });
 
-      sprinkle(
-        toX(px),
-        toY(py),
-        70,
-        330
-      );
+  addEventListener('pointerdown', e => {
+    if (
+      reduce ||
+      away ||
+      gone > 0 ||
+      Math.hypot(e.clientX - toX(px), e.clientY - toY(py)) >
+      R * (e.pointerType === 'mouse' ? 1.7 : 2.4)
+    ) return;
 
-      cv.style.transition = 'opacity .12s ease';
-      cv.style.opacity = 0;
+    sprinkle(toX(px), toY(py), 70, 330);
 
-      gone = 3;
-    },
-    { passive: true }
-  );
+    cv.style.transition = 'opacity .12s ease';
+    cv.style.opacity = 0;
 
-  // Resize handling
+    gone = 3;
+  }, { passive: true });
+
   let rt;
 
   addEventListener('resize', () => {
@@ -1009,7 +843,6 @@
     rt = setTimeout(place, 180);
   });
 
-  // Hide when navigating away from Home
   const z0 = window.__homeZoom;
 
   if (z0) {
@@ -1019,17 +852,12 @@
       away = z !== 1;
 
       cv.style.transition =
-        away
-          ? 'opacity .15s ease'
-          : 'opacity .8s ease';
+        away ? 'opacity .15s ease' : 'opacity .8s ease';
 
-      cv.style.opacity =
-        dust.style.opacity =
-        away ? 0 : 1;
+      cv.style.opacity = dust.style.opacity = away ? 0 : 1;
     };
   }
 
-  // Start animation after image and page are ready
   const start = () => {
     place();
 
@@ -1042,9 +870,7 @@
     render();
     cv.style.opacity = 1;
 
-    if (!reduce) {
-      requestAnimationFrame(step);
-    }
+    if (!reduce) requestAnimationFrame(step);
   };
 
   const wait = () => {
@@ -1066,5 +892,4 @@
   };
 
   wait();
-
 })();
