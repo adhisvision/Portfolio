@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6z5gch">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6zeoxw">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -138,10 +138,11 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 .cur { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .2s ease; }
 .cur.is-visible { opacity: 1; }
 .cur-cross, .cur-ring { position: fixed; left: 0; top: 0; will-change: transform; }
-.cur-cross::before, .cur-cross::after { content: ""; position: absolute; background: var(--ink); transition: background-color .2s ease, opacity .15s ease; }
-.cur-cross::before { left: -0.5px; top: -7px; width: 1px; height: 14px; }
-.cur-cross::after { top: -0.5px; left: -7px; width: 14px; height: 1px; }
-.cur-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--red); transform: scale(.2); opacity: 0; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, border-color .2s ease; }
+.cur-cross { filter: drop-shadow(0 0 1.2px rgba(30, 18, 8, .55)); }   /* a warm gold that shows on the dark room, the paper and white films alike */
+.cur-cross::before, .cur-cross::after { content: ""; position: absolute; background: #ffb300; transition: background-color .2s ease, opacity .15s ease; }
+.cur-cross::before { left: -1px; top: -10px; width: 2px; height: 20px; }
+.cur-cross::after { top: -1px; left: -10px; width: 20px; height: 2px; }
+.cur-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #ffb300; filter: drop-shadow(0 0 1px rgba(30, 18, 8, .5)); transform: scale(.2); opacity: 0; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, border-color .2s ease; }
 .cur.is-hot .cur-ring::before { transform: scale(1); opacity: 1; }
 .cur.is-hot.is-down .cur-ring::before { transform: scale(.75); }
 .cur.on-dark .cur-cross::before, .cur.on-dark .cur-cross::after { background: var(--button-text); }
@@ -172,10 +173,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my6z5gch">
-<link rel="stylesheet" href="transitions.css?v=my6z5gch">
-<script src="transitions.js?v=my6z5gch"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my6z5gch">
+<link rel="stylesheet" href="shared.css?v=my6zeoxw">
+<link rel="stylesheet" href="transitions.css?v=my6zeoxw">
+<script src="transitions.js?v=my6zeoxw"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my6zeoxw">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -207,8 +208,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   <h1 class="ink"></h1>
 </div>
 
-<script src="tv.js?v=my6z5gch"></script>
-<script src="vendor/gsap.min.js?v=my6z5gch"></script>
+<script src="tv.js?v=my6zeoxw"></script>
+<script src="vendor/gsap.min.js?v=my6zeoxw"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -1018,7 +1019,7 @@ if (!gl || !compile()) {
 }
 </script>
 <script>
-/* ---------- Custom cursor: the frame's ink "+" ; a red ring grows over anything clickable ---------- */
+/* ---------- Custom cursor: a gold "+" ; a gold ring grows over anything clickable ---------- */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
   cur.innerHTML = '<span class="cur-ring"></span><span class="cur-cross"></span>';
@@ -1047,7 +1048,7 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 </script>
-<script src="vendor/lenis.min.js?v=my6z5gch"></script>
-<script src="smooth.js?v=my6z5gch"></script>
+<script src="vendor/lenis.min.js?v=my6zeoxw"></script>
+<script src="smooth.js?v=my6zeoxw"></script>
 </body>
 </html>

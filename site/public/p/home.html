@@ -820,6 +820,22 @@ body:not(.about) { padding-top: 0; }
   .foot { bottom: 4.6vh; font-size: 13px; }
   .foot .ar { display: none; } .foot .ch { display: inline; }
 }
+
+/* the gold "+" mouse, as on the other pages */
+.has-cur, .has-cur * { cursor: none; }
+.has-cur input, .has-cur textarea { cursor: text; }
+.cur { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .2s ease; }
+.cur.is-visible { opacity: 1; }
+.cur-cross, .cur-ring { position: fixed; left: 0; top: 0; will-change: transform; }
+.cur-cross { filter: drop-shadow(0 0 1.2px rgba(30, 18, 8, .55)); }   /* a warm gold that shows on the dark room, the paper and white films alike */
+.cur-cross::before, .cur-cross::after { content: ""; position: absolute; background: #ffb300; transition: background-color .2s ease, opacity .15s ease; }
+.cur-cross::before { left: -1px; top: -10px; width: 2px; height: 20px; }
+.cur-cross::after { top: -1px; left: -10px; width: 20px; height: 2px; }
+.cur-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1.5px solid #ffb300; filter: drop-shadow(0 0 1px rgba(30, 18, 8, .5)); transform: scale(.2); opacity: 0; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, border-color .2s ease; }
+.cur.is-hot .cur-ring::before { transform: scale(1); opacity: 1; }
+.cur.is-hot.is-down .cur-ring::before { transform: scale(.75); }
+.cur.is-text .cur-cross { opacity: 0; }
+@media (hover: none), (pointer: coarse) { .cur { display: none; } }
 </style>
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="transitions.css?v=1796901125">
@@ -1256,6 +1272,38 @@ void main(){
       .to(U.uDone, { value: 1, duration: .6, ease: 'none' }, 3.74);
   }
 })();
+</script>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- Custom cursor: a gold "+" ; a gold ring grows over anything clickable ---------- */
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
+  cur.innerHTML = '<span class="cur-ring"></span><span class="cur-cross"></span>';
+  document.body.appendChild(cur); document.documentElement.classList.add('has-cur');
+  const ring = cur.firstChild, cross = cur.lastChild;
+  let mx = -100, my = -100, rx = -100, ry = -100, craf = 0;
+  const follow = () => {
+    rx += (mx - rx) * (reduce ? 1 : 0.22); ry += (my - ry) * (reduce ? 1 : 0.22);
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    craf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.2 ? requestAnimationFrame(follow) : 0;
+  };
+  addEventListener('pointermove', e => {
+    mx = e.clientX; my = e.clientY;
+    cross.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
+    const t = e.target;
+    const text = t.closest && t.closest('input, textarea');
+    const hot = t.closest && t.closest('a, button, label.field, [role=button]');
+    cur.classList.toggle('is-text', !!text);
+    cur.classList.toggle('is-hot', !!hot && !text);
+    cur.classList.add('is-visible');
+    if (!craf) craf = requestAnimationFrame(follow);
+  }, { passive: true });
+  document.addEventListener('pointerleave', () => cur.classList.remove('is-visible'));
+  addEventListener('pointerdown', () => cur.classList.add('is-down'));
+  addEventListener('pointerup', () => cur.classList.remove('is-down'));
+}
+}
 </script>
 <script src="vendor/lenis.min.js"></script>
 <script src="smooth.js"></script>
