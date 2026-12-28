@@ -26,7 +26,7 @@
 
   // Load the custom Golden Snitch image
   const snitch = new Image();
-  snitch.src = './golden-snitch.webp';
+  snitch.src = './golede.snit.png';
 
   let mask = null;
 
