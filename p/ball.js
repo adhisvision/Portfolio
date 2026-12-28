@@ -694,143 +694,137 @@
   }
 
   // Render the Golden Snitch
-  function render() {
-    const c = side / 2;
+ 
+function render() {
+  const c = side / 2;
 
-    const slow =
-      1 - sm(20, 260, Math.hypot(vx, vy));
+  const slow =
+    1 - sm(20, 260, Math.hypot(vx, vy));
 
-    const sx =
-      toX(px) +
-      (
-        Math.sin(T * 7.3) * .1 +
-        Math.sin(T * 2.1) * .16
-      ) * R * slow;
+  const sx =
+    toX(px) +
+    (
+      Math.sin(T * 7.3) * .1 +
+      Math.sin(T * 2.1) * .16
+    ) * R * slow;
 
-    const sy =
-      toY(py) +
-      (
-        Math.sin(T * 5.9 + 1) * .1 +
-        Math.sin(T * 2.7) * .26
-      ) * R * slow;
+  const sy =
+    toY(py) +
+    (
+      Math.sin(T * 5.9 + 1) * .1 +
+      Math.sin(T * 2.7) * .26
+    ) * R * slow;
 
-    const sp = Math.hypot(vx, vy);
-    const a = Math.atan2(vy, vx);
-    const st = Math.min(.12, sp / 9000);
+  const sp = Math.hypot(vx, vy);
+  const a = Math.atan2(vy, vx);
+  const st = Math.min(.12, sp / 9000);
 
-    const warm =
-      1 - sm(
-        60,
-        430,
-        Math.hypot(
-          px - LAMP[0],
-          py - LAMP[1]
-        )
-      );
-
-    cv.style.transform =
-      `translate3d(${(sx - c).toFixed(1)}px,${(sy - c).toFixed(1)}px,0)`;
-
-    x.setTransform(1, 0, 0, 1, 0, 0);
-    x.clearRect(0, 0, cv.width, cv.height);
-
-    x.setTransform(
-      dpr,
-      0,
-      0,
-      dpr,
-      c * dpr,
-      c * dpr
+  const warm =
+    1 - sm(
+      60,
+      430,
+      Math.hypot(
+        px - LAMP[0],
+        py - LAMP[1]
+      )
     );
 
-    // Soft golden glow
-    if (warm > .01) {
-      const g = x.createRadialGradient(
-        0, 0,
-        R * .8,
-        0, 0,
-        R * 2.6
-      );
+  cv.style.transform =
+    `translate3d(${(sx - c).toFixed(1)}px,${(sy - c).toFixed(1)}px,0)`;
 
-      g.addColorStop(
-        0,
-        `rgba(255,190,96,${(.42 * warm).toFixed(3)})`
-      );
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.clearRect(0, 0, cv.width, cv.height);
 
-      g.addColorStop(
-        1,
-        'rgba(255,176,80,0)'
-      );
+  x.setTransform(
+    dpr, 0, 0, dpr,
+    c * dpr, c * dpr
+  );
 
-      x.fillStyle = g;
-      x.beginPath();
-      x.arc(0, 0, R * 2.6, 0, 7);
-      x.fill();
-    }
+  // Original magical golden glow
+  if (warm > .01) {
+    const g = x.createRadialGradient(
+      0, 0, R * .8,
+      0, 0, R * 2.6
+    );
 
-    // Rotate and stretch slightly according to flight direction
-    x.rotate(a);
-    x.scale(1 + st, 1 - st);
-    x.rotate(-a);
+    g.addColorStop(
+      0,
+      `rgba(255,190,96,${(.42 * warm).toFixed(3)})`
+    );
 
-    // Movie-inspired Golden Snitch wing animation
-    if (
-      leftWing.complete && leftWing.naturalWidth > 0 &&
-      rightWing.complete && rightWing.naturalWidth > 0 &&
-      snitchBody.complete && snitchBody.naturalWidth > 0
-    ) {
-      const size = R * 5.4;
-      const scale = size / 1024;
+    g.addColorStop(
+      1,
+      'rgba(255,176,80,0)'
+    );
 
-      // Fast, delicate, slightly irregular wing flutter
-      const leftFlap =
-        Math.sin(T * 43) * 0.34 +
-        Math.sin(T * 67 + 0.5) * 0.09;
-
-      const rightFlap =
-        Math.sin(T * 46 + 0.8) * 0.34 +
-        Math.sin(T * 71 + 1.4) * 0.08;
-
-      // Subtle wing flex
-      const leftFlex =
-        1 + Math.sin(T * 43 + 0.5) * 0.055;
-
-      const rightFlex =
-        1 + Math.sin(T * 46 + 1.1) * 0.055;
-
-      // Gentle body movement
-      const bodyBob = Math.sin(T * 9) * 2.2;
-
-      x.save();
-      x.scale(scale, scale);
-      x.translate(-512, -512);
-
-      // Left wing
-      x.save();
-      x.translate(260, 650);
-      x.rotate(leftFlap);
-      x.scale(leftFlex, 1);
-      x.drawImage(leftWing, -110, -555);
-      x.restore();
-
-      // Right wing
-      x.save();
-      x.translate(400, 690);
-      x.rotate(-rightFlap);
-      x.scale(rightFlex, 1);
-      x.drawImage(rightWing, -25, -585);
-      x.restore();
-
-      // Golden body
-      x.drawImage(
-        snitchBody,
-        180,
-        630 + bodyBob
-      );
-
-      x.restore();
-    }
+    x.fillStyle = g;
+    x.beginPath();
+    x.arc(0, 0, R * 2.6, 0, 7);
+    x.fill();
   }
+
+  // Original flight-direction movement
+  x.rotate(a);
+  x.scale(1 + st, 1 - st);
+  x.rotate(-a);
+
+  if (
+    leftWing.complete && leftWing.naturalWidth > 0 &&
+    rightWing.complete && rightWing.naturalWidth > 0 &&
+    snitchBody.complete && snitchBody.naturalWidth > 0
+  ) {
+    const size = R * 5.4;
+    const scale = size / 1024;
+
+    // Smooth wing sweep with a small timing difference
+    const flapSpeed = 25;
+
+    const leftAngle =
+      Math.sin(T * flapSpeed) * 0.62;
+
+    const rightAngle =
+      Math.sin(T * flapSpeed + 0.32) * 0.62;
+
+    // Slight wing flex for a feather-like flutter
+    const leftFlex =
+      1 + Math.sin(T * flapSpeed * 1.7) * 0.045;
+
+    const rightFlex =
+      1 + Math.sin(T * flapSpeed * 1.7 + 0.5) * 0.045;
+
+    const bodyBob = Math.sin(T * 9) * 2.2;
+
+    x.save();
+    x.scale(scale, scale);
+    x.translate(-512, -512);
+
+    // Left wing pivots at its root
+    x.save();
+    x.translate(260, 650);
+    x.rotate(-leftAngle);
+    x.scale(leftFlex, 1);
+    x.drawImage(leftWing, -110, -555);
+    x.restore();
+
+    // Right wing pivots at its root in the opposite direction
+    x.save();
+    x.translate(400, 690);
+    x.rotate(rightAngle);
+    x.scale(rightFlex, 1);
+    x.drawImage(rightWing, -25, -585);
+    x.restore();
+
+    // Keep body stable and centred
+    x.drawImage(
+      snitchBody,
+      180,
+      630 + bodyBob
+    );
+
+    x.restore();
+  }
+}
+
 
   // Main animation loop
   function step(now) {
