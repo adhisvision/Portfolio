@@ -1259,9 +1259,17 @@ void main(){
 </script>
 <script src="vendor/lenis.min.js?v=my71qo1f"></script>
 <script src="smooth.js?v=my71qo1f"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
 <script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 (() => {
   const canvas = document.createElement('canvas');
@@ -1271,7 +1279,7 @@ import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/
     inset: 0;
     width: 100%;
     height: 100%;
-    z-index: 5;
+    z-index: 55;
     pointer-events: none;
   `;
 
