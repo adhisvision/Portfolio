@@ -8,7 +8,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="about-tv.webp?v=3">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6zw63t">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my6zz1s1">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -697,13 +697,15 @@ input[type=file]{display:none}
 .has-cur input, .has-cur textarea { cursor: text; }
 .cur { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .2s ease; }
 .cur.is-visible { opacity: 1; }
-.cur-cross { position: fixed; left: 0; top: 0; will-change: transform; }
-/* a thin plus with no colour of its own: it reads what is under it, light on dark places and dark on light ones */
-.cur-cross::before { content: ""; position: absolute; left: -9px; top: -9px; width: 19px; height: 19px; clip-path: polygon(9px 0, 10px 0, 10px 9px, 100% 9px, 100% 10px, 10px 10px, 10px 100%, 9px 100%, 9px 10px, 0 10px, 0 9px, 9px 9px); -webkit-backdrop-filter: grayscale(1) invert(1) contrast(20); backdrop-filter: grayscale(1) invert(1) contrast(20); }
-@supports not ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) { .cur-cross::before { background: #fff6e0; } .cur-cross { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)); } }
-/* over something clickable it opens a little */
-.cur.is-hot .cur-cross::before { left: -14px; top: -14px; width: 29px; height: 29px; clip-path: polygon(14px 0, 15px 0, 15px 14px, 100% 14px, 100% 15px, 15px 15px, 15px 100%, 14px 100%, 14px 15px, 0 15px, 0 14px, 14px 14px); }
-.cur-cross::before { transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease, clip-path .25s ease; }
+.cur-cross, .cur-ring { position: fixed; left: 0; top: 0; will-change: transform; }
+.cur-cross::before, .cur-cross::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 2px rgba(52, 45, 38, .55); transition: background-color .2s ease, opacity .15s ease; }
+.cur-cross::before { left: -0.5px; top: -7px; width: 1px; height: 14px; }
+.cur-cross::after { top: -0.5px; left: -7px; width: 14px; height: 1px; }
+.cur-ring::before { content: ""; position: absolute; left: -18px; top: -18px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--red); transform: scale(.2); opacity: 0; transition: transform .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, border-color .2s ease; }
+.cur.is-hot .cur-ring::before { transform: scale(1); opacity: 1; }
+.cur.is-hot.is-down .cur-ring::before { transform: scale(.75); }
+.cur.on-dark .cur-cross::before, .cur.on-dark .cur-cross::after { background: var(--button-text); }
+.cur.on-dark .cur-ring::before { border-color: var(--button-text); }
 .cur.is-text .cur-cross { opacity: 0; }
 @media (hover: none), (pointer: coarse) { .cur { display: none; } }
 
@@ -945,10 +947,10 @@ body.about { background: var(--paper); }
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my6zw63t">
-<link rel="stylesheet" href="transitions.css?v=my6zw63t">
-<script src="transitions.js?v=my6zw63t"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my6zw63t">
+<link rel="stylesheet" href="shared.css?v=my6zz1s1">
+<link rel="stylesheet" href="transitions.css?v=my6zz1s1">
+<script src="transitions.js?v=my6zz1s1"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my6zz1s1">
 </head>
 <body class="about">
 <div class="stage" aria-hidden="true">
@@ -1025,8 +1027,8 @@ body.about { background: var(--paper); }
 
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my6zw63t"></script>
-<script src="vendor/gsap.min.js?v=my6zw63t"></script>
+<script src="tv.js?v=my6zz1s1"></script>
+<script src="vendor/gsap.min.js?v=my6zz1s1"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1167,28 +1169,39 @@ else {
   figs.forEach(f => fio.observe(f));
 }
 
-/* ---------- Custom cursor: a thin "+" that shows on any colour; it opens a little over anything clickable ---------- */
+/* ---------- Custom cursor: the frame's ink "+" ; a red ring grows over anything clickable ---------- */
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
   const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<span class="cur-cross"></span>';
+  cur.innerHTML = '<span class="cur-ring"></span><span class="cur-cross"></span>';
   document.body.appendChild(cur); document.documentElement.classList.add('has-cur');
-  const cross = cur.firstChild;
+  const ring = cur.firstChild, cross = cur.lastChild;
+  let mx = -100, my = -100, rx = -100, ry = -100, craf = 0;
+  const follow = () => {
+    rx += (mx - rx) * (reduce ? 1 : 0.22); ry += (my - ry) * (reduce ? 1 : 0.22);
+    ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
+    craf = Math.abs(mx - rx) + Math.abs(my - ry) > 0.2 ? requestAnimationFrame(follow) : 0;
+  };
   addEventListener('pointermove', e => {
-    cross.style.transform = 'translate(' + Math.round(e.clientX) + 'px,' + Math.round(e.clientY) + 'px)';
+    mx = e.clientX; my = e.clientY;
+    cross.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
     const t = e.target;
     const text = t.closest && t.closest('input, textarea');
     const hot = t.closest && t.closest('a, button, label.field, [role=button]');
     cur.classList.toggle('is-text', !!text);
     cur.classList.toggle('is-hot', !!hot && !text);
+    cur.classList.toggle('on-dark', !!(t.closest && t.closest('.key')));
     cur.classList.add('is-visible');
+    if (!craf) craf = requestAnimationFrame(follow);
   }, { passive: true });
   document.addEventListener('pointerleave', () => cur.classList.remove('is-visible'));
+  addEventListener('pointerdown', () => cur.classList.add('is-down'));
+  addEventListener('pointerup', () => cur.classList.remove('is-down'));
 }
 
 
 }
 </script>
-<script src="vendor/lenis.min.js?v=my6zw63t"></script>
-<script src="smooth.js?v=my6zw63t"></script>
+<script src="vendor/lenis.min.js?v=my6zz1s1"></script>
+<script src="smooth.js?v=my6zz1s1"></script>
 </body>
 </html>

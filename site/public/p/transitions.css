@@ -3,7 +3,8 @@
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
 .tv { view-transition-name: tv; }
 .topbar { view-transition-name: topbar; }
-/* the mouse plus gets no name here: a named element cannot see the page under it, and the plus takes its colour from there */
+.cur { view-transition-name: cur; }
+::view-transition-group(cur) { animation-duration: .01s; }
 body.about { background: #d8ccb2; }
 html:has(body.about) { background: #d8ccb2; }
 ::view-transition-group(tv), ::view-transition-group(topbar) { animation-duration: .01s; }

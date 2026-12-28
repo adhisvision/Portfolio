@@ -820,21 +820,6 @@ body:not(.about) { padding-top: 0; }
   .foot { bottom: 4.6vh; font-size: 13px; }
   .foot .ar { display: none; } .foot .ch { display: inline; }
 }
-
-/* the "+" mouse, as on the other pages */
-.has-cur, .has-cur * { cursor: none; }
-.has-cur input, .has-cur textarea { cursor: text; }
-.cur { position: fixed; inset: 0 auto auto 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity .2s ease; }
-.cur.is-visible { opacity: 1; }
-.cur-cross { position: fixed; left: 0; top: 0; will-change: transform; }
-/* a thin plus with no colour of its own: it reads what is under it, light on dark places and dark on light ones */
-.cur-cross::before { content: ""; position: absolute; left: -9px; top: -9px; width: 19px; height: 19px; clip-path: polygon(9px 0, 10px 0, 10px 9px, 100% 9px, 100% 10px, 10px 10px, 10px 100%, 9px 100%, 9px 10px, 0 10px, 0 9px, 9px 9px); -webkit-backdrop-filter: grayscale(1) invert(1) contrast(20); backdrop-filter: grayscale(1) invert(1) contrast(20); }
-@supports not ((backdrop-filter: invert(1)) or (-webkit-backdrop-filter: invert(1))) { .cur-cross::before { background: #fff6e0; } .cur-cross { filter: drop-shadow(0 0 1px rgba(0, 0, 0, .8)); } }
-/* over something clickable it opens a little */
-.cur.is-hot .cur-cross::before { left: -14px; top: -14px; width: 29px; height: 29px; clip-path: polygon(14px 0, 15px 0, 15px 14px, 100% 14px, 100% 15px, 15px 15px, 15px 100%, 14px 100%, 14px 15px, 0 15px, 0 14px, 14px 14px); }
-.cur-cross::before { transition: left .25s ease, top .25s ease, width .25s ease, height .25s ease, clip-path .25s ease; }
-.cur.is-text .cur-cross { opacity: 0; }
-@media (hover: none), (pointer: coarse) { .cur { display: none; } }
 </style>
 <link rel="stylesheet" href="shared.css">
 <link rel="stylesheet" href="transitions.css?v=1796901125">
@@ -1271,28 +1256,6 @@ void main(){
       .to(U.uDone, { value: 1, duration: .6, ease: 'none' }, 3.74);
   }
 })();
-</script>
-<script>
-{
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* ---------- Custom cursor: a thin "+" that shows on any colour; it opens a little over anything clickable ---------- */
-if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const cur = document.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true');
-  cur.innerHTML = '<span class="cur-cross"></span>';
-  document.body.appendChild(cur); document.documentElement.classList.add('has-cur');
-  const cross = cur.firstChild;
-  addEventListener('pointermove', e => {
-    cross.style.transform = 'translate(' + Math.round(e.clientX) + 'px,' + Math.round(e.clientY) + 'px)';
-    const t = e.target;
-    const text = t.closest && t.closest('input, textarea');
-    const hot = t.closest && t.closest('a, button, label.field, [role=button]');
-    cur.classList.toggle('is-text', !!text);
-    cur.classList.toggle('is-hot', !!hot && !text);
-    cur.classList.add('is-visible');
-  }, { passive: true });
-  document.addEventListener('pointerleave', () => cur.classList.remove('is-visible'));
-}
-}
 </script>
 <script src="vendor/lenis.min.js"></script>
 <script src="smooth.js"></script>
