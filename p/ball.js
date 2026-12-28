@@ -26,8 +26,7 @@
 
   // Load the custom Golden Snitch image
   const snitch = new Image();
-  snitch.src = './golede.snit.png';
-
+  snitch.src = '../golden-snitch.png';
   let mask = null;
 
   // Load the portrait mask used to avoid flying through the person
