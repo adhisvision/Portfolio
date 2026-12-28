@@ -1,4 +1,3 @@
-
 /*
   Golden Snitch flying animation for the Home page.
   Replaces the original glass marble with a custom image.
@@ -24,9 +23,16 @@
 
   const x = cv.getContext('2d');
 
-  // Load the custom Golden Snitch image
-  const snitch = new Image();
-  snitch.src = '../golden-snitch.png';
+  // Load the three Golden Snitch parts
+  const leftWing = new Image();
+  leftWing.src = './snitch-left-wing.png';
+
+  const rightWing = new Image();
+  rightWing.src = './snitch-right-wing.png';
+
+  const snitchBody = new Image();
+  snitchBody.src = './snitch-body.png';
+
   let mask = null;
 
   // Load the portrait mask used to avoid flying through the person
@@ -767,17 +773,40 @@
     x.scale(1 + st, 1 - st);
     x.rotate(-a);
 
-    // Draw the uploaded Golden Snitch image
-    if (snitch.complete && snitch.naturalWidth > 0) {
+    // Draw the Golden Snitch with independently flapping wings
+    if (
+      leftWing.complete && leftWing.naturalWidth > 0 &&
+      rightWing.complete && rightWing.naturalWidth > 0 &&
+      snitchBody.complete && snitchBody.naturalWidth > 0
+    ) {
       const size = R * 5.4;
+      const scale = size / 1024;
 
-      x.drawImage(
-        snitch,
-        -size / 2,
-        -size / 2,
-        size,
-        size
-      );
+      // Smooth wing-flapping motion
+      const flap = Math.sin(T * 18) * 0.42;
+
+      x.save();
+      x.scale(scale, scale);
+      x.translate(-512, -512);
+
+      // Left wing
+      x.save();
+      x.translate(260, 650);
+      x.rotate(flap);
+      x.drawImage(leftWing, -110, -555);
+      x.restore();
+
+      // Right wing moves in the opposite direction
+      x.save();
+      x.translate(400, 690);
+      x.rotate(-flap);
+      x.drawImage(rightWing, -25, -585);
+      x.restore();
+
+      // Golden body stays in the centre
+      x.drawImage(snitchBody, 180, 630);
+
+      x.restore();
     }
   }
 
@@ -1007,8 +1036,12 @@
     if (
       document.body.classList.contains('intro') ||
       !cover()[0] ||
-      !snitch.complete ||
-      !snitch.naturalWidth ||
+      !leftWing.complete ||
+      !leftWing.naturalWidth ||
+      !rightWing.complete ||
+      !rightWing.naturalWidth ||
+      !snitchBody.complete ||
+      !snitchBody.naturalWidth ||
       ((window.HOME || {}).person && !mask)
     ) {
       setTimeout(wait, 300);
