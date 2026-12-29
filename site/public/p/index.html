@@ -881,6 +881,10 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 .t-instagram { height: 104%; --rest: -11%; --tilt: -5deg; }
 .t-linkedin { height: 90%; --rest: -17%; --tilt: 5deg; }
 .t-email { height: 74.16%; --rest: -21.8%; --tilt: -4deg; }
+/* a saved name or email picked from the browser's list: no blue box, the page's own paper and ink */
+.input:-webkit-autofill, .input:-webkit-autofill:hover, .input:-webkit-autofill:focus, .input:-webkit-autofill:active, .textarea:-webkit-autofill {
+  -webkit-text-fill-color: #1f1a16; caret-color: #1f1a16; transition: background-color 99999s linear 99999s; }
+.input:autofill { background-image: none; }
 /* the active link is red, the others dark */
 .social a, .social a:hover, .social a:focus-visible { color: #1f1a16; text-shadow: 0 0 14px rgba(178, 52, 31, 0); transition-duration: .3s; }
 .social a.is-active { color: var(--red); text-shadow: 0 0 14px rgba(178, 52, 31, .45); }
