@@ -17,11 +17,7 @@
 .tw-slot.is-open { overflow: visible; }
 .tw-paper { position: absolute; left: 50%; bottom: 0; box-sizing: border-box; width: calc(var(--u) * 56); height: calc(var(--u) * 43.5); margin-left: calc(var(--u) * -28); padding: calc(var(--u) * 5) calc(var(--u) * 5) 0; color: #2a211b;
   font: 400 calc(var(--u) * 3.35) / calc(var(--u) * 5.1) "Special Elite", "Courier New", monospace; white-space: pre; text-align: left; letter-spacing: 0;
-  background:
-    radial-gradient(circle at 80% 85%, transparent 6.6%, rgba(126, 80, 34, .2) 7.2% 7.9%, rgba(126, 80, 34, .05) 8.4%, transparent 9%),
-    radial-gradient(circle at 12% 88%, rgba(122, 76, 32, .3) 0 .5%, transparent 1%), radial-gradient(circle at 91% 58%, rgba(122, 76, 32, .32) 0 .4%, transparent .9%), radial-gradient(circle at 60% 8%, rgba(122, 76, 32, .28) 0 .4%, transparent .8%), radial-gradient(circle at 44% 93%, rgba(122, 76, 32, .26) 0 .6%, transparent 1.1%),
-    linear-gradient(transparent 49.6%, rgba(110, 72, 34, .13) 49.9%, rgba(255, 250, 230, .3) 50.3%, transparent 50.8%),
-    radial-gradient(ellipse at 50% 50%, transparent 52%, rgba(142, 92, 40, .3) 100%), #ecdcb8;
+  background: linear-gradient(90deg, rgba(120, 84, 44, .16), transparent 7% 93%, rgba(120, 84, 44, .18)), radial-gradient(circle at 78% 22%, rgba(150, 108, 58, .14), transparent 24%), #f6eedb;
   box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.4) rgba(40, 28, 16, .3); }
 .tw-paper span { display: block; height: calc(var(--u) * 5.1); }
 .tw-paper span.s { text-align: right; }
@@ -32,49 +28,31 @@
 .tw-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }`;
   const style = document.createElement('style'); style.textContent = css; document.head.append(style);
 
-  /* The machine, about 1925: black enamel with gold lines, nickel-rimmed keys, brass ribbon spools, a wooden space bar. */
-  const key = (x, y, c, red) => `<g class="k" data-k="${c}"><ellipse cx="${x}" cy="${y + 8}" rx="23" ry="21" fill="#000" opacity=".55"/><circle cx="${x}" cy="${y}" r="23" fill="url(#twNickel)"/><circle cx="${x}" cy="${y}" r="19.5" fill="#0c0806"/><circle cx="${x}" cy="${y}" r="18" fill="url(#${red ? 'twRed' : 'twKey'})"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="22" fill="#2a1d12">${c}</text><path d="M${x - 12} ${y - 8}Q${x} ${y - 18} ${x + 12} ${y - 8}" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".5"/></g>`;
-  const rods = (s, y, x0) => [...s].map((c, i) => `<path d="M${x0 + i * 66} ${y}L${500 + (x0 + i * 66 - 500) * .93} 288" stroke="#6d6252" stroke-width="3" opacity=".5"/>`).join('');
-  const row = (s, y, x0) => [...s].map((c, i) => key(x0 + i * 66, y, c)).join('');
-  const ROWS = [['234567890', 312, 236], ['QWERTYUIOP', 358, 203], ['ASDFGHJKL', 404, 226], ['ZXCVBNM', 450, 258]];
+  const key = (x, y, c) => `<g class="k" data-k="${c}"><ellipse cx="${x}" cy="${y + 8}" rx="25" ry="23" fill="#120d0a" opacity=".6"/><circle cx="${x}" cy="${y}" r="25" fill="url(#twChrome)"/><circle cx="${x}" cy="${y}" r="20.5" fill="url(#twKey)"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="22" fill="#2b211a">${c}</text></g>`;
+  const row = (s, y, x0, d) => [...s].map((c, i) => key(x0 + i * d, y, c)).join('');
   const defs = `<defs>
-    <linearGradient id="twBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4038"/><stop offset=".07" stop-color="#241d18"/><stop offset=".45" stop-color="#15100d"/><stop offset=".86" stop-color="#1f1813"/><stop offset="1" stop-color="#080504"/></linearGradient>
-    <linearGradient id="twSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".055" stop-color="#fff2d8" stop-opacity=".3"/><stop offset=".1" stop-color="#fff" stop-opacity="0"/><stop offset=".9" stop-color="#fff" stop-opacity="0"/><stop offset=".95" stop-color="#fff2d8" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-    <linearGradient id="twGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9c982"/><stop offset=".5" stop-color="#b08a43"/><stop offset="1" stop-color="#dcb868"/></linearGradient>
-    <linearGradient id="twNickel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efdd"/><stop offset=".42" stop-color="#a3967f"/><stop offset=".55" stop-color="#5f5444"/><stop offset="1" stop-color="#cdbf a5"/></linearGradient>
-    <linearGradient id="twRoll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#110c09"/><stop offset=".28" stop-color="#584b40"/><stop offset=".5" stop-color="#2b221c"/><stop offset="1" stop-color="#0a0705"/></linearGradient>
-    <linearGradient id="twWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a36b3a"/><stop offset=".35" stop-color="#7d4a24"/><stop offset="1" stop-color="#472612"/></linearGradient>
-    <radialGradient id="twBrass" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#f6dc9d"/><stop offset=".45" stop-color="#bd9449"/><stop offset="1" stop-color="#65461a"/></radialGradient>
-    <radialGradient id="twKey" cx=".5" cy=".35" r=".78"><stop offset="0" stop-color="#f3e6c6"/><stop offset=".7" stop-color="#dcc698"/><stop offset="1" stop-color="#a98d5b"/></radialGradient>
-    <radialGradient id="twRed" cx=".5" cy=".35" r=".78"><stop offset="0" stop-color="#cf5338"/><stop offset=".7" stop-color="#a3361f"/><stop offset="1" stop-color="#611b0c"/></radialGradient></defs>`.replace('#cdbf a5', '#cdbfa5');
-  const bars = Array.from({ length: 33 }, (_, i) => { const t = Math.PI * (1.02 + i / 32 * .96), c = Math.cos(t), n = Math.sin(t); return `<path d="M${500 + c * 62} ${242 + n * 34}L${500 + c * 172} ${242 + n * 112}" stroke="${i % 2 ? '#8f826c' : '#b9ab91'}" stroke-width="3.4"/><path d="M${500 + c * 160} ${242 + n * 104}L${500 + c * 174} ${242 + n * 113}" stroke="#d9ccb2" stroke-width="7"/>`; }).join('');
-  const spool = (x, d) => `<ellipse cx="${x}" cy="176" rx="66" ry="60" fill="#000" opacity=".5"/><circle cx="${x}" cy="166" r="60" fill="url(#twBrass)"/><circle cx="${x}" cy="166" r="60" fill="none" stroke="#4d3412" stroke-width="2.5"/><circle cx="${x}" cy="166" r="50" fill="#1a100b"/><circle cx="${x}" cy="166" r="50" fill="none" stroke="#a3361f" stroke-width="4" opacity=".75"/><circle cx="${x}" cy="166" r="42" fill="url(#twBrass)"/>${[0, 1, 2, 3, 4].map(i => { const t = d + i * Math.PI * .4; return `<circle cx="${x + Math.cos(t) * 26}" cy="${166 + Math.sin(t) * 26}" r="8.5" fill="#1a100b"/>`; }).join('')}<circle cx="${x}" cy="166" r="10" fill="url(#twNickel)"/><path d="M${x - 7} ${162}L${x + 7} ${170}" stroke="#3a3023" stroke-width="3"/>`;
-  const curl = (x, m) => `<g transform="translate(${x} 262) scale(${m} 1)" fill="none" stroke="url(#twGold)" stroke-width="2.6" stroke-linecap="round"><path d="M0 0C24 -16 44 12 66 -3C80 -13 74 -24 64 -19C57 -14 63 -5 71 -8"/><path d="M12 4C32 16 52 4 76 8C98 11 112 0 126 0"/><circle cx="133" cy="0" r="2.4" fill="#d9b566" stroke="none"/></g>`;
+    <linearGradient id="twBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d0583a"/><stop offset=".12" stop-color="#b8432a"/><stop offset=".6" stop-color="#a23720"/><stop offset="1" stop-color="#6d2110"/></linearGradient>
+    <linearGradient id="twDeck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17110e"/><stop offset="1" stop-color="#33271f"/></linearGradient>
+    <linearGradient id="twRoll" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15100d"/><stop offset=".3" stop-color="#5a4d43"/><stop offset=".55" stop-color="#2a211c"/><stop offset="1" stop-color="#0d0907"/></linearGradient>
+    <linearGradient id="twChrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf5e6"/><stop offset=".45" stop-color="#a89c88"/><stop offset=".55" stop-color="#6f6453"/><stop offset="1" stop-color="#d9cdb6"/></linearGradient>
+    <radialGradient id="twKey" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fbf3df"/><stop offset=".75" stop-color="#e6d8b9"/><stop offset="1" stop-color="#bba985"/></radialGradient></defs>`;
+  const bars = Array.from({ length: 21 }, (_, i) => { const a = Math.PI * (1.03 + i / 20 * .94), c = Math.cos(a), s = Math.sin(a); return `<path d="M${500 + c * 40} ${232 + s * 22}L${500 + c * 158} ${232 + s * 88}" stroke="#a1947f" stroke-width="3.2"/>`; }).join('');
   const back = `<svg viewBox="0 0 1000 550" aria-hidden="true">${defs}<g class="car">
-    <path d="M122 70C92 66 70 48 44 6" fill="none" stroke="#3b3126" stroke-width="13" stroke-linecap="round"/><path d="M122 70C92 66 70 48 44 6" fill="none" stroke="url(#twGold)" stroke-width="8" stroke-linecap="round"/><circle cx="43" cy="5" r="11" fill="url(#twNickel)"/>
-    ${[56, 898].map(x => `<rect x="${x}" y="40" width="46" height="76" rx="8" fill="url(#twWood)"/>${[8, 16, 24, 32, 40].map(d => `<path d="M${x + d} 43V113" stroke="#2c160a" stroke-width="2.4" opacity=".7"/>`).join('')}`).join('')}
-    <rect x="100" y="56" width="800" height="44" fill="url(#twNickel)"/><circle cx="116" cy="78" r="26" fill="url(#twBrass)" stroke="#4d3412" stroke-width="2"/><circle cx="884" cy="78" r="26" fill="url(#twBrass)" stroke="#4d3412" stroke-width="2"/>
-    <rect x="134" y="38" width="732" height="80" rx="6" fill="url(#twRoll)"/><path d="M134 40H866" stroke="#8b7c69" stroke-width="2" opacity=".5"/></g></svg>`;
-  const shell = 'M136 124Q138 106 158 106H842Q862 106 864 124C868 246 896 330 946 462Q964 528 912 530H88Q36 528 54 462C104 330 132 246 136 124Z';
+    <path d="M118 62L52 18" stroke="url(#twChrome)" stroke-width="11" stroke-linecap="round"/><circle cx="50" cy="17" r="12" fill="#1d1511"/>
+    <rect x="66" y="46" width="42" height="66" rx="9" fill="url(#twRoll)"/><rect x="892" y="46" width="42" height="66" rx="9" fill="url(#twRoll)"/>
+    <rect x="104" y="58" width="792" height="42" fill="url(#twChrome)"/><rect x="128" y="40" width="744" height="78" rx="8" fill="url(#twRoll)"/></g></svg>`;
   const front = `<svg viewBox="0 0 1000 550" aria-hidden="true">
-    <rect x="92" y="522" width="92" height="22" rx="7" fill="#0a0705"/><rect x="816" y="522" width="92" height="22" rx="7" fill="#0a0705"/>
-    <path d="${shell}" fill="url(#twBody)"/><path d="${shell}" fill="url(#twSide)"/>
-    <path d="${shell}" fill="none" stroke="#a9793d" stroke-width="3" stroke-dasharray="90 60 22 170 48 210 14 120" opacity=".42"/>
-    <path d="M152 132Q154 120 168 120H832Q846 120 848 132C853 250 880 332 928 462Q942 514 902 516H98Q58 514 72 462C120 332 147 250 152 132Z" fill="none" stroke="url(#twGold)" stroke-width="2.8" opacity=".9"/>
-    <path d="M160 138C162 254 136 340 86 466M840 138C838 254 864 340 914 466" fill="none" stroke="url(#twGold)" stroke-width="1.3" opacity=".7"/>
-    <path d="M306 244C306 158 380 98 500 98S694 158 694 244Z" fill="#090604"/><path d="M306 244C306 158 380 98 500 98S694 158 694 244" fill="none" stroke="url(#twNickel)" stroke-width="7"/>${bars}
-    <path d="M430 244C432 208 462 196 500 196S568 208 570 244Z" fill="url(#twNickel)"/><path d="M446 244C448 218 470 208 500 208S552 218 554 244Z" fill="#120c09"/>
-    ${spool(222, .3)}${spool(778, .9)}
-    <path d="M266 128Q372 96 470 99L530 99Q628 96 734 128" fill="none" stroke="#0c0806" stroke-width="12"/><path d="M266 132Q372 101 470 104L530 104Q628 101 734 132" fill="none" stroke="#a3361f" stroke-width="4"/>
-    <path class="arm" d="M500 236L500 90" stroke="#e6dac1" stroke-width="7" stroke-linecap="round"/>
-    <rect x="150" y="88" width="700" height="11" rx="2" fill="url(#twGold)"/>${Array.from({ length: 57 }, (_, i) => `<path d="M${164 + i * 12} ${i % 5 ? 93.5 : 90}V99" stroke="#3a2509" stroke-width="1.6"/>`).join('')}
-    <rect x="476" y="84" width="7" height="20" rx="2" fill="url(#twNickel)"/><rect x="517" y="84" width="7" height="20" rx="2" fill="url(#twNickel)"/>
-    <path d="M292 242H708L716 284H284Z" fill="url(#twBody)"/><path d="M292 243H708" stroke="#8f7a5c" stroke-width="2" opacity=".6"/>
-    <text x="500" y="272" text-anchor="middle" font-family="Special Elite, Courier New, monospace" font-size="27" letter-spacing="3" fill="url(#twGold)">Adhi’s Vision</text>${curl(618, .62)}${curl(382, -.62)}
-    <path d="M150 288H850L902 494Q905 508 888 508H112Q95 508 98 494Z" fill="#0b0705" stroke="#5d482b" stroke-width="2"/>
-    ${ROWS.map(r => rods(...r)).join('')}${ROWS.map(r => row(...r)).join('')}${key(160, 404, '', 1)}${key(826, 404, '', 1)}${key(192, 450, '', 0)}${key(734, 450, '', 0)}${key(800, 450, '', 0)}
-    <g class="k" data-k=" "><rect x="270" y="488" width="460" height="24" rx="11" fill="#000" opacity=".6"/><rect x="270" y="480" width="460" height="26" rx="11" fill="url(#twWood)"/><path d="M288 489Q420 484 560 490T712 488M300 498Q460 494 700 499" fill="none" stroke="#3d1f0e" stroke-width="1.6" opacity=".6"/><path d="M284 484H716" stroke="#e0a970" stroke-width="2" stroke-linecap="round" opacity=".55"/></g>
-    <path d="M118 420l26 -34M128 430l12 -16M868 372l20 34M690 268l14 -9M176 236l10 18" stroke="#c4a67a" stroke-width="1.5" stroke-linecap="round" opacity=".45"/></svg>`;
+    <path d="M312 100H688V236H312Z" fill="#17100c"/>
+    <path d="M96 128Q98 104 124 104H318Q334 104 342 118Q380 190 500 190Q620 190 658 118Q666 104 682 104H876Q902 104 904 128L950 474Q956 536 900 536H100Q44 536 50 474Z" fill="url(#twBody)"/>
+    <path d="M326 102H674L692 236H308Z" fill="#17100c"/>${bars}
+    <path class="arm" d="M500 226L500 92" stroke="#d8cdb8" stroke-width="7" stroke-linecap="round"/>
+    <path d="M298 232H702L714 262H286Z" fill="url(#twBody)"/>
+    <path d="M112 128Q114 118 126 118H312" fill="none" stroke="#f0a184" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M688 118H874Q886 118 888 128" fill="none" stroke="#f0a184" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+    <circle cx="200" cy="176" r="31" fill="#17100c"/><circle cx="200" cy="176" r="31" fill="none" stroke="url(#twChrome)" stroke-width="6"/><circle cx="200" cy="176" r="8" fill="url(#twChrome)"/>
+    <circle cx="800" cy="176" r="31" fill="#17100c"/><circle cx="800" cy="176" r="31" fill="none" stroke="url(#twChrome)" stroke-width="6"/><circle cx="800" cy="176" r="8" fill="url(#twChrome)"/>
+    <path d="M122 266H878L908 488Q911 514 886 514H114Q89 514 92 488Z" fill="url(#twDeck)" stroke="#5f1c0d" stroke-width="4"/>
+    ${row('QWERTYUIOP', 306, 176, 72)}${row('ASDFGHJKL', 366, 212, 72)}${row('ZXCVBNM', 426, 284, 72)}
+    <g class="k" data-k=" "><rect x="290" y="468" width="420" height="30" rx="15" fill="#120d0a" opacity=".6"/><rect x="290" y="461" width="420" height="30" rx="15" fill="url(#twChrome)"/><rect x="295" y="465" width="410" height="21" rx="10" fill="url(#twKey)"/></g></svg>`;
 
   const wait = ms => new Promise(r => setTimeout(r, ms));
   let busy = false;
