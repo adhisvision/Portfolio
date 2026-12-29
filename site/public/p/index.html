@@ -967,6 +967,7 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 
 <script src="guard.js"></script>
 <script src="tv.js"></script>
+<script src="typewriter.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script>
 {
@@ -1404,9 +1405,10 @@ form.addEventListener('submit', async e => {
     const res = await fetch(SEND_TO, { method: 'POST', body: JSON.stringify(out) }).catch(() => { throw new Error(sorry); });   // sent as plain text, as the script expects
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success !== true) throw new Error(sorry);
-    submit.textContent = 'Thank you — I’ll reply soon'; submit.classList.remove('error');
-    form.reset(); clearNote(); cyc.classList.remove('hidden');
-    consent.className = 'consent'; consent.innerHTML = consentHTML;
+    submit.classList.remove('error');
+    const thanks = typeThanks(form, name);   // the typewriter covers the form while it is emptied
+    setTimeout(() => { form.reset(); clearNote(); cyc.classList.remove('hidden'); submit.textContent = 'Get in touch'; consent.className = 'consent'; consent.innerHTML = consentHTML; }, 260);
+    await thanks;
   } catch (err) {
     submit.textContent = 'Try again'; submit.classList.add('error');
     say(err && err.message ? err.message : 'Something went wrong. Please try again.', true);

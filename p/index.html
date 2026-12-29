@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8mbslv">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8mr6dm">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -903,10 +903,10 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 @keyframes key-back { 0% { transform: translateY(var(--t)); } 50% { transform: translateY(-1px); } 78% { transform: translateY(1.5px); } }
 @media (max-width: 809.98px) { .key { margin-top: 18px; } .key .submit { height: 44px; margin-top: 0; font-size: 15px; } .key .submit::before { left: 15px; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my8mbslv">
-<link rel="stylesheet" href="transitions.css?v=my8mbslv">
-<script src="transitions.js?v=my8mbslv"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8mbslv">
+<link rel="stylesheet" href="shared.css?v=my8mr6dm">
+<link rel="stylesheet" href="transitions.css?v=my8mr6dm">
+<script src="transitions.js?v=my8mr6dm"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8mr6dm">
 </head>
 <body>
 <div class="page-top" aria-hidden="true"></div>
@@ -966,8 +966,9 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 <div class="vignette" aria-hidden="true"></div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=my8mbslv"></script>
-<script src="vendor/gsap.min.js?v=my8mbslv"></script>
+<script src="tv.js?v=my8mr6dm"></script>
+<script src="typewriter.js"></script>
+<script src="vendor/gsap.min.js?v=my8mr6dm"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1404,9 +1405,10 @@ form.addEventListener('submit', async e => {
     const res = await fetch(SEND_TO, { method: 'POST', body: JSON.stringify(out) }).catch(() => { throw new Error(sorry); });   // sent as plain text, as the script expects
     const data = await res.json().catch(() => ({}));
     if (!res.ok || data.success !== true) throw new Error(sorry);
-    submit.textContent = 'Thank you — I’ll reply soon'; submit.classList.remove('error');
-    form.reset(); clearNote(); cyc.classList.remove('hidden');
-    consent.className = 'consent'; consent.innerHTML = consentHTML;
+    submit.classList.remove('error');
+    const thanks = typeThanks(form, name);   // the typewriter covers the form while it is emptied
+    setTimeout(() => { form.reset(); clearNote(); cyc.classList.remove('hidden'); submit.textContent = 'Get in touch'; consent.className = 'consent'; consent.innerHTML = consentHTML; }, 260);
+    await thanks;
   } catch (err) {
     submit.textContent = 'Try again'; submit.classList.add('error');
     say(err && err.message ? err.message : 'Something went wrong. Please try again.', true);
@@ -1414,7 +1416,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my8mbslv"></script>
-<script src="smooth.js?v=my8mbslv"></script>
+<script src="vendor/lenis.min.js?v=my8mr6dm"></script>
+<script src="smooth.js?v=my8mr6dm"></script>
 </body>
 </html>
