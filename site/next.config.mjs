@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 import { writeFileSync } from 'node:fs'
-const base = process.env.BASE_PATH ?? '/Portfolio'
+const base = process.env.BASE_PATH ?? ''   // the site is the whole address: https://adhisvision.github.io
 // a new tag on every build, so browsers always fetch the latest screens and scripts (never a cached old copy)
 const build = Date.now().toString(36)
 writeFileSync(new URL('./.build-id', import.meta.url), build)

@@ -12,7 +12,7 @@ type Frame = { el: HTMLIFrameElement; mode: Mode; loaded: boolean; dirty: boolea
 type W = Window & Record<string, any>
 
 const KEYS: Key[] = ['home', 'index', 'about', 'portfolio', 'privacy']
-const ROUTE: Record<Key, string> = { home: '/', index: '/contacts/', about: '/about/', portfolio: '/portfolio/', privacy: '/privacy/' }   // 'index' is the Contacts screen
+const ROUTE: Record<Key, string> = { home: '/home/', index: '/contacts/', about: '/about/', portfolio: '/portfolio/', privacy: '/privacy/' }   // 'index' is the Contacts screen
 const BASE = process.env.NEXT_PUBLIC_BASE || ''
 const keyOf = (path: string): Key => {
   const seg = path.replace(/\/+$/, '').split('/').pop() || ''
@@ -34,6 +34,9 @@ export default function Shell() {
     let busy = false, prepT: number | undefined, n = 0
     // one shared object: a screen that started before this code did already holds it
     const sh = (window as W).__shell = (window as W).__shell || {}
+
+    // the bare address shows Home: give it its own name, /home/
+    if (location.pathname.replace(/\/+$/, '') === BASE) window.history.replaceState(window.history.state, '', BASE + ROUTE.home + location.search + location.hash)
 
     const want = (_k: Key): Mode => 'normal'
     const url = (k: Key, mode: Mode, hidden: boolean, hash = '') =>

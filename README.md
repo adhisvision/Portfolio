@@ -1,6 +1,6 @@
 # Adhithyan Sivakumar — portfolio site
 
-Live: https://adhisvision.github.io/Portfolio/
+Live: https://adhisvision.github.io/home/
 
 The site is a Next.js app (in `site/`) that never reloads between pages: each screen (Contacts, About,
 Portfolio, Privacy) stays live, and moving between them is one continuous animation.
@@ -14,7 +14,7 @@ Portfolio, Privacy) stays live, and moving between them is one continuous animat
 ```bash
 cd site
 npm install
-npm run dev            # http://localhost:3000/Portfolio/
+npm run dev            # http://localhost:3000/
 npm run publish-site   # builds and copies the site to the repository root
 ```
 
