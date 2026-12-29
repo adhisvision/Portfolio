@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="about-tv.webp?v=3">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8oco6f">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8oq9v5">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -911,7 +911,7 @@ body.about { background: var(--paper); }
   /* the television stays: it gets small at the top while the text moves under it (--p: 0 at the top of the page, 1 when small) */
   .tv-stay .stage { position: fixed; z-index: 4; background: none; height: auto; inset: 0 0 auto; height: 60vh; }
   .tv-stay .tvset { transform-origin: 50% 0; transform: translateY(calc(var(--p, 0) * -18px)) scale(calc(1 - var(--p, 0) * .5)); }
-  .tv-stay .stage-top { height: calc(58px + var(--p, 0) * (min(92vw, 520px) * .3325 + 22px)); background: linear-gradient(var(--paper) calc(100% - 22px), rgba(216, 204, 178, 0)); }
+  .tv-stay .stage-top { height: calc(58px + var(--p, 0) * (min(92vw, 520px) * .3325 + 40px)); background: linear-gradient(var(--paper) calc(100% - 46px), rgba(216, 204, 178, .8) calc(100% - 28px), rgba(216, 204, 178, 0)); }
   .lede { font-size: 17.5px; line-height: 1.4; letter-spacing: -0.01em; color: #221d19; text-shadow: 0 0 6px rgba(226, 214, 190, 0.85), 0 0 14px rgba(226, 214, 190, 0.6); }
   .sec { padding-top: 90px; }
   .sec-head { font-size: 15px; font-weight: 400; color: var(--ink-muted); margin-bottom: 30px; }
@@ -944,10 +944,10 @@ body.about { background: var(--paper); }
 }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my8oco6f">
-<link rel="stylesheet" href="transitions.css?v=my8oco6f">
-<script src="transitions.js?v=my8oco6f"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8oco6f">
+<link rel="stylesheet" href="shared.css?v=my8oq9v5">
+<link rel="stylesheet" href="transitions.css?v=my8oq9v5">
+<script src="transitions.js?v=my8oq9v5"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8oq9v5">
 </head>
 <body class="about">
 <div class="stage" aria-hidden="true">
@@ -1025,8 +1025,8 @@ body.about { background: var(--paper); }
 <div class="vignette" aria-hidden="true"></div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=my8oco6f"></script>
-<script src="vendor/gsap.min.js?v=my8oco6f"></script>
+<script src="tv.js?v=my8oq9v5"></script>
+<script src="vendor/gsap.min.js?v=my8oq9v5"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1171,7 +1171,7 @@ else {
 
 }
 </script>
-<script src="vendor/lenis.min.js?v=my8oco6f"></script>
-<script src="smooth.js?v=my8oco6f"></script>
+<script src="vendor/lenis.min.js?v=my8oq9v5"></script>
+<script src="smooth.js?v=my8oq9v5"></script>
 </body>
 </html>

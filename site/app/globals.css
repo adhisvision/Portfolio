@@ -2,4 +2,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0a09; }
 .shell { position: fixed; inset: 0; }
 .shell .screen { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: transparent;
   transform-origin: 50% 50%; will-change: opacity; }
+/* Phones: Chrome on Android hides its address bar while a full-size frame scrolls, and only gives the page its new height once the finger
+   is lifted; until then the dark TV edge stops short of the bottom. One pixel less than full size and the bar stays where it is. */
+@media (pointer: coarse) { .shell .screen { height: calc(100% - 1px); } }
 .words { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); }

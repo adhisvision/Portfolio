@@ -53,5 +53,5 @@
     store.__tv = { key, c };
   }
   let t; draw();
-  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 120); });
+  addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 60); });
 })();
