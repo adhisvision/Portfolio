@@ -19,8 +19,8 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red.webp">
 <link rel="preload" as="image" href="home-red-mask.png">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8e512x">
-<link rel="preload" as="script" href="vendor/three.min.js?v=my8e512x">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8ffyld">
+<link rel="preload" as="script" href="vendor/three.min.js?v=my8ffyld">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -831,10 +831,10 @@ body:not(.about) { padding-top: 0; }
   .foot .ar { display: none; } .foot .ch { display: inline; }
 }
 </style>
-<link rel="stylesheet" href="shared.css?v=my8e512x">
-<link rel="stylesheet" href="transitions.css?v=my8e512x">
-<script src="transitions.js?v=my8e512x"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8e512x">
+<link rel="stylesheet" href="shared.css?v=my8ffyld">
+<link rel="stylesheet" href="transitions.css?v=my8ffyld">
+<script src="transitions.js?v=my8ffyld"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8ffyld">
 </head>
 <body class="home intro">
 <header class="topbar">
@@ -847,9 +847,9 @@ body:not(.about) { padding-top: 0; }
 <h1 class="words" aria-label="2D &amp; motion Designer"><span class="w1">2D</span><span class="amp">&amp;</span><span class="w2">motion</span><span class="w3">Designer</span></h1>
 <a class="foot" href="portfolio.html"><span>Scroll to watch portfolio</span><svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.3"><path class="ar" d="M6 1v12M1.5 8.5 6 13l4.5-4.5"/><path class="ch" d="M.8 5 6 9.6 11.2 5"/></svg></a>
 <div class="vignette" aria-hidden="true"></div>
-<script src="tv.js?v=my8e512x"></script>
-<script src="vendor/gsap.min.js?v=my8e512x"></script>
-<script src="vendor/three.min.js?v=my8e512x"></script>
+<script src="tv.js?v=my8ffyld"></script>
+<script src="vendor/gsap.min.js?v=my8ffyld"></script>
+<script src="vendor/three.min.js?v=my8ffyld"></script>
 <script>
 /* ========== HOME SETTINGS: change the picture and the words here ==========
    image: a wide photo (landscape), in this folder. A dark, warm photo makes the yellow words glow best.
@@ -1229,7 +1229,7 @@ void main(){
     ai.onload = () => { const at = new THREE.Texture(ai); at.colorSpace = THREE.NoColorSpace; at.flipY = false; at.minFilter = at.magFilter = THREE.LinearFilter; at.generateMipmaps = false; at.needsUpdate = true; U.uImg2.value = at; };
     setTimeout(() => { ai.src = H0.aboutImage; }, 1500);
   }
-  window.__homeCover = () => U.uCover.value;   // which part of the photo is on screen (used by ball.js)
+  window.__homeCover = () => U.uCover.value;   // which part of the photo is on screen
   window.__homeFace = () => {   // his face, as a point on the screen (0..1)
     const f = H0.face || [.61, .38], cv = U.uCover.value;
     return [Math.min(.9, Math.max(.1, (f[0] - cv[2]) / cv[0])), Math.min(.9, Math.max(.1, (f[1] - cv[3]) / cv[1]))];
@@ -1267,8 +1267,7 @@ void main(){
   }
 })();
 </script>
-<script src="vendor/lenis.min.js?v=my8e512x"></script>
-<script src="smooth.js?v=my8e512x"></script>
-<script>addEventListener('load', () => setTimeout(() => { const s = document.createElement('script'); s.src = 'ball.js'; document.body.appendChild(s); }, 400));   /* the flying ball: remove this line to take it away */</script>
+<script src="vendor/lenis.min.js?v=my8ffyld"></script>
+<script src="smooth.js?v=my8ffyld"></script>
 </body>
 </html>
