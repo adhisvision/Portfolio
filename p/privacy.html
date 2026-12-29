@@ -6,8 +6,8 @@
 /* The mouse: the arrow of an old computer, in pixels; over anything clickable, and while the button is down, the old pointing hand. Our own
    drawings. It stands first in every page, so the normal arrow never shows before it (the same lines are in lib/mouse.ts). */
 @media (hover: hover) and (pointer: fine) {
-  html, html * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoklEQVR4XtXW3QqAIAwF4Bm9/ysv/JksKNTSnXnAq4za14wREXFZkByQp6roF4BI+BFg5rSse8KPgMRawp+AtYRfASsJ/wKrJfYRWCWxn8BsiX0FZknABc7RkSyE0LolDRVE1NwY41dAKi1T0lO6KmwFLhCryINgngf1N5YKb9clqhd+ScAF6imYVdFo4AK1BzrO7ZJecCHQG/nDveXTaYALXJPaVgbaS5dmAAAAAElFTkSuQmCC) 1 1, default !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoklEQVR4XtXW3QqAIAwF4Bm9/ysv/JksKNTSnXnAq4za14wREXFZkByQp6roF4BI+BFg5rSse8KPgMRawp+AtYRfASsJ/wKrJfYRWCWxn8BsiX0FZknABc7RkSyE0LolDRVE1NwY41dAKi1T0lO6KmwFLhCryINgngf1N5YKb9clqhd+ScAF6imYVdFo4AK1BzrO7ZJecCHQG/nDveXTaYALXJPaVgbaS5dmAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABI0lEQVR4Xu2b0Q7CIBRDwfj/v4zxEZihBGF3bc+biTHatEeMW04plVSTm8fUvKg/HYADAEKi5rv31gEt1E6Qb4ADoB44QOeAUmol5NwpgMoJ8g1wAMBMqBk6oDsUkDlBvgEOgHrgANMOYHOCfAMcADATapYd8HQnyDfAAVAPHODvDniaE+Qb4ACAmVCz3QHRnSDfAAdAPXCA4w6I5gT5BjgAYCbU3O6Au50g3wAHQD1wgDfwnCUu/kucZet1jPINcACzfWRj2gHtpttrigBCXWMk3wAHAFSWmuFvAeCaoOp7euQE4PWOIt8AB3C0bwHpzgHRNrob+QY4gN0Vi87VPUOrZ/VHnQvkG+AAom90N6t7v2J0H+KIHe/pJ/INcACjPrLzAS+UNIIxpEn4AAAAAElFTkSuQmCC) 2x) 1 1, default !important; }
-  html :is(a, button, label.field, [role=button], canvas.is-hot), html :is(a, button, label.field, [role=button]) *, html:active, html:active * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAtUlEQVR4Xu2X0QrAIAgA59j//3KjwFhiaeVmwe5xFOiV5uCQCWQJyFv0nPql79DKJmUeQikAIG8xMeFu4A/gN3BNFJdJf3A/gmEDTH+gRpBmv9jXQA2FmcLIEgZMbrMEmgHIdyWZWMJAgomQhZ4xUvsusY4Bmsnj3Z9CMuNuIAYQbyPEjK2y7sHdANen2VnQCjpTuhsYfg17qU3T7ga4AD6tCncDmr+bqaqonT2yjwEDWNvuBm5eJCxUMIo0vgAAAABJRU5ErkJggg==) 9 1, pointer !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAtUlEQVR4Xu2X0QrAIAgA59j//3KjwFhiaeVmwe5xFOiV5uCQCWQJyFv0nPql79DKJmUeQikAIG8xMeFu4A/gN3BNFJdJf3A/gmEDTH+gRpBmv9jXQA2FmcLIEgZMbrMEmgHIdyWZWMJAgomQhZ4xUvsusY4Bmsnj3Z9CMuNuIAYQbyPEjK2y7sHdANen2VnQCjpTuhsYfg17qU3T7ga4AD6tCncDmr+bqaqonT2yjwEDWNvuBm5eJCxUMIo0vgAAAABJRU5ErkJggg==) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABQElEQVR4Xu2awQ7DIAxDy7T//2Wm3gZMDWkaSGa/YzWVYRwTUMthpwqvKPYh/Hj5vToHFCDHOvlxpz6bmq/1OgJKGYa4M6Yb8A6gAG7eSgIFSLJQblAAN2mTQAGSLJQbFMBN2iS8N/zP68PDsfasAO8ACrChBEKxPAMm7g+kjOgx3S/AO4AChCrIDSzPAC0PZMZlRsA7gAJoLflvnBkg7bumfXY1fWaUMvQVzXzgHUABVls0GkMfMFFDKqR9vEf7eyvwDqAAVgtlRzwL/MiEUHO2Zga8AyhAKD9v4MyApqj73tlaY9GBdwAFiG5Rb2Y2ddV3gdGQvlOEdwAFiGbZ1YhngWxINd8D7wAKkM3iTzPTBwzXdt8Pop0VmAFK4EsAXoA7GRAqE7Q1zz6gA74E4AV4PAMCoJoTvAMoQADLbuUDgbQ0hW9fAu0AAAAASUVORK5CYII=) 2x) 9 1, pointer !important; }
+  html, html * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA20lEQVR42rWVQQ6DIBBFH+gV3HfvIcrNGG6Gl/A60w01aqvFOvyEEALhz3+TQAco4IBMA/kyB0BaGLiSYL22TyAiqCrFzDRJB0gIgRACzjmGYXDzPD+seuLXixgj4zg+gWjd5I2JJa4Nok33jXD5ow0rXP5s0wLXISIrXL7m0B1cvvbgv7iqEN3B5a9Gvoqrr636QAqkM2QfBtM0kXMmxo8CpwMkPzGpiOhbIqKArnX32VgMdhd9Nb56eQ+Q85IyWX+di0ExafJtnvGVu/3oa7CklGglKRXvR3WCF5w/nWtOpwkgAAAAAElFTkSuQmCC) 1 1, default !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA20lEQVR42rWVQQ6DIBBFH+gV3HfvIcrNGG6Gl/A60w01aqvFOvyEEALhz3+TQAco4IBMA/kyB0BaGLiSYL22TyAiqCrFzDRJB0gIgRACzjmGYXDzPD+seuLXixgj4zg+gWjd5I2JJa4Nok33jXD5ow0rXP5s0wLXISIrXL7m0B1cvvbgv7iqEN3B5a9Gvoqrr636QAqkM2QfBtM0kXMmxo8CpwMkPzGpiOhbIqKArnX32VgMdhd9Nb56eQ+Q85IyWX+di0ExafJtnvGVu/3oa7CklGglKRXvR3WCF5w/nWtOpwkgAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAoUlEQVR42u3ZQQrAIAxE0aT0/le2S9suirRVZ+TPWhDhEUOSEVGiJsMsW5jH/gF5IxRunCAkRaiUqikzLThBSJbQ5ZAwJwhZEFLmBCE7QmqcIGRNSIEThJYhNIsThJYkNJIThJYn1JsThGZn78SjJb9MxSFkQejMo7FS0U7zkT18OlKjSAhJVSGXpQaElNes+bafmVWRIKRA6EvK4PsgJJcDf6M0YvkBgR4AAAAASUVORK5CYII=) 2x) 1 1, default !important; }
+  html :is(a, button, label.field, [role=button], canvas.is-hot), html :is(a, button, label.field, [role=button]) *, html:active, html:active * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 7 1, pointer !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArUlEQVR42u3Z0QqAIAyF4Z3o/V/Z7kWFWebUf5cR0fBjzinzR6o8l02IyxaP5ROQl01KZUGSpnCCEAmQAAmQwNkJ3IO++1u/BKEtCTX6pfRhfwahravQCGaCUFRCoQ7pNWYZLUEoZBVqLFl3VfG+Qy+0zUaWcZq+wUEoMiGVKs+IisEK2GHT6VCcatNvCB17InvDhiq05R0ZhCDUMXkewcl7XQuhpQlF+D8IzY4HvG80ZTjosFkAAAAASUVORK5CYII=) 2x) 7 1, pointer !important; }
   html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
   a, img { -webkit-user-drag: none; }
 }
@@ -17,7 +17,7 @@
 
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8ffyld">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8gkjuy">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -782,10 +782,10 @@ body:not(.about) { padding-top: 48px; }
 .privacy h1{font-family:var(--font-display);font-weight:600;font-size:58px;line-height:1;letter-spacing:-0.045em;color:var(--red);text-shadow:0 0 14px rgba(178,52,31,.45);margin:0 0 40px}
 .privacy a{text-decoration-color:var(--line);text-underline-offset:3px}.privacy a:hover{color:var(--red)}
 </style>
-<link rel="stylesheet" href="shared.css?v=my8ffyld">
-<link rel="stylesheet" href="transitions.css?v=my8ffyld">
-<script src="transitions.js?v=my8ffyld"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8ffyld">
+<link rel="stylesheet" href="shared.css?v=my8gkjuy">
+<link rel="stylesheet" href="transitions.css?v=my8gkjuy">
+<script src="transitions.js?v=my8gkjuy"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8gkjuy">
 </head>
 <body>
 <header class="topbar">
@@ -800,9 +800,9 @@ body:not(.about) { padding-top: 48px; }
   <p>To have your message or recording deleted, reply to my email or reach me through any of the links on the <a href="index.html">contact page</a>.</p>
 </main>
 <div class="vignette" aria-hidden="true"></div>
-<script src="tv.js?v=my8ffyld"></script>
-<script src="vendor/gsap.min.js?v=my8ffyld"></script>
-<script src="vendor/lenis.min.js?v=my8ffyld"></script>
-<script src="smooth.js?v=my8ffyld"></script>
+<script src="tv.js?v=my8gkjuy"></script>
+<script src="vendor/gsap.min.js?v=my8gkjuy"></script>
+<script src="vendor/lenis.min.js?v=my8gkjuy"></script>
+<script src="smooth.js?v=my8gkjuy"></script>
 </body>
 </html>
