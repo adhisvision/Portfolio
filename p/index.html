@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8jlgwh">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8jrdbg">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -903,10 +903,10 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 @keyframes key-back { 0% { transform: translateY(var(--t)); } 50% { transform: translateY(-1px); } 78% { transform: translateY(1.5px); } }
 @media (max-width: 809.98px) { .key { margin-top: 18px; } .key .submit { height: 44px; margin-top: 0; font-size: 15px; } .key .submit::before { left: 15px; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my8jlgwh">
-<link rel="stylesheet" href="transitions.css?v=my8jlgwh">
-<script src="transitions.js?v=my8jlgwh"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8jlgwh">
+<link rel="stylesheet" href="shared.css?v=my8jrdbg">
+<link rel="stylesheet" href="transitions.css?v=my8jrdbg">
+<script src="transitions.js?v=my8jrdbg"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8jrdbg">
 </head>
 <body>
 <div class="page-top" aria-hidden="true"></div>
@@ -965,8 +965,8 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my8jlgwh"></script>
-<script src="vendor/gsap.min.js?v=my8jlgwh"></script>
+<script src="tv.js?v=my8jrdbg"></script>
+<script src="vendor/gsap.min.js?v=my8jrdbg"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1154,8 +1154,22 @@ img.src = PORTRAIT;
     });
   };
   const later = ms => { clearTimeout(wait); wait = setTimeout(draw, ms); };
-  const pick = a => { if (busy()) return; load(); active = a.dataset.thing; clearTimeout(wait); draw(); };
+  let since = -1e4;   // when the picture last changed
+  const pick = a => { if (busy()) return; load(); if (active !== a.dataset.thing) since = performance.now(); active = a.dataset.thing; clearTimeout(wait); draw(); };
   links.forEach(a => { a.addEventListener('pointerenter', () => pick(a)); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) pick(a); }); });
+  // phones have no hover: a tap first brings the link's own picture up, gives it a moment to be seen, and then opens the link
+  let finger = false, going = 0;
+  links.forEach(a => {
+    a.addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; });
+    a.addEventListener('click', e => {
+      if (!finger || e.detail === 0) return;   // a mouse or a keyboard: straight on, as always
+      e.preventDefault(); pick(a); clearTimeout(going);
+      going = setTimeout(() => {
+        const w = a.target === '_blank' ? window.open(a.href, '_blank') : null;
+        if (w) { try { w.opener = null; } catch {} } else window.top.location.href = a.href;   // no new tab allowed: the same one
+      }, Math.max(500, 950 - (performance.now() - since)));   // (Safari lets a tap open a tab for one second)
+    });
+  });
   new MutationObserver(() => busy() ? draw() : later(120)).observe(root, { attributes: true, attributeFilter: ['class'] });
   const wrap = (k, f) => { const o = window[k]; if (o) window[k] = function () { const r = o.apply(this, arguments); f(); return r; }; };
   wrap('__shellActivate', () => later(450)); wrap('__shellSleep', () => { active = 'phone'; draw(); });   // Phone comes first on every visit
@@ -1402,7 +1416,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my8jlgwh"></script>
-<script src="smooth.js?v=my8jlgwh"></script>
+<script src="vendor/lenis.min.js?v=my8jrdbg"></script>
+<script src="smooth.js?v=my8jrdbg"></script>
 </body>
 </html>

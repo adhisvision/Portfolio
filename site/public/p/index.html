@@ -1154,8 +1154,22 @@ img.src = PORTRAIT;
     });
   };
   const later = ms => { clearTimeout(wait); wait = setTimeout(draw, ms); };
-  const pick = a => { if (busy()) return; load(); active = a.dataset.thing; clearTimeout(wait); draw(); };
+  let since = -1e4;   // when the picture last changed
+  const pick = a => { if (busy()) return; load(); if (active !== a.dataset.thing) since = performance.now(); active = a.dataset.thing; clearTimeout(wait); draw(); };
   links.forEach(a => { a.addEventListener('pointerenter', () => pick(a)); a.addEventListener('focus', () => { if (a.matches(':focus-visible')) pick(a); }); });
+  // phones have no hover: a tap first brings the link's own picture up, gives it a moment to be seen, and then opens the link
+  let finger = false, going = 0;
+  links.forEach(a => {
+    a.addEventListener('pointerdown', e => { finger = e.pointerType !== 'mouse'; });
+    a.addEventListener('click', e => {
+      if (!finger || e.detail === 0) return;   // a mouse or a keyboard: straight on, as always
+      e.preventDefault(); pick(a); clearTimeout(going);
+      going = setTimeout(() => {
+        const w = a.target === '_blank' ? window.open(a.href, '_blank') : null;
+        if (w) { try { w.opener = null; } catch {} } else window.top.location.href = a.href;   // no new tab allowed: the same one
+      }, Math.max(500, 950 - (performance.now() - since)));   // (Safari lets a tap open a tab for one second)
+    });
+  });
   new MutationObserver(() => busy() ? draw() : later(120)).observe(root, { attributes: true, attributeFilter: ['class'] });
   const wrap = (k, f) => { const o = window[k]; if (o) window[k] = function () { const r = o.apply(this, arguments); f(); return r; }; };
   wrap('__shellActivate', () => later(450)); wrap('__shellSleep', () => { active = 'phone'; draw(); });   // Phone comes first on every visit
