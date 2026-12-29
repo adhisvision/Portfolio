@@ -34,3 +34,7 @@ To add a project: put the film in `p/work/<name>-film.mp4` and a clean still of 
 - `site/lib/boot.ts` opens the first screen straight from the HTML; the app's own code starts after it has loaded.
 - Fonts are served from `site/public/p/fonts/`; pictures are WebP (the JPGs are kept as the originals).
 - `site/public/p/tv.js` draws the TV frame once and every screen reuses it.
+
+## Copyright
+
+© 2026 Adhithyan Sivakumar. All rights reserved. The code, images and videos are not free to use; see [LICENSE](LICENSE).

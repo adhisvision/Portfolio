@@ -13,3 +13,6 @@
 .topbar > a:first-child { white-space: nowrap; }
 @media (max-width: 359.98px) { .topbar { font-size: 11px !important; padding-left: 14px !important; padding-right: 14px !important; }
   .filters .tabs { font-size: 12px; column-gap: 11px; } }
+
+/* pictures and films: no save menu on a long press, no dragging out */
+img, video, canvas { -webkit-touch-callout: none; -webkit-user-drag: none; }
