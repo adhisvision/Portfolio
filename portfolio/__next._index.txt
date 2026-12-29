@@ -8,8 +8,8 @@
   html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
   a, img { -webkit-user-drag: none; }
 }5:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/0u827me_ac_po.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3v6f3i2mbg53b.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],"$L3"]}]]}],"p":"$@4","v":null,"s":"$5"}}},"u":"$@6","b":"9-561egIw03f3VQttarhV"}
-7:"/Portfolio/_next/static/chunks/3v6f3i2mbg53b.js"
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/Portfolio/_next/static/chunks/0u827me_ac_po.css","precedence":"next"}],["$","script","script-0",{"src":"/Portfolio/_next/static/chunks/3g2c1l1hch1qu.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],"$L3"]}]]}],"p":"$@4","v":null,"s":"$5"}}},"u":"$@6","b":"fiNfg4aAHefUvCcYyWROs"}
+7:"/Portfolio/_next/static/chunks/3g2c1l1hch1qu.js"
 8:I[40253,["$7"],"default"]
 a:I[39756,["$7"],"default"]
 b:I[37457,["$7"],"default"]
@@ -24,7 +24,7 @@ b:I[37457,["$7"],"default"]
   el.setAttribute('allow', 'autoplay; fullscreen; microphone; camera');
   el.style.zIndex = '2'; el.style.opacity = '1';
   el.addEventListener('load', function () { if (b.loaded) return; b.loaded = true; if (b.onload) b.onload(); });
-  el.src = '/Portfolio/p/' + key + '.html?v=my8gkjuy&shell=1&n=0' + location.hash;
+  el.src = '/Portfolio/p/' + key + '.html?v=my8hh8em&shell=1&n=0' + location.hash;
   el.style.pointerEvents = 'none';   // until the page is really there, the mouse belongs to this one: an empty frame would show the normal arrow
   root.appendChild(el);
   var t = setInterval(function () { try { var d = el.contentDocument; if (d && d.body && d.head.querySelector('style')) { clearInterval(t); if (el.style.pointerEvents === 'none' && el.style.opacity !== '0') el.style.pointerEvents = 'auto'; } } catch (e) { clearInterval(t); el.style.pointerEvents = 'auto'; } }, 30);
