@@ -8,8 +8,8 @@
   html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
   a, img { -webkit-user-drag: none; }
 }6:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/10849nhm91yho.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/0xom929x2d6s1.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":"$@5","v":null,"s":"$6"}}},"u":"$@7","b":"zgoZN-DaeZcmCQKUaSbmD"}
-8:"/_next/static/chunks/0xom929x2d6s1.js"
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/10849nhm91yho.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/3q4w0nzp83376.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":"$@5","v":null,"s":"$6"}}},"u":"$@7","b":"ckXR0jL7U0qC8aEhuKhX0"}
+8:"/_next/static/chunks/3q4w0nzp83376.js"
 9:I[40253,["$8"],"default"]
 b:I[39756,["$8"],"default"]
 c:I[37457,["$8"],"default"]
@@ -25,7 +25,7 @@ a:T618,(function () {
   el.setAttribute('allow', 'autoplay; fullscreen; microphone; camera');
   el.style.zIndex = '2'; el.style.opacity = '1';
   el.addEventListener('load', function () { if (b.loaded) return; b.loaded = true; if (b.onload) b.onload(); });
-  el.src = '/p/' + key + '.html?v=my8jgflo&shell=1&n=0' + location.hash;
+  el.src = '/p/' + key + '.html?v=my8jlgwh&shell=1&n=0' + location.hash;
   el.style.pointerEvents = 'none';   // until the page is really there, the mouse belongs to this one: an empty frame would show the normal arrow
   root.appendChild(el);
   var t = setInterval(function () { try { var d = el.contentDocument; if (d && d.body && d.head.querySelector('style')) { clearInterval(t); if (el.style.pointerEvents === 'none' && el.style.opacity !== '0') el.style.pointerEvents = 'auto'; } } catch (e) { clearInterval(t); el.style.pointerEvents = 'auto'; } }, 30);

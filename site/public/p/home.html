@@ -801,7 +801,7 @@ body:not(.about) { padding-top: 0; }
 /* measured from the reference at 1920 px: the name and the words share one line, ~34% down the page */
 .name span { display: inline-block; opacity: 0; }
 .name { position: fixed; z-index: 4; left: 3.6vw; top: 34vh; transform: translateY(-50%); margin: 0; font-family: var(--font-display); font-weight: 600; color: #fff;
-  font-size: clamp(34px, 5.1vw, 106px); letter-spacing: -0.045em; line-height: 1; pointer-events: none; text-shadow: 0 0 .1em rgba(255, 255, 255, .4), 0 0 .3em rgba(255, 255, 255, .16); opacity: 0; }
+  font-size: clamp(34px, 5.1vw, 106px); letter-spacing: -0.045em; line-height: 1.02; pointer-events: none; text-shadow: 0 0 .1em rgba(255, 255, 255, .4), 0 0 .3em rgba(255, 255, 255, .16); opacity: 0; }
 .name.ready { opacity: 1; }
 .home.intro, .home.intro #stage { background: #232323; }
 .home.intro .shade { opacity: 0; }
@@ -822,7 +822,7 @@ body:not(.about) { padding-top: 0; }
 .foot .ch { display: none; }
 .home:not(.intro) .foot { opacity: 1; }
 @media (max-width: 809.98px) {
-  .name { top: 45vh; left: 4.3vw; font-size: 9vw; }   /* on his dark shirt, clear of his face */
+  .name { top: 45vh; left: 4.3vw; font-size: min(15vw, 9.4vh); }   /* on his dark shirt, clear of his face */
   /* the words step down over the photo, clear of his face (measured from the client's phone reference) */
   .words { top: 0; height: 100vh; font-size: min(15vw, 9.4vh); }
   .words .w1 { left: 4.3vw; top: 33.5vh; }
@@ -840,7 +840,7 @@ body:not(.about) { padding-top: 0; }
 </head>
 <body class="home intro">
 <header class="topbar">
-  <a href="home.html" aria-current="page">Adhithyan <br>Sivakumar</a>
+  <a href="home.html" aria-current="page">Adhithyan Sivakumar</a>
   <nav aria-label="Main"><a href="portfolio.html">Portfolio,</a><a href="about.html">About,</a><a href="index.html">Contacts</a></nav>
 </header>
 <canvas id="stage" aria-hidden="true"></canvas>
@@ -882,7 +882,7 @@ window.HOME = {
   const H0 = window.HOME || {};
   const nameEl = document.querySelector('.name'), words = [...document.querySelectorAll('.words span')];
   if (H0.name) nameEl.textContent = H0.name;
-  nameEl.innerHTML = nameEl.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join(' ');
+  nameEl.innerHTML = nameEl.textContent.trim().split(/\s+/).map(w => '<span>' + w + '</span>').join('<br>');   // two lines: first name, then surname
   const nameWords = [...nameEl.querySelectorAll('span')];
   nameEl.classList.add('ready');
   if (H0.words) H0.words.forEach((w, i) => { if (words[i]) words[i].textContent = w; });

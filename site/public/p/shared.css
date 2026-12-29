@@ -10,6 +10,6 @@
   .views button::after { inset: -12px -5px; }
 }
 /* very narrow phones: the name stays on one line */
-.topbar > a:first-child { white-space: nowrap; line-height: 1.12; }   /* his name, in two lines */
+.topbar > a:first-child { white-space: nowrap; }
 @media (max-width: 359.98px) { .topbar { font-size: 11px !important; padding-left: 14px !important; padding-right: 14px !important; }
   .filters .tabs { font-size: 12px; column-gap: 11px; } }
