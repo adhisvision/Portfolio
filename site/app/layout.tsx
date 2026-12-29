@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata, Viewport } from 'next'
 import Shell from '../components/Shell'
 import { boot } from '../lib/boot'
+import { mouse } from '../lib/mouse'
 
 export const metadata: Metadata = {
   title: 'Adhithyan Sivakumar — 2D & motion animator',
@@ -12,6 +13,9 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, view
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <style dangerouslySetInnerHTML={{ __html: mouse }} />
+      </head>
       <body>
         <Shell />
         <script dangerouslySetInnerHTML={{ __html: boot }} />

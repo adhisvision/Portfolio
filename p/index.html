@@ -2,13 +2,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<style>
+/* The mouse: the arrow of an old computer, in pixels; over anything clickable, and while the button is down, the old pointing hand. Our own
+   drawings. It stands first in every page, so the normal arrow never shows before it (the same lines are in lib/mouse.ts). */
+@media (hover: hover) and (pointer: fine) {
+  html, html * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoklEQVR4XtXW3QqAIAwF4Bm9/ysv/JksKNTSnXnAq4za14wREXFZkByQp6roF4BI+BFg5rSse8KPgMRawp+AtYRfASsJ/wKrJfYRWCWxn8BsiX0FZknABc7RkSyE0LolDRVE1NwY41dAKi1T0lO6KmwFLhCryINgngf1N5YKb9clqhd+ScAF6imYVdFo4AK1BzrO7ZJecCHQG/nDveXTaYALXJPaVgbaS5dmAAAAAElFTkSuQmCC) 1 1, default !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAoklEQVR4XtXW3QqAIAwF4Bm9/ysv/JksKNTSnXnAq4za14wREXFZkByQp6roF4BI+BFg5rSse8KPgMRawp+AtYRfASsJ/wKrJfYRWCWxn8BsiX0FZknABc7RkSyE0LolDRVE1NwY41dAKi1T0lO6KmwFLhCryINgngf1N5YKb9clqhd+ScAF6imYVdFo4AK1BzrO7ZJecCHQG/nDveXTaYALXJPaVgbaS5dmAAAAAElFTkSuQmCC) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABI0lEQVR4Xu2b0Q7CIBRDwfj/v4zxEZihBGF3bc+biTHatEeMW04plVSTm8fUvKg/HYADAEKi5rv31gEt1E6Qb4ADoB44QOeAUmol5NwpgMoJ8g1wAMBMqBk6oDsUkDlBvgEOgHrgANMOYHOCfAMcADATapYd8HQnyDfAAVAPHODvDniaE+Qb4ACAmVCz3QHRnSDfAAdAPXCA4w6I5gT5BjgAYCbU3O6Au50g3wAHQD1wgDfwnCUu/kucZet1jPINcACzfWRj2gHtpttrigBCXWMk3wAHAFSWmuFvAeCaoOp7euQE4PWOIt8AB3C0bwHpzgHRNrob+QY4gN0Vi87VPUOrZ/VHnQvkG+AAom90N6t7v2J0H+KIHe/pJ/INcACjPrLzAS+UNIIxpEn4AAAAAElFTkSuQmCC) 2x) 1 1, default !important; }
+  html :is(a, button, label.field, [role=button], canvas.is-hot), html :is(a, button, label.field, [role=button]) *, html:active, html:active * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAtUlEQVR4Xu2X0QrAIAgA59j//3KjwFhiaeVmwe5xFOiV5uCQCWQJyFv0nPql79DKJmUeQikAIG8xMeFu4A/gN3BNFJdJf3A/gmEDTH+gRpBmv9jXQA2FmcLIEgZMbrMEmgHIdyWZWMJAgomQhZ4xUvsusY4Bmsnj3Z9CMuNuIAYQbyPEjK2y7sHdANen2VnQCjpTuhsYfg17qU3T7ga4AD6tCncDmr+bqaqonT2yjwEDWNvuBm5eJCxUMIo0vgAAAABJRU5ErkJggg==) 9 1, pointer !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAtUlEQVR4Xu2X0QrAIAgA59j//3KjwFhiaeVmwe5xFOiV5uCQCWQJyFv0nPql79DKJmUeQikAIG8xMeFu4A/gN3BNFJdJf3A/gmEDTH+gRpBmv9jXQA2FmcLIEgZMbrMEmgHIdyWZWMJAgomQhZ4xUvsusY4Bmsnj3Z9CMuNuIAYQbyPEjK2y7sHdANen2VnQCjpTuhsYfg17qU3T7ga4AD6tCncDmr+bqaqonT2yjwEDWNvuBm5eJCxUMIo0vgAAAABJRU5ErkJggg==) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABQElEQVR4Xu2awQ7DIAxDy7T//2Wm3gZMDWkaSGa/YzWVYRwTUMthpwqvKPYh/Hj5vToHFCDHOvlxpz6bmq/1OgJKGYa4M6Yb8A6gAG7eSgIFSLJQblAAN2mTQAGSLJQbFMBN2iS8N/zP68PDsfasAO8ACrChBEKxPAMm7g+kjOgx3S/AO4AChCrIDSzPAC0PZMZlRsA7gAJoLflvnBkg7bumfXY1fWaUMvQVzXzgHUABVls0GkMfMFFDKqR9vEf7eyvwDqAAVgtlRzwL/MiEUHO2Zga8AyhAKD9v4MyApqj73tlaY9GBdwAFiG5Rb2Y2ddV3gdGQvlOEdwAFiGbZ1YhngWxINd8D7wAKkM3iTzPTBwzXdt8Pop0VmAFK4EsAXoA7GRAqE7Q1zz6gA74E4AV4PAMCoJoTvAMoQADLbuUDgbQ0hW9fAu0AAAAASUVORK5CYII=) 2x) 9 1, pointer !important; }
+  html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
+  a, img { -webkit-user-drag: none; }
+}
+</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contact — Adhithyan Sivakumar</title>
 <meta name="claude:search" content="A contact page for a 2D and motion animator's portfolio, on warm beige paper with a dark lens vignette. A dot-drawn portrait darkens like ink around the cursor, big glowing red links lead to phone, Instagram, LinkedIn and email, and a form with cycling reply-to examples collects project enquiries.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="contact/phone.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8dgzjf">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8e512x">
 <style>
 /* VOICE: quiet studio note, warm and tactile
    IDEA: a printed contact card under a camera lens
@@ -891,10 +901,10 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 @keyframes key-back { 0% { transform: translateY(var(--t)); } 50% { transform: translateY(-1px); } 78% { transform: translateY(1.5px); } }
 @media (max-width: 809.98px) { .key { margin-top: 18px; } .key .submit { height: 44px; margin-top: 0; font-size: 15px; } .key .submit::before { left: 15px; } }
 </style>
-<link rel="stylesheet" href="shared.css?v=my8dgzjf">
-<link rel="stylesheet" href="transitions.css?v=my8dgzjf">
-<script src="transitions.js?v=my8dgzjf"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8dgzjf">
+<link rel="stylesheet" href="shared.css?v=my8e512x">
+<link rel="stylesheet" href="transitions.css?v=my8e512x">
+<script src="transitions.js?v=my8e512x"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8e512x">
 </head>
 <body>
 <div class="page-top" aria-hidden="true"></div>
@@ -953,8 +963,8 @@ html.pt-leave .things img.is-out { animation-duration: .26s; }
 </main>
 <div class="vignette" aria-hidden="true"></div>
 
-<script src="tv.js?v=my8dgzjf"></script>
-<script src="vendor/gsap.min.js?v=my8dgzjf"></script>
+<script src="tv.js?v=my8e512x"></script>
+<script src="vendor/gsap.min.js?v=my8e512x"></script>
 <script>
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1390,8 +1400,7 @@ form.addEventListener('submit', async e => {
 });
 }
 </script>
-<script src="vendor/lenis.min.js?v=my8dgzjf"></script>
-<script src="smooth.js?v=my8dgzjf"></script>
-<script src="mouse.js?v=5"></script>
+<script src="vendor/lenis.min.js?v=my8e512x"></script>
+<script src="smooth.js?v=my8e512x"></script>
 </body>
 </html>
