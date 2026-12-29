@@ -1367,10 +1367,9 @@ for (const [input, kind] of [['voiceFile', 'voice'], ['videoFile', 'video']]) {
 }
 
 /* ---------- Submit ----------
-   Set CONTACT_EMAIL to your inbox to switch sending on. Messages (and voice/video notes as
-   attachments) are delivered by FormSubmit (formsubmit.co); the first message asks you to
-   confirm the address by email. */
-const CONTACT_EMAIL = 'adhis.vision@gmail.com';
+   Messages (and voice/video notes as attachments) go to the small Google script in his own
+   account (script.google.com), which emails them to adhis.vision@gmail.com. */
+const SEND_TO = 'https://script.google.com/macros/s/AKfycbylu1x4UG4NzjVN6rabtyiA8AWcWRe6dZCXsqx399pIgNPL6TqbbaiWdzcbnEM_dXYWTw/exec';
 const form = document.getElementById('form'), submit = document.getElementById('submit'), consent = document.getElementById('consent');
 /* the key always goes fully in, even on the quickest click or tap, then springs back */
 (function () {
@@ -1390,21 +1389,20 @@ form.addEventListener('submit', async e => {
   const name = String(fd.get('name') || '').trim(), replyTo = String(fd.get('replyTo') || '').trim(), message = String(fd.get('message') || '').trim();
   if (!name || !replyTo) { say('Please add your name and where I should reply.', true); return; }
   if (!message && !note) { say('Tell me about your project — write it, or record a voice or video note.', true); return; }
-  if (!CONTACT_EMAIL) { say('Sending isn’t switched on yet. Please reach out through the links above.', true); return; }
   submit.disabled = true; submit.textContent = 'Sending…';
   try {
-    const out = new FormData();
-    out.append('Name', name); out.append('Reply to', replyTo); out.append('Message', message || '(voice/video note)');
-    out.append('_subject', 'New enquiry from ' + name); out.append('_template', 'table'); out.append('_captcha', 'false');
-    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(replyTo)) out.append('_replyto', replyTo);
+    const out = { name, replyTo, message };
     if (note) {
       if (note.blob.size > 10 * 1024 * 1024) throw new Error('That recording is too large to send. Please record a shorter one.');
-      const ext = (note.blob.type.includes('mp4') ? (note.kind === 'video' ? 'mp4' : 'm4a') : note.blob.type.includes('ogg') ? 'ogg' : 'webm');
-      out.append('attachment', new File([note.blob], note.kind + '-note.' + ext, { type: note.blob.type }));
+      const type = (note.blob.type || (note.kind === 'video' ? 'video/webm' : 'audio/webm')).split(';')[0];
+      const ext = type.includes('mp4') ? (note.kind === 'video' ? 'mp4' : 'm4a') : (type.split('/')[1] || 'webm').replace(/^x-/, '').replace('mpeg', 'mp3').replace('quicktime', 'mov');
+      const data = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',').pop()); r.onerror = () => no(new Error('That recording could not be read. Please record it again.')); r.readAsDataURL(note.blob); });
+      out.file = { name: note.kind + '-note.' + ext, type, data };
     }
-    const res = await fetch('https://formsubmit.co/ajax/' + encodeURIComponent(CONTACT_EMAIL), { method: 'POST', body: out, headers: { Accept: 'application/json' } });
+    const sorry = 'Couldn’t send right now. Please email adhis.vision@gmail.com instead.';
+    const res = await fetch(SEND_TO, { method: 'POST', body: JSON.stringify(out) }).catch(() => { throw new Error(sorry); });   // sent as plain text, as the script expects
     const data = await res.json().catch(() => ({}));
-    if (!res.ok || String(data.success) === 'false') throw new Error('Couldn’t send right now. Please try again in a moment.');
+    if (!res.ok || data.success !== true) throw new Error(sorry);
     submit.textContent = 'Thank you — I’ll reply soon'; submit.classList.remove('error');
     form.reset(); clearNote(); cyc.classList.remove('hidden');
     consent.className = 'consent'; consent.innerHTML = consentHTML;
