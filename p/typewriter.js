@@ -15,13 +15,13 @@
 .tw-shadow { position: absolute; left: 4%; right: 4%; bottom: -1.5%; height: 7%; border-radius: 50%; background: radial-gradient(closest-side, rgba(40, 26, 14, .55), rgba(40, 26, 14, 0)); }
 .tw-slot { position: absolute; left: -30%; right: -30%; bottom: calc(100% - var(--u) * 8.4); height: 300vh; overflow: hidden; }
 .tw-slot.is-open { overflow: visible; }
-.tw-paper { position: absolute; left: 50%; bottom: 0; box-sizing: border-box; width: calc(var(--u) * 56); height: calc(var(--u) * 40); margin-left: calc(var(--u) * -28); padding: calc(var(--u) * 5) calc(var(--u) * 5) 0; color: #2a211b;
+.tw-paper { position: absolute; left: 50%; bottom: 0; box-sizing: border-box; width: calc(var(--u) * 56); height: calc(var(--u) * 43.5); margin-left: calc(var(--u) * -28); padding: calc(var(--u) * 5) calc(var(--u) * 5) 0; color: #2a211b;
   font: 400 calc(var(--u) * 3.35) / calc(var(--u) * 5.1) "Special Elite", "Courier New", monospace; white-space: pre; text-align: left; letter-spacing: 0;
   background: linear-gradient(90deg, rgba(120, 84, 44, .16), transparent 7% 93%, rgba(120, 84, 44, .18)), radial-gradient(circle at 78% 22%, rgba(150, 108, 58, .14), transparent 24%), #f6eedb;
   box-shadow: 0 calc(var(--u) * .4) calc(var(--u) * 1.4) rgba(40, 28, 16, .3); }
 .tw-paper span { display: block; height: calc(var(--u) * 5.1); }
 .tw-paper span.s { text-align: right; }
-.tw-stamp { position: absolute; left: 9%; bottom: 7%; padding: .2em .45em .02em; border: calc(var(--u) * .45) solid; border-radius: calc(var(--u) * .9); color: #b2341f; font-size: calc(var(--u) * 5.2); line-height: 1.25; letter-spacing: .08em; opacity: 0; mix-blend-mode: multiply; }
+.tw-stamp { position: absolute; left: 9%; bottom: 6%; padding: .2em .45em .02em; border: calc(var(--u) * .45) solid; border-radius: calc(var(--u) * .9); color: #b2341f; font-size: calc(var(--u) * 4.9); line-height: 1.25; letter-spacing: .08em; opacity: 0; mix-blend-mode: multiply; }
 .tw .k { transition: transform .07s steps(2); }
 .tw .k.is-down { transform: translateY(7px); transition-duration: .01s; }
 .tw .arm { opacity: 0; } .tw .arm.is-up { opacity: 1; }
@@ -60,7 +60,7 @@
     if (busy) return; busy = true;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, t0 = performance.now();
     const first = String(name).trim().split(/\s+/)[0].slice(0, 17);
-    const lines = ['Dear ' + first + ',', 'Thank you! Your message', 'has reached me safely.', 'I will reply very soon.', '— Adhithyan'];
+    const lines = ['Dear ' + first + ',', 'Thank you! Your message', 'has reached me safely.', 'I will reply very soon.', '— Adhithyan Sivakumar'];
     const u = Math.min(form.clientWidth * .96, form.clientHeight / .92, 560) / 100;
     const tw = document.createElement('div'); tw.className = 'tw'; tw.style.setProperty('--u', u + 'px');
     tw.innerHTML = `<p class="tw-say" role="status"></p><div class="tw-machine"><div class="tw-shadow"></div>${back}</div><div class="tw-slot"><div class="tw-paper" aria-hidden="true">${lines.map((_, i) => `<span${i === 4 ? ' class="s"' : ''}></span>`).join('')}<b class="tw-stamp" style="font-weight:400">SENT</b></div></div><div class="tw-machine">${front}</div>`;
@@ -70,7 +70,7 @@
     $('.tw-say').textContent = 'Thank you, ' + first + '. Your message has been sent. I will reply soon.';
     const r = form.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) form.scrollIntoView({ block: r.height > innerHeight ? 'end' : 'center', behavior: calm ? 'auto' : 'smooth' });
     // how far the paper stands out of the roller when line n is being typed
-    const at = (n, x = 0) => `translate(${x * u}px, ${(40 - 5 - 5.1 * (n + 1) - 1.1) * u}px)`;
+    const at = (n, x = 0) => `translate(${x * u}px, ${(43.5 - 5 - 5.1 * (n + 1) - 1.1) * u}px)`;
     try {
       if (calm) { out.forEach((s, i) => { s.textContent = lines[i]; }); paper.style.transform = at(4.6); await wait(5000); }
       else {
@@ -95,13 +95,13 @@
         await wait(350);
         // the paper pops out, a little bigger, over the machine, and is stamped
         slot.classList.add('is-open'); slot.style.zIndex = 3;
-        const mid = `translate(0, ${27 * u}px) rotate(-2.5deg) scale(1.18)`;
+        const mid = `translate(0, ${29 * u}px) rotate(-2.5deg) scale(1.18)`;
         paper.style.transform = mid;
-        paper.animate([{ transform: at(4) }, { transform: `translate(0, ${-9 * u}px) rotate(3deg) scale(1.05)`, offset: .45 }, { transform: `translate(0, ${29 * u}px) rotate(-3.5deg) scale(1.2)`, offset: .82 }, { transform: mid }], { duration: 620, easing: 'steps(9)' });
+        paper.animate([{ transform: at(4) }, { transform: `translate(0, ${-9 * u}px) rotate(3deg) scale(1.05)`, offset: .45 }, { transform: `translate(0, ${31 * u}px) rotate(-3.5deg) scale(1.2)`, offset: .82 }, { transform: mid }], { duration: 620, easing: 'steps(9)' });
         machine.forEach(m => m.animate([{ transform: 'none' }, { transform: 'translateY(2.5%)' }, { transform: 'none' }], { duration: 260, easing: 'steps(3)' }));
         await wait(760);
-        stamp.style.opacity = .88; stamp.style.transform = 'rotate(-11deg)';
-        stamp.animate([{ transform: 'rotate(-19deg) scale(2.1)', opacity: 0 }, { transform: 'rotate(-11deg) scale(.93)', opacity: 1, offset: .7 }, { transform: 'rotate(-11deg)', opacity: .88 }], { duration: 170, easing: 'steps(4)' });
+        stamp.style.opacity = .88; stamp.style.transform = 'rotate(-7deg)';
+        stamp.animate([{ transform: 'rotate(-15deg) scale(2.1)', opacity: 0 }, { transform: 'rotate(-7deg) scale(.93)', opacity: 1, offset: .7 }, { transform: 'rotate(-7deg)', opacity: .88 }], { duration: 170, easing: 'steps(4)' });
         await wait(Math.max(300, TOTAL - 420 - (performance.now() - t0)));   // time to read it
       }
       const away = tw.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-4%)', opacity: 1, offset: .3 }, { transform: 'translateY(-26%) rotate(1.5deg)', opacity: 0 }], { duration: calm ? 1 : 300, easing: 'steps(6)', fill: 'forwards' });
