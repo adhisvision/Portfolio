@@ -1,8 +1,8 @@
 /* After a message is sent: an old typewriter comes up over the form, types the thank-you, the paper pops out
-   and gets its SENT stamp, and the form comes back empty. About 4.7 seconds. Drawn in code; no pictures.
+   and gets its SENT stamp, and the form comes back empty. About 8 seconds. Drawn in code; no pictures.
    Use: await typeThanks(form, name) */
 (function () {
-  const TOTAL = 4700;
+  const TOTAL = 8000;   // typing about 3.6 s, then the finished paper stays about 2.4 s to be read
   const css = `
 @font-face { font-family: "Special Elite"; src: url(fonts/special-elite.woff2) format("woff2"); font-display: block; }
 .form { position: relative; }
@@ -72,13 +72,13 @@
     // how far the paper stands out of the roller when line n is being typed
     const at = (n, x = 0) => `translate(${x * u}px, ${(40 - 5 - 5.1 * (n + 1) - 1.1) * u}px)`;
     try {
-      if (calm) { out.forEach((s, i) => { s.textContent = lines[i]; }); paper.style.transform = at(4.6); await wait(3200); }
+      if (calm) { out.forEach((s, i) => { s.textContent = lines[i]; }); paper.style.transform = at(4.6); await wait(5000); }
       else {
         paper.style.transform = at(0, 3);
         tw.animate([{ transform: 'translateY(46%) rotate(-2deg)', opacity: 0 }, { transform: 'translateY(20%) rotate(1.4deg)', opacity: 1, offset: .35 }, { transform: 'translateY(-3%) rotate(-.8deg)', offset: .7 }, { transform: 'none', opacity: 1 }], { duration: 480, easing: 'steps(6)' });
         await wait(480);
         // typing: the clock decides how many letters are out, so it takes the same time on every device
-        const all = lines.join('\n'), DUR = 2050, s0 = performance.now(); let n = 0, k = null;
+        const all = lines.join('\n'), DUR = 3600, s0 = performance.now(); let n = 0, k = null;
         await new Promise(done => { (function step() {
           const want = Math.min(all.length, Math.ceil((performance.now() - s0) / DUR * all.length));
           if (want > n) {
@@ -92,14 +92,14 @@
           n >= all.length ? done() : setTimeout(step, 28);
         })(); });
         if (k) k.classList.remove('is-down'); arm.classList.remove('is-up'); car.style.transform = '';
-        await wait(130);
+        await wait(350);
         // the paper pops out, a little bigger, over the machine, and is stamped
         slot.classList.add('is-open'); slot.style.zIndex = 3;
         const mid = `translate(0, ${27 * u}px) rotate(-2.5deg) scale(1.18)`;
         paper.style.transform = mid;
-        paper.animate([{ transform: at(4) }, { transform: `translate(0, ${-9 * u}px) rotate(3deg) scale(1.05)`, offset: .45 }, { transform: `translate(0, ${29 * u}px) rotate(-3.5deg) scale(1.2)`, offset: .82 }, { transform: mid }], { duration: 430, easing: 'steps(7)' });
+        paper.animate([{ transform: at(4) }, { transform: `translate(0, ${-9 * u}px) rotate(3deg) scale(1.05)`, offset: .45 }, { transform: `translate(0, ${29 * u}px) rotate(-3.5deg) scale(1.2)`, offset: .82 }, { transform: mid }], { duration: 620, easing: 'steps(9)' });
         machine.forEach(m => m.animate([{ transform: 'none' }, { transform: 'translateY(2.5%)' }, { transform: 'none' }], { duration: 260, easing: 'steps(3)' }));
-        await wait(470);
+        await wait(760);
         stamp.style.opacity = .88; stamp.style.transform = 'rotate(-11deg)';
         stamp.animate([{ transform: 'rotate(-19deg) scale(2.1)', opacity: 0 }, { transform: 'rotate(-11deg) scale(.93)', opacity: 1, offset: .7 }, { transform: 'rotate(-11deg)', opacity: .88 }], { duration: 170, easing: 'steps(4)' });
         await wait(Math.max(300, TOTAL - 420 - (performance.now() - t0)));   // time to read it
