@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-:HL["/_next/static/chunks/0u827me_ac_po.css","style"]
+:HL["/_next/static/chunks/10849nhm91yho.css","style"]
 2:Tc1a,/* The mouse: the arrow of an old computer, in pixels; over anything clickable, and while the button is down, the old pointing hand. Our own
    drawings. It stands first in every page, so the normal arrow never shows before it (the same lines are in public/p/*.html). */
 @media (hover: hover) and (pointer: fine) {
@@ -7,13 +7,14 @@
   html :is(a, button, label.field, [role=button], canvas.is-hot), html :is(a, button, label.field, [role=button]) *, html:active, html:active * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 7 1, pointer !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArUlEQVR42u3Z0QqAIAyF4Z3o/V/Z7kWFWebUf5cR0fBjzinzR6o8l02IyxaP5ROQl01KZUGSpnCCEAmQAAmQwNkJ3IO++1u/BKEtCTX6pfRhfwahravQCGaCUFRCoQ7pNWYZLUEoZBVqLFl3VfG+Qy+0zUaWcZq+wUEoMiGVKs+IisEK2GHT6VCcatNvCB17InvDhiq05R0ZhCDUMXkewcl7XQuhpQlF+D8IzY4HvG80ZTjosFkAAAAASUVORK5CYII=) 2x) 7 1, pointer !important; }
   html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
   a, img { -webkit-user-drag: none; }
-}5:X
-0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0u827me_ac_po.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/039nm4-ma-11x.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],"$L3"]}]]}],"p":"$@4","v":null,"s":"$5"}}},"u":"$@6","b":"Bi_13ABZATIB2tJWb_yb0"}
-7:"/_next/static/chunks/039nm4-ma-11x.js"
-8:I[40253,["$7"],"default"]
-a:I[39756,["$7"],"default"]
-b:I[37457,["$7"],"default"]
-9:T618,(function () {
+}6:X
+0:{"t":{"t":{"s":"","h":16,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/10849nhm91yho.css","precedence":"next"}],["$","script","script-0",{"src":"/_next/static/chunks/29rg0dwjbta3v.js","async":true}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":"$@5","v":null,"s":"$6"}}},"u":"$@7","b":"NtnTz9AC9F4SvJlv2tPSZ"}
+8:"/_next/static/chunks/29rg0dwjbta3v.js"
+9:I[40253,["$8"],"default"]
+b:I[39756,["$8"],"default"]
+c:I[37457,["$8"],"default"]
+3:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Adhithyan Sivakumar\",\"url\":\"https://adhisvision.github.io/\",\"image\":\"https://adhisvision.github.io/share.jpg\",\"jobTitle\":\"Senior motion graphics designer\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Unico Creative Studios\"},\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Bengaluru\",\"addressCountry\":\"IN\"},\"knowsAbout\":[\"2D animation\",\"Motion graphics\",\"Conceptual art\",\"AI films\",\"Logo animation\"],\"sameAs\":[\"https://www.linkedin.com/in/adhisvision/\",\"https://www.instagram.com/adhis_vision/\"]}"}}]
+a:T618,(function () {
   var root = document.querySelector('.shell'); if (!root || window.__boot) return;
   var seg = location.pathname.replace(/\/+$/, '').split('/').pop() || '';
   var key = seg === 'contacts' ? 'index' : /^(about|portfolio|privacy)$/.test(seg) ? seg : 'home';
@@ -24,12 +25,12 @@ b:I[37457,["$7"],"default"]
   el.setAttribute('allow', 'autoplay; fullscreen; microphone; camera');
   el.style.zIndex = '2'; el.style.opacity = '1';
   el.addEventListener('load', function () { if (b.loaded) return; b.loaded = true; if (b.onload) b.onload(); });
-  el.src = '/p/' + key + '.html?v=my8hxntq&shell=1&n=0' + location.hash;
+  el.src = '/p/' + key + '.html?v=my8j8zlr&shell=1&n=0' + location.hash;
   el.style.pointerEvents = 'none';   // until the page is really there, the mouse belongs to this one: an empty frame would show the normal arrow
   root.appendChild(el);
   var t = setInterval(function () { try { var d = el.contentDocument; if (d && d.body && d.head.querySelector('style')) { clearInterval(t); if (el.style.pointerEvents === 'none' && el.style.opacity !== '0') el.style.pointerEvents = 'auto'; } } catch (e) { clearInterval(t); el.style.pointerEvents = 'auto'; } }, 30);
-})()3:["$","body",null,{"children":[["$","$L8",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$9"}}],["$","$La",null,{"parallelRouterKey":"children","template":["$","$Lb",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]
-5:300
-6:true
-5:C
-4:"$undefined"
+})()4:["$","body",null,{"children":[["$","$L9",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$a"}}],["$","$Lb",null,{"parallelRouterKey":"children","template":["$","$Lc",null,{}],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}]]}]
+6:300
+7:true
+6:C
+5:"$undefined"

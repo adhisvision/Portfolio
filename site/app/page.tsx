@@ -1,2 +1,1 @@
-export const metadata = { title: 'Adhithyan Sivakumar — 2D & motion animator' }
-export default function Page() { return null }
+export { default, metadata } from './home/page'   // the bare address is Home too; its canonical address is /home/

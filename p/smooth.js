@@ -2,7 +2,7 @@
    no jitter between them). Touch screens keep their own native momentum; text areas scroll on their own. */
 (function () {
   if (!window.Lenis || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const opts = { lerp: 0.09, smoothWheel: true, syncTouch: false, prevent: n => !!(n.closest && n.closest('textarea, [data-native-scroll], [data-lenis-prevent]')) };
+  const opts = { lerp: 0.07, wheelMultiplier: 0.95, smoothWheel: true, syncTouch: false, prevent: n => !!(n.closest && n.closest('textarea, [data-native-scroll], [data-lenis-prevent]')) };
   const make = (o) => {
     const l = new Lenis(Object.assign({}, opts, o));
     if (window.gsap) gsap.ticker.add(t => l.raf(t * 1000));

@@ -13,12 +13,14 @@
 }
 </style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Portfolio — Adhithyan Sivakumar</title>
+<title>Portfolio: 2D Animation &amp; Motion Graphics | Adhithyan Sivakumar</title>
+<meta name="description" content="123 works by Adhithyan Sivakumar: 2D animation, motion graphic reels, brand stories, AI films, logo animation, out of home screens and sports films.">
+<link rel="canonical" href="https://adhisvision.github.io/portfolio/">
 <meta name="claude:search" content="Portfolio of a 2D and motion animator. Project cards ride a curved panoramic wall over a blurred room; the middle card plays a preview, filters switch between 2D and motion work, and opening a card grows it into a project page with a paper information panel.">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8hxntq">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8j8zlr">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -167,17 +169,17 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my8hxntq">
-<link rel="stylesheet" href="transitions.css?v=my8hxntq">
-<script src="transitions.js?v=my8hxntq"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8hxntq">
+<link rel="stylesheet" href="shared.css?v=my8j8zlr">
+<link rel="stylesheet" href="transitions.css?v=my8j8zlr">
+<script src="transitions.js?v=my8j8zlr"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=my8j8zlr">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
 <canvas id="wall" aria-label="Categories on a curved wall. Scroll or drag to move, click the middle card to see its works."></canvas>
 
 <header class="topbar">
-  <a href="home.html">Adhithyan Sivakumar</a>
+  <a href="home.html">Adhithyan <br>Sivakumar</a>
   <nav aria-label="Main"><a href="portfolio.html" aria-current="page">Portfolio,</a><a href="about.html">About,</a><a href="index.html">Contacts</a></nav>
 </header>
 
@@ -202,8 +204,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   <h1 class="ink"></h1>
 </div>
 
-<script src="tv.js?v=my8hxntq"></script>
-<script src="vendor/gsap.min.js?v=my8hxntq"></script>
+<script src="tv.js?v=my8j8zlr"></script>
+<script src="vendor/gsap.min.js?v=my8j8zlr"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -733,7 +735,7 @@ function loop(now) {
   spread();
   fade += (fadeTarget - fade) * kf(0.14); if (Math.abs(fadeTarget - fade) < 0.004) fade = fadeTarget;
   stepView(dt); stepTilt(kf);
-  gScroll += (gTarget - gScroll) * (reduce ? 1 : kf(0.1)); if (Math.abs(gTarget - gScroll) < 0.3) gScroll = gTarget;
+  gScroll += (gTarget - gScroll) * (reduce ? 1 : kf(dragging ? 0.16 : 0.075)); if (Math.abs(gTarget - gScroll) < 0.3) gScroll = gTarget;
   if (inGrid() && gScroll !== gAt) { gAt = gScroll; if (lastPX >= 0) hoverAt(lastPX, lastPY); }   // the cards move under a resting mouse
   draw();
   const sl = slotNow();
@@ -1013,7 +1015,7 @@ if (!gl || !compile()) {
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=my8hxntq"></script>
-<script src="smooth.js?v=my8hxntq"></script>
+<script src="vendor/lenis.min.js?v=my8j8zlr"></script>
+<script src="smooth.js?v=my8j8zlr"></script>
 </body>
 </html>

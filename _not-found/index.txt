@@ -1,7 +1,7 @@
 1:"$Sreact.fragment"
-a:"/_next/static/chunks/039nm4-ma-11x.js"
-b:I[68027,["$a"],"default",1]
-:HL["/_next/static/chunks/0u827me_ac_po.css","style"]
+b:"/_next/static/chunks/29rg0dwjbta3v.js"
+c:I[68027,["$b"],"default",1]
+:HL["/_next/static/chunks/10849nhm91yho.css","style"]
 2:Tc1a,/* The mouse: the arrow of an old computer, in pixels; over anything clickable, and while the button is down, the old pointing hand. Our own
    drawings. It stands first in every page, so the normal arrow never shows before it (the same lines are in public/p/*.html). */
 @media (hover: hover) and (pointer: fine) {
@@ -9,20 +9,21 @@ b:I[68027,["$a"],"default",1]
   html :is(a, button, label.field, [role=button], canvas.is-hot), html :is(a, button, label.field, [role=button]) *, html:active, html:active * { cursor: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 7 1, pointer !important; cursor: image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAA5klEQVR42uVUwQ3DIAw8RxnMm+U8T5ZIh2Ae+qihaQpVcZpXT0IKKNicfWdBH3n3LQhibpwpACVZD/jYbL5OgwDyHs6GkWATLsZ/JVi8F0P9mL/9UVWhqgCAlJKu68qGOOIqIln3JPOOTT54Jsag6cT8jCsiTWNO/mJGdX4soxuUblhM3ryyTidYlqUIQivTUt99TUfRiMM3mZKsShmeL527L012eti28ZlW7raMJiRNRC518gbAzKzSvQovhoqi2+SzMDN4qaWXwFJKt1Kqq8CIDw4z6vf96I3xj8Mu4ochRQXWG4M7+Rxg4/er3w0AAAAASUVORK5CYII=) 1x, url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAArUlEQVR42u3Z0QqAIAyF4Z3o/V/Z7kWFWebUf5cR0fBjzinzR6o8l02IyxaP5ROQl01KZUGSpnCCEAmQAAmQwNkJ3IO++1u/BKEtCTX6pfRhfwahravQCGaCUFRCoQ7pNWYZLUEoZBVqLFl3VfG+Qy+0zUaWcZq+wUEoMiGVKs+IisEK2GHT6VCcatNvCB17InvDhiq05R0ZhCDUMXkewcl7XQuhpQlF+D8IzY4HvG80ZTjosFkAAAAASUVORK5CYII=) 2x) 7 1, pointer !important; }
   html:root:root:root :is(input:not([type=checkbox], [type=radio], [type=submit], [type=button]), textarea) { cursor: text !important; }
   a, img { -webkit-user-drag: none; }
-}6:X
-7:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L8","p":false,"v":null}}]]
-4:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L5","p":false,"v":"$6"},"c":"$Q7"}]]
-0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0u827me_ac_po.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/039nm4-ma-11x.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}]}],"$L3"]}]]}],"p":false,"v":null},"c":"$Q4"},"h":{"r":"$L9","p":false,"v":null}},"m":"$undefined","G":["$b",["$Lc"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"Bi_13ABZATIB2tJWb_yb0"}
-d:I[40253,["$a"],"default"]
-f:I[39756,["$a"],"default"]
-10:I[37457,["$a"],"default"]
-11:I[97367,["$a"],"OutletBoundary"]
-12:"$Sreact.suspense"
-14:"ViewportBoundary"
-15:I[97367,["$a"],"$14"]
-17:"MetadataBoundary"
-18:I[97367,["$a"],"$17"]
-e:T618,(function () {
+}7:X
+8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
+5:[["children",{"s":"/_not-found","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
+0:{"P":null,"c":["","_not-found",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/10849nhm91yho.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/29rg0dwjbta3v.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"NtnTz9AC9F4SvJlv2tPSZ"}
+e:I[40253,["$b"],"default"]
+10:I[39756,["$b"],"default"]
+11:I[37457,["$b"],"default"]
+12:I[97367,["$b"],"OutletBoundary"]
+13:"$Sreact.suspense"
+15:"ViewportBoundary"
+16:I[97367,["$b"],"$15"]
+18:"MetadataBoundary"
+19:I[97367,["$b"],"$18"]
+3:["$","script",null,{"type":"application/ld+json","dangerouslySetInnerHTML":{"__html":"{\"@context\":\"https://schema.org\",\"@type\":\"Person\",\"name\":\"Adhithyan Sivakumar\",\"url\":\"https://adhisvision.github.io/\",\"image\":\"https://adhisvision.github.io/share.jpg\",\"jobTitle\":\"Senior motion graphics designer\",\"worksFor\":{\"@type\":\"Organization\",\"name\":\"Unico Creative Studios\"},\"address\":{\"@type\":\"PostalAddress\",\"addressLocality\":\"Bengaluru\",\"addressCountry\":\"IN\"},\"knowsAbout\":[\"2D animation\",\"Motion graphics\",\"Conceptual art\",\"AI films\",\"Logo animation\"],\"sameAs\":[\"https://www.linkedin.com/in/adhisvision/\",\"https://www.instagram.com/adhis_vision/\"]}"}}]
+f:T618,(function () {
   var root = document.querySelector('.shell'); if (!root || window.__boot) return;
   var seg = location.pathname.replace(/\/+$/, '').split('/').pop() || '';
   var key = seg === 'contacts' ? 'index' : /^(about|portfolio|privacy)$/.test(seg) ? seg : 'home';
@@ -33,16 +34,16 @@ e:T618,(function () {
   el.setAttribute('allow', 'autoplay; fullscreen; microphone; camera');
   el.style.zIndex = '2'; el.style.opacity = '1';
   el.addEventListener('load', function () { if (b.loaded) return; b.loaded = true; if (b.onload) b.onload(); });
-  el.src = '/p/' + key + '.html?v=my8hxntq&shell=1&n=0' + location.hash;
+  el.src = '/p/' + key + '.html?v=my8j8zlr&shell=1&n=0' + location.hash;
   el.style.pointerEvents = 'none';   // until the page is really there, the mouse belongs to this one: an empty frame would show the normal arrow
   root.appendChild(el);
   var t = setInterval(function () { try { var d = el.contentDocument; if (d && d.body && d.head.querySelector('style')) { clearInterval(t); if (el.style.pointerEvents === 'none' && el.style.opacity !== '0') el.style.pointerEvents = 'auto'; } } catch (e) { clearInterval(t); el.style.pointerEvents = 'auto'; } }, 30);
-})()3:["$","body",null,{"children":[["$","$Ld",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$e"}}],["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-5:["$","$1","c",{"children":[null,["$","$Lf",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L10",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
-8:["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$3:props:children:2:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$3:props:children:2:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$3:props:children:2:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$3:props:children:2:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$L11",null,{"children":["$","$12",null,{"name":"Next.MetadataOutlet","children":"$@13"}]}]]}]
-9:["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L15",null,{"children":"$L16"}],["$","$L18",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$12",null,{"name":"Next.Metadata","children":"$L19"}]}],null]}],null]}]
-c:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/0u827me_ac_po.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
-6:C
-16:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0b0a09"}]]
-13:null
-19:[["$","title","0",{"children":"Adhithyan Sivakumar — 2D & motion animator"}],["$","meta","1",{"name":"description","content":"Adhithyan Sivakumar, 2D and motion animator."}]]
+})()4:["$","body",null,{"children":[["$","$Le",null,{}],["$","script",null,{"dangerouslySetInnerHTML":{"__html":"$f"}}],["$","$L10",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L11",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+6:["$","$1","c",{"children":[null,["$","$L10",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L11",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}]
+9:["$","$1","c",{"children":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":"$4:props:children:2:props:notFound:0:1:props:style","children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":"$4:props:children:2:props:notFound:0:1:props:children:props:children:1:props:style","children":404}],["$","div",null,{"style":"$4:props:children:2:props:notFound:0:1:props:children:props:children:2:props:style","children":["$","h2",null,{"style":"$4:props:children:2:props:notFound:0:1:props:children:props:children:2:props:children:props:style","children":"This page could not be found."}]}]]}]}]],null,["$","$L12",null,{"children":["$","$13",null,{"name":"Next.MetadataOutlet","children":"$@14"}]}]]}]
+a:["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L16",null,{"children":"$L17"}],["$","$L19",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$13",null,{"name":"Next.Metadata","children":"$L1a"}]}],null]}],null]}]
+d:["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/10849nhm91yho.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]
+7:C
+17:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0b0a09"}]]
+14:null
+1a:[["$","title","0",{"children":"Adhithyan Sivakumar"}]]
