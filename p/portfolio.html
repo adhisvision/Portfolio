@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=my8oq9v5">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=myd5ef9r">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -169,10 +169,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=my8oq9v5">
-<link rel="stylesheet" href="transitions.css?v=my8oq9v5">
-<script src="transitions.js?v=my8oq9v5"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=my8oq9v5">
+<link rel="stylesheet" href="shared.css?v=myd5ef9r">
+<link rel="stylesheet" href="transitions.css?v=myd5ef9r">
+<script src="transitions.js?v=myd5ef9r"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=myd5ef9r">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -205,8 +205,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=my8oq9v5"></script>
-<script src="vendor/gsap.min.js?v=my8oq9v5"></script>
+<script src="tv.js?v=myd5ef9r"></script>
+<script src="vendor/gsap.min.js?v=myd5ef9r"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -394,7 +394,7 @@ cv.addEventListener('webglcontextlost', e => { e.preventDefault(); }, false);
 cv.addEventListener('webglcontextrestored', () => { location.replace(location.pathname + location.search + location.hash); }, false);
 const NP = PROJECTS.length, COLS = 5, ROWS = Math.ceil(CATS.length / 5), CELL_W = 768, CELL_H = 480;   // the cover sheet holds the category pictures
 const wallList = CATS.map((c, k) => NP + k);   // numbers from NP on are the categories, below it the works
-let list = wallList, cat = null, catFrom = false;   // the grid: the categories, or one category's works (and whether it was opened from the grid)
+let list = wallList, cat = null, uiCat = null, keepY = 0, deep = false, catFrom = false;   // the grid: the categories, or one category's works (and whether it was opened from the grid)
 let ez = 1;   // the arrival from Home: the wall itself starts close up (2x) and pulls back
 let scroll = 0, target = 0, lastWheel = 0, zoom = 1, fade = 1, fadeTarget = 1, others = 1, hideSlot = 1e9, dpr = 1;
 let W = 0, H = 0, CW = 0, CH = 0, GAP = 0, PITCH = 0, BEND = { a: 0.72, k: 0.67, q: 0.6 };
@@ -848,6 +848,7 @@ function gridRect(j) {
 /* a click on the empty room steps back: from the wall or the category grid to Home, from inside a category to the categories */
 const near = (el, x, y, pad) => { const r = el.getBoundingClientRect(); return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; };
 const goHome = () => { const a = document.querySelector('.topbar a[href*="home.html"]'); if (a) a.click(); };
+const fingers = matchMedia('(pointer: coarse)').matches;
 function clickAt(x, y) {
   if (tr || ez !== 1) return;
   if (inGrid()) {
@@ -855,12 +856,13 @@ function clickAt(x, y) {
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
     const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
+    if (fingers) return;   // on phones an empty spot does nothing: too easy to touch by mistake
     if (cat) showCats(); else goHome();
     return;
   }
   const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
   if (Math.abs(y - H / 2) > half + 16) {
-    if (!near($('.filters'), x, y, 28)) goHome();
+    if (!fingers && !near($('.filters'), x, y, 28)) goHome();
     return;
   }
   const i = slotAtX(x); if (i === null) return;
@@ -902,11 +904,13 @@ function setCaption(c) {
 }
 
 /* ---------- views: the categories (the wall), the categories in the bento grid, or one category's works (also the grid) ---------- */
-function show(grid, c) {
-  if (tr) { tr.next = () => show(grid, c); return; }
+function show(grid, c, now) {
+  uiCat = c || null; if (!now) record();
+  if (tr && !now) { tr.next = () => show(grid, c); return; }
+  if (now) { tr = null; document.body.classList.remove('is-switch'); }
   const was = inGrid(), nc = c || null;
   if (!noGl && grid === was && nc === cat) return;
-  const setList = () => { if (grid) { list = nc ? nc.items : wallList; fitRows(); gTarget = gScroll = 0; } buildFallback(grid); };
+  const setList = () => { if (grid) { list = nc ? nc.items : wallList; fitRows(); gTarget = gScroll = 0; } buildFallback(grid); if (grid && !nc && keepY && !noGl) gTarget = gScroll = Math.min(gMax(), keepY); };
   const setHead = () => {   // the header changes while it is out of sight
     cat = nc;
     document.body.classList.toggle('is-grid', grid || noGl); document.body.classList.toggle('in-cat', !!cat); document.body.classList.toggle('is-empty', !!cat && !cat.items.length);
@@ -914,7 +918,7 @@ function show(grid, c) {
     document.querySelectorAll('.views button').forEach(x => x.setAttribute('aria-pressed', String((x.dataset.v === 'grid') === grid && !(grid && cat))));
   };
   gHover = -1; placeGridFrame();
-  if (noGl || reduce) {
+  if (noGl || reduce || now) {
     gmixTarget = grid ? 1 : 0; setList(); setHead(); if (!grid) shown = -1;
     Object.assign(S, { wall: grid ? 0 : 1, grid: grid ? 1 : 0, side: 1, zoom: 1, blur: 0, off: 0 });
     if (!noGl) kick(); return;
@@ -933,11 +937,11 @@ const showCats = () => show(catFrom && !noGl);   // back to where the category w
 function openCat(c, rect, j) {
   if (c.items.length === 1 && !noGl) { openProject(c.items[0], true, rect); return; }
   if (!noGl) c.items.slice(0, 6).forEach(i => { const p = PROJECTS[i]; covers[p.slug] = covers[p.slug] || Object.assign(new Image(), { src: coverOf(p) }); });
-  if (!tr) catFrom = inGrid();
+  if (!tr) { catFrom = inGrid(); keepY = catFrom ? gScroll : 0; }   // the categories come back as they were left
   show(true, c);
 }
 function openCell(j, rect) { const i = list[j]; if (i >= NP) openCat(CATS[i - NP], rect, j); else openProject(i, true, rect); }
-document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => show(b.dataset.v === 'grid')));
+document.querySelectorAll('.views button').forEach(b => b.addEventListener('click', () => { keepY = 0; show(b.dataset.v === 'grid'); }));
 $('.crumb').addEventListener('click', () => { if (cat) showCats(); });
 const fallback = $('.grid');
 let noGl = false;   // the plain grid's pictures are only fetched when that grid is what people see
@@ -986,7 +990,7 @@ function flyTo(img, from, to, dur, done, o = {}) {
   requestAnimationFrame(step);
 }
 function openProject(pi, animate, fromRect) {
-  if (busy || openIdx === pi) return; busy = true; openIdx = pi;
+  if (busy || openIdx === pi) return; busy = true; openIdx = pi; if (!deep) record();
   fill(pi);
   history.replaceState(null, '', '#' + PROJECTS[pi].slug);
   lastFocus = document.activeElement;
@@ -1000,7 +1004,7 @@ function openProject(pi, animate, fromRect) {
 }
 function closeProject() {
   if (busy || openIdx < 0) return; busy = true;
-  const pi = openIdx, r = film.getBoundingClientRect(); openIdx = -1;
+  const pi = openIdx, r = film.getBoundingClientRect(); openIdx = -1; record();
   film.querySelector('video').pause();
   history.replaceState(null, '', location.pathname);
   document.title = 'Portfolio — Adhithyan Sivakumar';
@@ -1016,6 +1020,60 @@ function closeProject() {
 pop.addEventListener('click', e => { if (!e.target.closest('video, h1')) closeProject(); });   // the cross, or anywhere outside the film
 
 
+/* ---------- Back, one step at a time: film -> category -> works -> the page before ----------
+   Every step has its own entry in the browser's history (kept in the outer page, where the address is). The screen is what counts:
+   record() brings the history in line with it after a click, sync() brings it in line with the history after Back or Forward. */
+const TOP = (() => { try { return parent.__shell ? parent : window; } catch { return window; } })(), shelled = TOP !== window;
+const here = () => !shelled || (/\/portfolio\/?$/.test(TOP.location.pathname));
+const inFront = () => !shelled || !frameElement || frameElement.getAttribute('aria-hidden') !== 'true';
+const stepNow = () => (TOP.history.state && TOP.history.state.pf) || { c: -1, v: -1, d: 0 };
+let own = false, syncing = 0, later = 0;
+function record() {
+  if (syncing || !here() || !inFront()) return;
+  if (own || (shelled && !(TOP.history.state && TOP.history.state.__NA))) {   // a step back is under way, or the outer page is still starting
+    if (shelled && !own && TOP.__startApp) TOP.__startApp();
+    clearTimeout(later); later = setTimeout(record, 120); return;
+  }
+  const c = uiCat ? CATS.indexOf(uiCat) : -1, v = openIdx, d = (c >= 0) + (v >= 0), was = stepNow();
+  if (d === was.d && c === was.c && v === was.v) return;
+  const put = (c, v, d, how) => TOP.history[how]({ ...TOP.history.state, pf: { c, v, d } }, '');
+  if (d < was.d) { own = true; setTimeout(() => { own = false; }, 900); TOP.history.go(d - was.d); return; }
+  if (d === was.d) { put(c, v, d, 'replaceState'); return; }
+  if (d - was.d === 2) put(c, -1, 1, 'pushState');
+  put(c, v, d, 'pushState');
+}
+function sync(now) {
+  const me = ++syncMe, to = stepNow(); syncing = me;
+  const go = () => {
+    if (me !== syncMe) return;
+    if (now) {
+      busy = false;
+      if (openIdx >= 0 && openIdx !== to.v) { openIdx = -1; pop.classList.remove('is-shown'); document.body.classList.remove('is-open'); film.innerHTML = ''; history.replaceState(null, '', location.pathname); document.title = 'Portfolio — Adhithyan Sivakumar'; }
+      if (to.c >= 0 ? uiCat !== CATS[to.c] : uiCat) { if (to.c >= 0) { scroll = target = to.c * PITCH; show(true, CATS[to.c], true); } else show(catFrom && !noGl, null, true); }
+    } else {
+      if (busy) { setTimeout(go, 60); return; }   // a film is still flying in or out
+      if (openIdx >= 0 && openIdx !== to.v) { closeProject(); setTimeout(go, 60); return; }
+      if (to.c >= 0 ? uiCat !== CATS[to.c] : uiCat) { if (to.c >= 0) openCat(CATS[to.c]); else showCats(); }
+    }
+    if (to.v >= 0 && openIdx < 0) openProject(to.v, !now);
+    syncing = 0;
+  };
+  go();
+}
+let syncMe = 0;
+const onPop = () => {
+  if (!inFront()) return;
+  if (!here()) { const v = film.querySelector('video'); if (v) v.pause(); return; }   // leaving for another page
+  if (own) { own = false; record(); return; }
+  sync();
+};
+TOP.addEventListener('popstate', onPop);
+addEventListener('pagehide', () => TOP.removeEventListener('popstate', onPop));
+{ const w0 = window.__shellWake, s0 = window.__shellSleep;
+  const reset = () => { if (openIdx >= 0 || uiCat || stepNow().d) sync(true); };
+  window.__shellWake = () => { if (w0) w0(); reset(); };
+  window.__shellSleep = () => { if (s0) s0(); if (!here()) reset(); }; }
+
 /* ---------- start ---------- */
 if (!gl || !compile()) {
   noGl = true; document.body.classList.add('is-grid', 'no-gl');           // no WebGL2: a plain grid still shows everything
@@ -1026,14 +1084,15 @@ if (!gl || !compile()) {
   loadAtlas().then(() => {
     cv.classList.add('is-ready'); draw(); shown = -1; kick();
     const slug = location.hash.slice(1), pi = PROJECTS.findIndex(p => p.slug === slug);
-    if (pi >= 0) { const k = Math.max(0, CATS.findIndex(c => c.items.includes(pi))); target = scroll = k * PITCH; draw(); setCaption(CATS[k]); setTimeout(() => openProject(pi, true), 300); }
+    if (pi >= 0) { const k = Math.max(0, CATS.findIndex(c => c.items.includes(pi))); target = scroll = k * PITCH; draw(); setCaption(CATS[k]); setTimeout(() => { deep = true; openProject(pi, true); deep = false; }, 300); }
+    else if (here()) sync(true);   // back from another page, or a refresh: the same category again
   });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { size(); draw(); }, 100); });
 }
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=my8oq9v5"></script>
-<script src="smooth.js?v=my8oq9v5"></script>
+<script src="vendor/lenis.min.js?v=myd5ef9r"></script>
+<script src="smooth.js?v=myd5ef9r"></script>
 </body>
 </html>

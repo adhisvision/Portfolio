@@ -94,7 +94,8 @@ export default function Shell() {
       } catch {}
       try { document.title = t.el.contentDocument!.title } catch {}
       try { w?.focus() } catch {}
-      router.push(ROUTE[k] + (opt.hash || ''), { scroll: false })
+      // after Back / Forward the address is right already; writing it again would wipe what the page noted there
+      if (keyOf(location.pathname) !== k || opt.hash) router.push(ROUTE[k] + (opt.hash || ''), { scroll: false })
       const retire = () => {
         if (o && from !== k) {
           place(o.el, false); o.el.getAnimations().forEach(a => a.cancel())
