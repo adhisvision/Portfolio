@@ -856,13 +856,13 @@ function clickAt(x, y) {
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
     const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
-    if (fingers) return;   // on phones an empty spot does nothing: too easy to touch by mistake
+    if (fingers && cat) return;   // on phones an empty spot inside a category does nothing: too easy to touch by mistake
     if (cat) showCats(); else goHome();
     return;
   }
   const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
   if (Math.abs(y - H / 2) > half + 16) {
-    if (!fingers && !near($('.filters'), x, y, 28)) goHome();
+    if (!near($('.filters'), x, y, 28)) goHome();
     return;
   }
   const i = slotAtX(x); if (i === null) return;

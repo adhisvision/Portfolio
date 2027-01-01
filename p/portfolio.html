@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=myd5vb33">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=myd63bb7">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -169,10 +169,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=myd5vb33">
-<link rel="stylesheet" href="transitions.css?v=myd5vb33">
-<script src="transitions.js?v=myd5vb33"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=myd5vb33">
+<link rel="stylesheet" href="shared.css?v=myd63bb7">
+<link rel="stylesheet" href="transitions.css?v=myd63bb7">
+<script src="transitions.js?v=myd63bb7"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=myd63bb7">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -205,8 +205,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=myd5vb33"></script>
-<script src="vendor/gsap.min.js?v=myd5vb33"></script>
+<script src="tv.js?v=myd63bb7"></script>
+<script src="vendor/gsap.min.js?v=myd63bb7"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Unico: Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -856,13 +856,13 @@ function clickAt(x, y) {
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
     const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
-    if (fingers) return;   // on phones an empty spot does nothing: too easy to touch by mistake
+    if (fingers && cat) return;   // on phones an empty spot inside a category does nothing: too easy to touch by mistake
     if (cat) showCats(); else goHome();
     return;
   }
   const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
   if (Math.abs(y - H / 2) > half + 16) {
-    if (!fingers && !near($('.filters'), x, y, 28)) goHome();
+    if (!near($('.filters'), x, y, 28)) goHome();
     return;
   }
   const i = slotAtX(x); if (i === null) return;
@@ -1092,7 +1092,7 @@ if (!gl || !compile()) {
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=myd5vb33"></script>
-<script src="smooth.js?v=myd5vb33"></script>
+<script src="vendor/lenis.min.js?v=myd63bb7"></script>
+<script src="smooth.js?v=myd63bb7"></script>
 </body>
 </html>
