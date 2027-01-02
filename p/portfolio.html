@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye1ztrt">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye29jtx">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -87,10 +87,11 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
 /* project name under the frame */
-/* under the middle card: the category's name and a glass button that opens it (--co: it fades while the cards move) */
+/* under the middle card: the category's name and a glass button that opens it (the words melt away and grow back like ink, as in the client's recording) */
 .caption { position: fixed; z-index: 4; left: 50%; top: calc(50% + var(--ch) / 2 + 34px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px; white-space: nowrap; pointer-events: none; transition: opacity .4s ease; }
-.caption b { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.1vw, 38px); line-height: 1.1; letter-spacing: -.02em; color: #fff6e0; opacity: var(--co, 1); }
-.open-cat { display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px 10px 19px; border: 0; border-radius: 99px; font: 600 15px/1.2 var(--font-body); letter-spacing: -.01em; color: #fff6e0; pointer-events: auto; opacity: var(--co, 1); transition: background-color .3s ease;
+.caption b { font-weight: 700; font-size: clamp(20px, 1.4vw, 28px); line-height: 1.25; letter-spacing: -.03em; color: #fff; }
+.caption b, .open-cat span { padding: 5px 8px; margin: -5px -8px; }   /* room for the ink */
+.open-cat { display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px 10px 19px; border: 0; border-radius: 99px; font: 600 15px/1.2 var(--font-body); letter-spacing: -.01em; color: #fff; pointer-events: auto; transition: background-color .3s ease;
   background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .14)) rgba(24, 18, 14, .22);
   -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: blur(9px) saturate(1.4);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1.5px 1px rgba(255, 255, 255, .45), 0 4px 14px rgba(0, 0, 0, .28); }
@@ -101,7 +102,7 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 .gnames { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; transition: filter .5s ease; } body.is-open .gnames { filter: blur(14px); }
 .gnames-in { position: absolute; left: 50%; top: 0; will-change: transform; }
 .gnames-in div { position: absolute; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; white-space: nowrap; }
-.gnames b { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 1.5vw, 27px); line-height: 1.15; letter-spacing: -.02em; color: #fff6e0; }
+.gnames b { font-weight: 700; font-size: clamp(18px, 1.3vw, 25px); line-height: 1.2; letter-spacing: -.03em; color: #fff; }
 .gnames span { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(14px, .95vw, 17px); font-weight: 600; letter-spacing: -.01em; color: rgba(246, 235, 211, .82); }
 @media (max-width: 380px) { .gnames b { font-size: 17px; } .gnames span { font-size: 13px; gap: 6px; } .gnames-in div { gap: 8px; } }
 .note { position: fixed; z-index: 5; left: 50%; bottom: 5.5vh; transform: translateX(-50%); font-size: 12px; font-weight: 500; color: rgba(246, 235, 211, .42); transition: opacity .5s ease; }
@@ -179,7 +180,7 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   .cn { margin-left: -7px; } .cn::before { margin-right: 6px; }
   .views { gap: 10px; }
   .views button, .views svg { width: 19px; height: 13px; }
-  .caption { top: calc(50% + var(--ch) / 2 + 28px); gap: 13px; } .caption b { font-size: 25px; }
+  .caption { top: calc(50% + var(--ch) / 2 + 28px); gap: 13px; } .caption b { font-size: 21px; }
   .frame { width: calc(var(--cw) + 12px); height: calc(var(--ch) + 12px); }
   .note { display: none; }
   .grid { grid-template-columns: 1fr 1fr; padding: calc(15vh + 48px) 16px 12vh; gap: 22px 12px; }
@@ -194,10 +195,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=mye1ztrt">
-<link rel="stylesheet" href="transitions.css?v=mye1ztrt">
-<script src="transitions.js?v=mye1ztrt"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=mye1ztrt">
+<link rel="stylesheet" href="shared.css?v=mye29jtx">
+<link rel="stylesheet" href="transitions.css?v=mye29jtx">
+<script src="transitions.js?v=mye29jtx"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=mye29jtx">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -231,8 +232,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=mye1ztrt"></script>
-<script src="vendor/gsap.min.js?v=mye1ztrt"></script>
+<script src="tv.js?v=mye29jtx"></script>
+<script src="vendor/gsap.min.js?v=mye29jtx"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Unico: Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -787,7 +788,8 @@ function loop(now) {
   if (inGrid() && gScroll !== gAt) { gAt = gScroll; if (lastPX >= 0) hoverAt(lastPX, lastPY); }   // the cards move under a resting mouse
   draw();
   const sl = slotNow();
-  capEl.style.setProperty('--co', Math.max(0, 1 - Math.max(0, Math.abs(scroll / PITCH - Math.round(scroll / PITCH)) - 0.03) * 2.8).toFixed(3));
+  if (!inGrid() && !tr && shown >= 0 && Math.abs(scroll / PITCH - shown) > 0.05 && sl === shown) inkCap(false);   // the cards start to move: the words melt
+  else if (!inGrid() && sl === shown && Math.abs(scroll / PITCH - shown) < 0.02) inkCap(true);
   if (!inGrid() && sl !== shown && Math.abs(scroll - sl * PITCH) < PITCH * 0.5) { shown = sl; setCaption(catAt(sl)); }
   placeGridFrame();
   if (again || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || tr || tilt.x !== tilt.tx || tilt.y !== tilt.ty || gScroll !== gTarget || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; }
@@ -949,9 +951,43 @@ function placeGridFrame() {
 }
 
 /* ---------- caption under the wall ---------- */
-const capB = $('.caption b'), capS = $('.caption span');
+const capB = $('.caption b'), capS = $('.caption span'), openBtn = $('.open-cat');
 function setCaption(c) {
-  capB.textContent = c.name; capS.textContent = viewText(c);
+  capNext = c; if (reduce || inGrid()) { capP = 0; } inkCap(true);
+}
+/* The ink: blurred, then only what is dense enough is kept, so letters run together into drops and a thin line.
+   One clock for both lines (capP, 0 gone .. 1 there): the small words go first and come last. */
+const capInk = [capB, capS].map((el, k) => {
+  const f = document.createElementNS(svgNS, 'filter'); f.id = 'capink' + k; f.setAttribute('color-interpolation-filters', 'sRGB');
+  f.setAttribute('x', '-5%'); f.setAttribute('y', '-40%'); f.setAttribute('width', '110%'); f.setAttribute('height', '180%');
+  f.innerHTML = '<feGaussianBlur stdDeviation="0"/><feComponentTransfer><feFuncA type="linear" slope="1" intercept="0"/></feComponentTransfer>'; defs.appendChild(f);
+  return { el, id: f.id, blur: f.firstChild, a: f.lastChild.firstChild, size: k ? 15 : 22 };
+});
+let capNext = null, capNow = null, capP = 0, capTo = 0, capRaf = 0, capT = 0;
+function paintCap() {
+  const part = [Math.min(1, capP / 0.72), Math.max(0, (capP - 0.38) / 0.62)];
+  capInk.forEach((o, k) => {
+    const q = 1 - part[k];
+    if (q <= 0) { o.el.style.filter = ''; o.el.style.visibility = ''; return; }
+    if (q >= 1) { o.el.style.visibility = 'hidden'; return; }
+    const sl = 1 + 15 * Math.min(1, q * 5);
+    o.blur.setAttribute('stdDeviation', (o.size * 0.24 * Math.pow(q, 0.9)).toFixed(2)); o.a.setAttribute('slope', sl.toFixed(2)); o.a.setAttribute('intercept', (-(sl - 1) * (0.36 + 0.14 * q)).toFixed(3));
+    o.el.style.visibility = ''; o.el.style.filter = 'url(#' + o.id + ')';
+  });
+  openBtn.style.opacity = capP >= 1 ? '' : Math.min(1, capP * 1.5).toFixed(3); openBtn.style.visibility = capP > 0.01 ? '' : 'hidden';
+}
+function capStep(now) {
+  const dt = Math.min(50, capT ? now - capT : 16); capT = now;
+  const goal = capNow === capNext ? capTo : 0;   // another name is waiting: this one goes first
+  capP = goal ? Math.min(1, capP + dt / 480) : Math.max(0, capP - dt / 190);
+  if (capP <= 0 && capNow !== capNext) { capNow = capNext; capB.textContent = capNow.name; capS.textContent = viewText(capNow); }
+  paintCap();
+  if (capNow !== capNext || capP !== capTo) capRaf = requestAnimationFrame(capStep); else { capRaf = 0; capT = 0; }
+}
+function inkCap(on) {
+  if (!capNext) return; capTo = on ? 1 : 0;
+  if (reduce) { capTo = capP = 1; capNow = capNext; capB.textContent = capNow.name; capS.textContent = viewText(capNow); paintCap(); return; }
+  if (!capRaf && (capNow !== capNext || capP !== capTo)) { capT = 0; capRaf = requestAnimationFrame(capStep); }
 }
 $('.open-cat').addEventListener('click', () => { if (!tr && ez === 1 && !inGrid()) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); } });
 
@@ -981,7 +1017,7 @@ function show(grid, c, now) {
   tr = { t: 0, kind: grid ? (was ? 'swap' : 'grid') : 'wall', mid: () => {
     if (was) setList();
     setHead();
-    setTimeout(() => { document.body.classList.remove('is-switch'); inkIn($('.crumb'), 0, 600); if (cat) inkIn($('.cn'), 80, 600); inkIn($('.views'), 140, 600); if (!grid) { shown = -1; kick(); } }, 120);
+    setTimeout(() => { document.body.classList.remove('is-switch'); inkIn($('.crumb'), 0, 600); if (cat) inkIn($('.cn'), 80, 600); inkIn($('.views'), 140, 600); if (!grid) { capP = 0; shown = -1; kick(); } }, 120);
   } };
   kick();
 }
@@ -1144,7 +1180,7 @@ if (!gl || !compile()) {
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=mye1ztrt"></script>
-<script src="smooth.js?v=mye1ztrt"></script>
+<script src="vendor/lenis.min.js?v=mye29jtx"></script>
+<script src="smooth.js?v=mye29jtx"></script>
 </body>
 </html>

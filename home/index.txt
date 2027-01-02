@@ -1,5 +1,5 @@
 1:"$Sreact.fragment"
-b:"/_next/static/chunks/02n3w0c8b-uck.js"
+b:"/_next/static/chunks/3w_zxynjz85gh.js"
 c:I[68027,["$b"],"default",1]
 :HL["/_next/static/chunks/1x1iy7gvl2s3c.css","style"]
 2:Tc1a,/* The mouse: the arrow of an old computer, in pixels; over anything clickable, and while the button is down, the old pointing hand. Our own
@@ -12,7 +12,7 @@ c:I[68027,["$b"],"default",1]
 }7:X
 8:[["children",{"s":"__PAGE__","h":512,"d":{"r":"$L9","p":false,"v":null}}]]
 5:[["children",{"s":"home","h":512,"d":{"r":"$L6","p":false,"v":"$7"},"c":"$Q8"}]]
-0:{"P":null,"c":["","home",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1x1iy7gvl2s3c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/02n3w0c8b-uck.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"Wp5VaUm-l_nMzSsFn9i0t"}
+0:{"P":null,"c":["","home",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/_next/static/chunks/1x1iy7gvl2s3c.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/_next/static/chunks/3w_zxynjz85gh.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","children":[["$","head",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"$2"}}],"$L3"]}],"$L4"]}]]}],"p":false,"v":null},"c":"$Q5"},"h":{"r":"$La","p":false,"v":null}},"m":"$undefined","G":["$c",["$Ld"]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"lYD244GQQcnuXBPdLDuH8"}
 e:I[40253,["$b"],"default"]
 10:I[39756,["$b"],"default"]
 11:I[37457,["$b"],"default"]
@@ -34,7 +34,7 @@ f:T618,(function () {
   el.setAttribute('allow', 'autoplay; fullscreen; microphone; camera');
   el.style.zIndex = '2'; el.style.opacity = '1';
   el.addEventListener('load', function () { if (b.loaded) return; b.loaded = true; if (b.onload) b.onload(); });
-  el.src = '/p/' + key + '.html?v=mye1ztrt&shell=1&n=0' + location.hash;
+  el.src = '/p/' + key + '.html?v=mye29jtx&shell=1&n=0' + location.hash;
   el.style.pointerEvents = 'none';   // until the page is really there, the mouse belongs to this one: an empty frame would show the normal arrow
   root.appendChild(el);
   var t = setInterval(function () { try { var d = el.contentDocument; if (d && d.body && d.head.querySelector('style')) { clearInterval(t); if (el.style.pointerEvents === 'none' && el.style.opacity !== '0') el.style.pointerEvents = 'auto'; } } catch (e) { clearInterval(t); el.style.pointerEvents = 'auto'; } }, 30);
