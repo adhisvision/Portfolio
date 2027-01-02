@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye1o0oq">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye1ztrt">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -87,8 +87,23 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
 /* project name under the frame */
-/* the category's name is not shown (its picture says it); it stays here for screen readers */
-.caption { position: fixed; left: 50%; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); pointer-events: none; }
+/* under the middle card: the category's name and a glass button that opens it (--co: it fades while the cards move) */
+.caption { position: fixed; z-index: 4; left: 50%; top: calc(50% + var(--ch) / 2 + 34px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px; white-space: nowrap; pointer-events: none; transition: opacity .4s ease; }
+.caption b { font-family: var(--font-display); font-weight: 600; font-size: clamp(24px, 2.1vw, 38px); line-height: 1.1; letter-spacing: -.02em; color: #fff6e0; opacity: var(--co, 1); }
+.open-cat { display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px 10px 19px; border: 0; border-radius: 99px; font: 600 15px/1.2 var(--font-body); letter-spacing: -.01em; color: #fff6e0; pointer-events: auto; opacity: var(--co, 1); transition: background-color .3s ease;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .14)) rgba(24, 18, 14, .22);
+  -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: blur(9px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1.5px 1px rgba(255, 255, 255, .45), 0 4px 14px rgba(0, 0, 0, .28); }
+.open-cat svg, .gnames svg { width: 15px; height: 11px; flex: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.open-cat:hover { background-color: rgba(255, 246, 224, .16); } .open-cat:hover svg, .gnames .is-hot svg { transform: translateX(4px); }
+.open-cat:focus-visible { outline: 1px solid var(--light); outline-offset: 4px; }
+/* the same under every card of the grid */
+.gnames { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; transition: filter .5s ease; } body.is-open .gnames { filter: blur(14px); }
+.gnames-in { position: absolute; left: 50%; top: 0; will-change: transform; }
+.gnames-in div { position: absolute; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; white-space: nowrap; }
+.gnames b { font-family: var(--font-display); font-weight: 600; font-size: clamp(19px, 1.5vw, 27px); line-height: 1.15; letter-spacing: -.02em; color: #fff6e0; }
+.gnames span { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(14px, .95vw, 17px); font-weight: 600; letter-spacing: -.01em; color: rgba(246, 235, 211, .82); }
+@media (max-width: 380px) { .gnames b { font-size: 17px; } .gnames span { font-size: 13px; gap: 6px; } .gnames-in div { gap: 8px; } }
 .note { position: fixed; z-index: 5; left: 50%; bottom: 5.5vh; transform: translateX(-50%); font-size: 12px; font-weight: 500; color: rgba(246, 235, 211, .42); transition: opacity .5s ease; }
 body.is-open .filters, body.is-open .frame, body.is-open .caption, body.is-open .note, body.is-grid .frame, body.is-grid .caption, body.is-grid .note { opacity: 0; pointer-events: none; }
 
@@ -164,6 +179,7 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   .cn { margin-left: -7px; } .cn::before { margin-right: 6px; }
   .views { gap: 10px; }
   .views button, .views svg { width: 19px; height: 13px; }
+  .caption { top: calc(50% + var(--ch) / 2 + 28px); gap: 13px; } .caption b { font-size: 25px; }
   .frame { width: calc(var(--cw) + 12px); height: calc(var(--ch) + 12px); }
   .note { display: none; }
   .grid { grid-template-columns: 1fr 1fr; padding: calc(15vh + 48px) 16px 12vh; gap: 22px 12px; }
@@ -178,10 +194,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=mye1o0oq">
-<link rel="stylesheet" href="transitions.css?v=mye1o0oq">
-<script src="transitions.js?v=mye1o0oq"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=mye1o0oq">
+<link rel="stylesheet" href="shared.css?v=mye1ztrt">
+<link rel="stylesheet" href="transitions.css?v=mye1ztrt">
+<script src="transitions.js?v=mye1ztrt"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=mye1ztrt">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -201,7 +217,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <div class="frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-<div class="caption" aria-live="polite"><b class="ink">&nbsp;</b><span class="ink">&nbsp;</span></div>
+<div class="caption"><b aria-live="polite">&nbsp;</b><button type="button" class="open-cat"><span>&nbsp;</span><svg viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5h12.500M9.300 1.200l4.300 4.300-4.300 4.300"/></svg></button></div>
+<div class="gnames" aria-hidden="true"><div class="gnames-in"></div></div>
 
 <div class="grid" aria-label="All works"></div>
 <div class="sheet"><div class="sheet-in"></div></div>
@@ -214,8 +231,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=mye1o0oq"></script>
-<script src="vendor/gsap.min.js?v=mye1o0oq"></script>
+<script src="tv.js?v=mye1ztrt"></script>
+<script src="vendor/gsap.min.js?v=mye1ztrt"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Unico: Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -599,6 +616,22 @@ function buildSheet() {
   L.els = [...sheetIn.querySelectorAll('a')]; sheetNo++;
 }
 let sheetAt = '';
+const viewText = c => 'View ' + c.items.length + (c.items.length === 1 ? ' work' : ' works');
+// the names under the categories in the grid
+const namesEl = $('.gnames'), namesIn = $('.gnames-in'); let namesAt = '', namesFor = '';
+function placeNames() {
+  const on = !L && list === wallList && S.grid > 0.001, y = G.top - gScroll + S.off, key = on ? [y.toFixed(2), (S.grid * fade).toFixed(3), G.colW, G.pitch, H].join() : '';
+  if (key === namesAt) return; namesAt = key;
+  namesEl.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
+  const k = [G.colW, G.pitch, G.cols, H].join();
+  if (k !== namesFor) {
+    namesFor = k; const w = G.cols * G.colW + (G.cols - 1) * G.gap, arrow = $('.open-cat svg').outerHTML;
+    namesIn.style.width = w + 'px'; namesIn.style.marginLeft = -w / 2 + 'px';
+    namesIn.innerHTML = list.map((v, j) => { const c = CATS[v - NP]; return '<div style="left:' + ((j % G.cols) * (G.colW + G.gap)).toFixed(1) + 'px;top:' + (Math.floor(j / G.cols) * G.pitch + G.colW / 1.6 + (phone() ? 13 : 24)).toFixed(1) + 'px;width:' + G.colW.toFixed(1) + 'px"><b>' + c.name.replace('&', '&amp;') + '</b><span>' + viewText(c) + arrow + '</span></div>'; }).join('');
+    namesEl.style.webkitMaskImage = namesEl.style.maskImage = 'linear-gradient(transparent ' + G.cut.toFixed(0) + 'px, #000 ' + (G.cut + 34).toFixed(0) + 'px)';   // they fade away under the menu
+  }
+  namesEl.style.opacity = (S.grid * fade).toFixed(3); namesIn.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+}
 function placeSheet() {   // the page follows the scroll; a picture is fetched when it is about a screen away
   const on = !!L && S.grid > 0.001, y = G.top - gScroll + S.off, key = on ? [sheetNo, y.toFixed(2), (S.grid * fade).toFixed(3), G.cut].join() : '';
   if (key === sheetAt) return; sheetAt = key;
@@ -615,11 +648,11 @@ sheetIn.addEventListener('click', e => { const a = e.target.closest('a'); if (!a
 function fitRows() {   // works carry their name under the picture; category cards have only the picture
   if (list !== wallList && list.length) { layoutCat(); return; }
   L = null;
-  G.capH = 1; G.pitch = G.colW / 1.6 + (phone() ? 18 : G.gap);
+  G.capH = 1; G.lab = phone() ? 40 : 58; G.pitch = G.colW / 1.6 + G.lab + (phone() ? 24 : G.gap);
 }
 const gRows = () => Math.ceil(list.length / G.cols);
 // the scroll ends with the last row's caption line just above the bottom of the screen
-const gMax = () => L ? Math.max(0, G.top + L.h - H + (phone() ? 20 : 28)) : Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH - H + (phone() ? 20 : 28));
+const gMax = () => L ? Math.max(0, G.top + L.h - H + (phone() ? 20 : 28)) : Math.max(0, G.top + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.lab - H + 44);
 function loadAtlas() {
   const atlas = document.createElement('canvas'); atlas.width = COLS * CELL_W; atlas.height = ROWS * CELL_H;
   const ax = atlas.getContext('2d', { willReadFrequently: true });
@@ -691,7 +724,7 @@ function draw() {
   gl.uniform4f(u.uG, G.colW, G.gap, G.pitch, G.capH); gl.uniform4f(u.uG2, G.cols, G.top, gScroll - S.off, G.cz); gl.uniform3f(u.uGR, G.cut, 0, 0);
   const use = l => { const idx = new Int32Array(40); l.forEach((v, k) => idx[k] = v - NP); gl.uniform1iv(u.uIdx, idx); gl.uniform1f(u.uN, l.length); };
   if (S.wall > 0.001) { use(wallList); gl.uniform1f(u.uBlur, S.blur); gl.uniform1f(u.uMode, 0); gl.uniform1f(u.uAlpha, S.wall); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
-  placeSheet();
+  placeSheet(); placeNames();
   if (S.grid > 0.001 && !L) { use(list); gl.uniform1f(u.uBlur, 0); gl.uniform1f(u.uMode, 1); gl.uniform1f(u.uAlpha, S.grid * fade); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
 }
 
@@ -733,6 +766,7 @@ const slotNow = () => Math.round(scroll / PITCH);
 const catAt = slot => CATS[((slot % CATS.length) + CATS.length) % CATS.length];
 const isOpen = () => document.body.classList.contains('is-open');
 const inGrid = () => gmixTarget === 1;
+const capEl = $('.caption');
 let shown = -1, gAt = 0, raf = 0, again = false, dragging = false, lastT = 0;
 function loop(now) {
   raf = -1; again = false;   // one tick at a time: a kick from inside this one only asks for the next
@@ -753,6 +787,7 @@ function loop(now) {
   if (inGrid() && gScroll !== gAt) { gAt = gScroll; if (lastPX >= 0) hoverAt(lastPX, lastPY); }   // the cards move under a resting mouse
   draw();
   const sl = slotNow();
+  capEl.style.setProperty('--co', Math.max(0, 1 - Math.max(0, Math.abs(scroll / PITCH - Math.round(scroll / PITCH)) - 0.03) * 2.8).toFixed(3));
   if (!inGrid() && sl !== shown && Math.abs(scroll - sl * PITCH) < PITCH * 0.5) { shown = sl; setCaption(catAt(sl)); }
   placeGridFrame();
   if (again || scroll !== target || Math.abs(zoom - 1) > 0.0005 || fade !== fadeTarget || tr || tilt.x !== tilt.tx || tilt.y !== tilt.ty || gScroll !== gTarget || dragging || now - lastWheel < 200) raf = requestAnimationFrame(loop); else { raf = 0; lastT = 0; }
@@ -849,7 +884,7 @@ function gridAt(x, y) {
   const totalW = G.cols * G.colW + (G.cols - 1) * G.gap, lx = X + totalW / 2;
   const c = Math.floor(lx / (G.colW + G.gap)), cxx = lx - c * (G.colW + G.gap), r = Math.floor(yy / G.pitch), ly = yy - r * G.pitch;
   const imgH = G.colW / 1.6;
-  if (c < 0 || c >= G.cols || r < 0 || cxx > G.colW || ly > imgH + G.capH) return null;
+  if (c < 0 || c >= G.cols || r < 0 || cxx > G.colW || ly > imgH + (G.lab || 0)) return null;
   const j = r * G.cols + c; if (j >= list.length) return null;
   return { j, rect: gridRect(j) };
 }
@@ -867,12 +902,13 @@ function clickAt(x, y) {
   if (inGrid()) {
     const h = gridAt(x, y); if (h) { openCell(h.j, h.rect); return; }
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
-    const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.capH + 24;
+    const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.lab + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
     if (fingers && cat) return;   // on phones an empty spot inside a category does nothing: too easy to touch by mistake
     if (cat) showCats(); else goHome();
     return;
   }
+  if (near($('.caption'), x, y, 12)) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); return; }   // the name opens it too
   const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
   if (Math.abs(y - H / 2) > half + 16) {
     if (!near($('.filters'), x, y, 28)) goHome();
@@ -902,6 +938,7 @@ function setHot(on) {
 // the "+" frame around the hovered grid card
 const gframe = $('.gframe'); let hitJ = -1;
 function placeGridFrame() {
+  if (!L && gHover !== hitJ) [...namesIn.children].forEach((a, j) => a.classList.toggle('is-hot', j === gHover));
   if (L && gHover !== hitJ) L.els.forEach((a, j) => a.classList.toggle('is-hot', j === gHover));
   if (gHover !== hitJ) { hitJ = gHover; gframe.classList.remove('is-hit'); if (hitJ >= 0) { void gframe.offsetWidth; gframe.classList.add('is-hit'); } }   // a new card under the mouse: play the frame once
   if (!inGrid() || gHover < 0 || isOpen()) { gframe.classList.remove('is-on'); return; }
@@ -914,8 +951,9 @@ function placeGridFrame() {
 /* ---------- caption under the wall ---------- */
 const capB = $('.caption b'), capS = $('.caption span');
 function setCaption(c) {
-  capB.textContent = c.name; capS.textContent = c.items.length + (c.items.length === 1 ? ' work' : ' works');
+  capB.textContent = c.name; capS.textContent = viewText(c);
 }
+$('.open-cat').addEventListener('click', () => { if (!tr && ez === 1 && !inGrid()) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); } });
 
 /* ---------- views: the categories (the wall), the categories in the bento grid, or one category's works (also the grid) ---------- */
 function show(grid, c, now) {
@@ -962,7 +1000,7 @@ let noGl = false;   // the plain grid's pictures are only fetched when that grid
 function buildFallback(grid) {
   const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
   if (!noGl && !cats) { fallback.innerHTML = ''; return; }   // the works are in .sheet
-  fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"></a>').join('')
+  fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"><b>' + c.name.replace('&', '&amp;') + '</b><span>' + viewText(c) + '</span></a>').join('')
     : list.map((i, j) => {
       const p = PROJECTS[i], h = !j || PROJECTS[list[j - 1]].g !== p.g ? GROUPS[p.cat][p.g] : null;
       return (h ? '<h2>' + h[0] + '<small>' + h[1] + '</small></h2>' : '') + '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="' + coverOf(p) + '"><b>' + p.title + '</b></a>';
@@ -1106,7 +1144,7 @@ if (!gl || !compile()) {
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=mye1o0oq"></script>
-<script src="smooth.js?v=mye1o0oq"></script>
+<script src="vendor/lenis.min.js?v=mye1ztrt"></script>
+<script src="smooth.js?v=mye1ztrt"></script>
 </body>
 </html>
