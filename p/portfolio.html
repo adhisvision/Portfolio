@@ -20,7 +20,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/manrope-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/outfit-latin.woff2">
 <link rel="preload" as="image" href="home-red-small.webp">
-<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye29jtx">
+<link rel="preload" as="script" href="vendor/gsap.min.js?v=mye2h0xf">
 <style>
 /* Portfolio: cards on a curved panoramic wall (measured from the reference recording), each work opens in a popup */
 :root {
@@ -87,24 +87,21 @@ body.in-cat .crumb svg { margin: 0 10px 0 0; opacity: 1; transform: none; }
 @keyframes drift { from { transform: scale(1.08); } to { transform: scale(1); } }
 
 /* project name under the frame */
-/* under the middle card: the category's name and a glass button that opens it (the words melt away and grow back like ink, as in the client's recording) */
+/* under the middle card: the category's name (the words melt away and grow back like ink, as in the client's recording) */
 .caption { position: fixed; z-index: 4; left: 50%; top: calc(50% + var(--ch) / 2 + 34px); transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 15px; white-space: nowrap; pointer-events: none; transition: opacity .4s ease; }
 .caption b { font-weight: 700; font-size: clamp(20px, 1.4vw, 28px); line-height: 1.25; letter-spacing: -.03em; color: #fff; }
-.caption b, .open-cat span { padding: 5px 8px; margin: -5px -8px; }   /* room for the ink */
-.open-cat { display: inline-flex; align-items: center; gap: 9px; padding: 10px 17px 10px 19px; border: 0; border-radius: 99px; font: 600 15px/1.2 var(--font-body); letter-spacing: -.01em; color: #fff; pointer-events: auto; transition: background-color .3s ease;
-  background: linear-gradient(145deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .06) 46%, rgba(255, 255, 255, .14)) rgba(24, 18, 14, .22);
-  -webkit-backdrop-filter: blur(9px) saturate(1.4); backdrop-filter: blur(9px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28), inset 0 1.5px 1px rgba(255, 255, 255, .45), 0 4px 14px rgba(0, 0, 0, .28); }
-.open-cat svg, .gnames svg { width: 15px; height: 11px; flex: none; transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
-.open-cat:hover { background-color: rgba(255, 246, 224, .16); } .open-cat:hover svg, .gnames .is-hot svg { transform: translateX(4px); }
-.open-cat:focus-visible { outline: 1px solid var(--light); outline-offset: 4px; }
+.caption b { padding: 5px 8px; margin: -5px -8px; }   /* room for the ink */
+/* one quiet line for the whole page, like "Scroll to watch portfolio" on Home: it says that the categories open */
+.tip { position: fixed; z-index: 5; left: 50%; bottom: 3.4vh; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; white-space: nowrap; pointer-events: none; font-size: 15px; font-weight: 600; letter-spacing: -.01em; color: rgba(246, 235, 211, .86); text-shadow: 0 0 6px rgba(12, 7, 4, .9), 0 1px 2px rgba(12, 7, 4, .8); transition: opacity .5s ease; }
+.tip svg { width: 12px; height: 14px; }
+body.is-grid .tip { bottom: auto; top: calc(12.2vh + 46px); font-size: 14px; opacity: var(--tip, 1); } body.is-grid .tip svg { display: none; }
+body.is-switch .tip, body.is-open .tip, body.in-cat .tip, body.is-grid.in-cat .tip { opacity: 0; transition-duration: .2s; }
+@media (max-width: 809.98px) { .tip { bottom: 4.6vh; font-size: 13px; } body.is-grid .tip { top: calc(12.2vh + 50px); font-size: 13px; } }
 /* the same under every card of the grid */
 .gnames { position: fixed; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; visibility: hidden; transition: filter .5s ease; } body.is-open .gnames { filter: blur(14px); }
 .gnames-in { position: absolute; left: 50%; top: 0; will-change: transform; }
 .gnames-in div { position: absolute; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; white-space: nowrap; }
 .gnames b { font-weight: 700; font-size: clamp(18px, 1.3vw, 25px); line-height: 1.2; letter-spacing: -.03em; color: #fff; }
-.gnames span { display: inline-flex; align-items: center; gap: 8px; font-size: clamp(14px, .95vw, 17px); font-weight: 600; letter-spacing: -.01em; color: rgba(246, 235, 211, .82); }
-@media (max-width: 380px) { .gnames b { font-size: 17px; } .gnames span { font-size: 13px; gap: 6px; } .gnames-in div { gap: 8px; } }
 .note { position: fixed; z-index: 5; left: 50%; bottom: 5.5vh; transform: translateX(-50%); font-size: 12px; font-weight: 500; color: rgba(246, 235, 211, .42); transition: opacity .5s ease; }
 body.is-open .filters, body.is-open .frame, body.is-open .caption, body.is-open .note, body.is-grid .frame, body.is-grid .caption, body.is-grid .note { opacity: 0; pointer-events: none; }
 
@@ -195,10 +192,10 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="shared.css?v=mye29jtx">
-<link rel="stylesheet" href="transitions.css?v=mye29jtx">
-<script src="transitions.js?v=mye29jtx"></script>
-<link rel="stylesheet" href="vendor/lenis.css?v=mye29jtx">
+<link rel="stylesheet" href="shared.css?v=mye2h0xf">
+<link rel="stylesheet" href="transitions.css?v=mye2h0xf">
+<script src="transitions.js?v=mye2h0xf"></script>
+<link rel="stylesheet" href="vendor/lenis.css?v=mye2h0xf">
 </head>
 <body>
 <div class="bg" aria-hidden="true"></div>
@@ -218,7 +215,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <div class="frame" aria-hidden="true"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
-<div class="caption"><b aria-live="polite">&nbsp;</b><button type="button" class="open-cat"><span>&nbsp;</span><svg viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 5.5h12.500M9.300 1.200l4.300 4.300-4.300 4.300"/></svg></button></div>
+<div class="caption"><b aria-live="polite">&nbsp;</b></div>
+<div class="tip"><svg viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M6 13V1M1.5 5.5 6 1l4.5 4.5"/></svg><span>Click a category to watch the videos</span></div>
 <div class="gnames" aria-hidden="true"><div class="gnames-in"></div></div>
 
 <div class="grid" aria-label="All works"></div>
@@ -232,8 +230,8 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 </div>
 
 <script src="guard.js"></script>
-<script src="tv.js?v=mye29jtx"></script>
-<script src="vendor/gsap.min.js?v=mye29jtx"></script>
+<script src="tv.js?v=mye2h0xf"></script>
+<script src="vendor/gsap.min.js?v=mye2h0xf"></script>
 <script>
 const PROJECTS = [
   {"slug": "mario-hiring", "title": "Unico: Mario Hiring", "cat": "2d", "g": 0, "a": 1.0},
@@ -617,7 +615,6 @@ function buildSheet() {
   L.els = [...sheetIn.querySelectorAll('a')]; sheetNo++;
 }
 let sheetAt = '';
-const viewText = c => 'View ' + c.items.length + (c.items.length === 1 ? ' work' : ' works');
 // the names under the categories in the grid
 const namesEl = $('.gnames'), namesIn = $('.gnames-in'); let namesAt = '', namesFor = '';
 function placeNames() {
@@ -626,11 +623,12 @@ function placeNames() {
   namesEl.style.visibility = on ? 'visible' : 'hidden'; if (!on) return;
   const k = [G.colW, G.pitch, G.cols, H].join();
   if (k !== namesFor) {
-    namesFor = k; const w = G.cols * G.colW + (G.cols - 1) * G.gap, arrow = $('.open-cat svg').outerHTML;
+    namesFor = k; const w = G.cols * G.colW + (G.cols - 1) * G.gap;
     namesIn.style.width = w + 'px'; namesIn.style.marginLeft = -w / 2 + 'px';
-    namesIn.innerHTML = list.map((v, j) => { const c = CATS[v - NP]; return '<div style="left:' + ((j % G.cols) * (G.colW + G.gap)).toFixed(1) + 'px;top:' + (Math.floor(j / G.cols) * G.pitch + G.colW / 1.6 + (phone() ? 13 : 24)).toFixed(1) + 'px;width:' + G.colW.toFixed(1) + 'px"><b>' + c.name.replace('&', '&amp;') + '</b><span>' + viewText(c) + arrow + '</span></div>'; }).join('');
+    namesIn.innerHTML = list.map((v, j) => { const c = CATS[v - NP]; return '<div style="left:' + ((j % G.cols) * (G.colW + G.gap)).toFixed(1) + 'px;top:' + (Math.floor(j / G.cols) * G.pitch + G.colW / 1.6 + (phone() ? 13 : 24)).toFixed(1) + 'px;width:' + G.colW.toFixed(1) + 'px"><b>' + c.name.replace('&', '&amp;') + '</b></div>'; }).join('');
     namesEl.style.webkitMaskImage = namesEl.style.maskImage = 'linear-gradient(transparent ' + G.cut.toFixed(0) + 'px, #000 ' + (G.cut + 34).toFixed(0) + 'px)';   // they fade away under the menu
   }
+  tipEl.style.setProperty('--tip', Math.max(0, 1 - gScroll / 26).toFixed(2));   // it makes room for the cards
   namesEl.style.opacity = (S.grid * fade).toFixed(3); namesIn.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
 }
 function placeSheet() {   // the page follows the scroll; a picture is fetched when it is about a screen away
@@ -906,11 +904,12 @@ function clickAt(x, y) {
     const w = (G.cols * G.colW + (G.cols - 1) * G.gap) / 2 + 16;   // between the cards or by the menu: a near miss, not "outside"
     const last = L ? G.top - gScroll + L.h + 24 : G.top - gScroll + (gRows() - 1) * G.pitch + G.colW / 1.6 + G.lab + 24;
     if ((Math.abs(x - W / 2) < w && y > G.cut && y < last) || near($('.filters'), x, y, 28)) return;
+    if (!cat && near(tipEl, x, y, 8)) return;
     if (fingers && cat) return;   // on phones an empty spot inside a category does nothing: too easy to touch by mistake
     if (cat) showCats(); else goHome();
     return;
   }
-  if (near($('.caption'), x, y, 12)) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); return; }   // the name opens it too
+  if (near($('.caption'), x, y, 12) || near(tipEl, x, y, 8)) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); return; }   // the name and the line at the bottom open it too
   const t = Math.max(0, (Math.abs(x - W / 2) / (W / 2) - BEND.a) / (1 - BEND.a)), half = CH / 2 * (1 + BEND.k * t * t * t);   // the wall is taller at its ends
   if (Math.abs(y - H / 2) > half + 16) {
     if (!near($('.filters'), x, y, 28)) goHome();
@@ -951,45 +950,38 @@ function placeGridFrame() {
 }
 
 /* ---------- caption under the wall ---------- */
-const capB = $('.caption b'), capS = $('.caption span'), openBtn = $('.open-cat');
+const capB = $('.caption b'), tipEl = $('.tip');
+if (matchMedia('(pointer: coarse)').matches) tipEl.querySelector('span').textContent = 'Tap a category to watch the videos';
 function setCaption(c) {
   capNext = c; if (reduce || inGrid()) { capP = 0; } inkCap(true);
 }
 /* The ink: blurred, then only what is dense enough is kept, so letters run together into drops and a thin line.
-   One clock for both lines (capP, 0 gone .. 1 there): the small words go first and come last. */
-const capInk = [capB, capS].map((el, k) => {
-  const f = document.createElementNS(svgNS, 'filter'); f.id = 'capink' + k; f.setAttribute('color-interpolation-filters', 'sRGB');
-  f.setAttribute('x', '-5%'); f.setAttribute('y', '-40%'); f.setAttribute('width', '110%'); f.setAttribute('height', '180%');
-  f.innerHTML = '<feGaussianBlur stdDeviation="0"/><feComponentTransfer><feFuncA type="linear" slope="1" intercept="0"/></feComponentTransfer>'; defs.appendChild(f);
-  return { el, id: f.id, blur: f.firstChild, a: f.lastChild.firstChild, size: k ? 15 : 22 };
-});
+   capP: 0 gone .. 1 there. */
+const capF = document.createElementNS(svgNS, 'filter'); capF.id = 'capink'; capF.setAttribute('color-interpolation-filters', 'sRGB');
+capF.setAttribute('x', '-5%'); capF.setAttribute('y', '-40%'); capF.setAttribute('width', '110%'); capF.setAttribute('height', '180%');
+capF.innerHTML = '<feGaussianBlur stdDeviation="0"/><feComponentTransfer><feFuncA type="linear" slope="1" intercept="0"/></feComponentTransfer>'; defs.appendChild(capF);
 let capNext = null, capNow = null, capP = 0, capTo = 0, capRaf = 0, capT = 0;
 function paintCap() {
-  const part = [Math.min(1, capP / 0.72), Math.max(0, (capP - 0.38) / 0.62)];
-  capInk.forEach((o, k) => {
-    const q = 1 - part[k];
-    if (q <= 0) { o.el.style.filter = ''; o.el.style.visibility = ''; return; }
-    if (q >= 1) { o.el.style.visibility = 'hidden'; return; }
-    const sl = 1 + 15 * Math.min(1, q * 5);
-    o.blur.setAttribute('stdDeviation', (o.size * 0.24 * Math.pow(q, 0.9)).toFixed(2)); o.a.setAttribute('slope', sl.toFixed(2)); o.a.setAttribute('intercept', (-(sl - 1) * (0.36 + 0.14 * q)).toFixed(3));
-    o.el.style.visibility = ''; o.el.style.filter = 'url(#' + o.id + ')';
-  });
-  openBtn.style.opacity = capP >= 1 ? '' : Math.min(1, capP * 1.5).toFixed(3); openBtn.style.visibility = capP > 0.01 ? '' : 'hidden';
+  const q = 1 - capP, st = capB.style;
+  if (q <= 0) { st.filter = ''; st.visibility = ''; return; }
+  if (q >= 1) { st.visibility = 'hidden'; return; }
+  const sl = 1 + 15 * Math.min(1, q * 5), fa = capF.lastChild.firstChild;
+  capF.firstChild.setAttribute('stdDeviation', (5.3 * Math.pow(q, 0.9)).toFixed(2)); fa.setAttribute('slope', sl.toFixed(2)); fa.setAttribute('intercept', (-(sl - 1) * (0.36 + 0.14 * q)).toFixed(3));
+  st.visibility = ''; st.filter = 'url(#capink)';
 }
 function capStep(now) {
   const dt = Math.min(50, capT ? now - capT : 16); capT = now;
   const goal = capNow === capNext ? capTo : 0;   // another name is waiting: this one goes first
-  capP = goal ? Math.min(1, capP + dt / 480) : Math.max(0, capP - dt / 190);
-  if (capP <= 0 && capNow !== capNext) { capNow = capNext; capB.textContent = capNow.name; capS.textContent = viewText(capNow); }
+  capP = goal ? Math.min(1, capP + dt / 420) : Math.max(0, capP - dt / 190);
+  if (capP <= 0 && capNow !== capNext) { capNow = capNext; capB.textContent = capNow.name; }
   paintCap();
   if (capNow !== capNext || capP !== capTo) capRaf = requestAnimationFrame(capStep); else { capRaf = 0; capT = 0; }
 }
 function inkCap(on) {
   if (!capNext) return; capTo = on ? 1 : 0;
-  if (reduce) { capTo = capP = 1; capNow = capNext; capB.textContent = capNow.name; capS.textContent = viewText(capNow); paintCap(); return; }
+  if (reduce) { capTo = capP = 1; capNow = capNext; capB.textContent = capNow.name; paintCap(); return; }
   if (!capRaf && (capNow !== capNext || capP !== capTo)) { capT = 0; capRaf = requestAnimationFrame(capStep); }
 }
-$('.open-cat').addEventListener('click', () => { if (!tr && ez === 1 && !inGrid()) { scroll = target = slotNow() * PITCH; openCat(catAt(slotNow())); } });
 
 /* ---------- views: the categories (the wall), the categories in the bento grid, or one category's works (also the grid) ---------- */
 function show(grid, c, now) {
@@ -1036,7 +1028,7 @@ let noGl = false;   // the plain grid's pictures are only fetched when that grid
 function buildFallback(grid) {
   const src = noGl ? 'loading="lazy" src' : 'data-src', cats = list === wallList || (noGl && !grid);
   if (!noGl && !cats) { fallback.innerHTML = ''; return; }   // the works are in .sheet
-  fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"><b>' + c.name.replace('&', '&amp;') + '</b><span>' + viewText(c) + '</span></a>').join('')
+  fallback.innerHTML = cats ? CATS.map((c, k) => '<a href="#" data-c="' + k + '"><img alt="' + c.name.replace('&', '&amp;') + '" ' + src + '="cats/' + c.key + '-wide.webp"><b>' + c.name.replace('&', '&amp;') + '</b></a>').join('')
     : list.map((i, j) => {
       const p = PROJECTS[i], h = !j || PROJECTS[list[j - 1]].g !== p.g ? GROUPS[p.cat][p.g] : null;
       return (h ? '<h2>' + h[0] + '<small>' + h[1] + '</small></h2>' : '') + '<a href="#' + p.slug + '" data-i="' + i + '"><img alt="" ' + src + '="' + coverOf(p) + '"><b>' + p.title + '</b></a>';
@@ -1180,7 +1172,7 @@ if (!gl || !compile()) {
 </script>
 <script>
 </script>
-<script src="vendor/lenis.min.js?v=mye29jtx"></script>
-<script src="smooth.js?v=mye29jtx"></script>
+<script src="vendor/lenis.min.js?v=mye2h0xf"></script>
+<script src="smooth.js?v=mye2h0xf"></script>
 </body>
 </html>
