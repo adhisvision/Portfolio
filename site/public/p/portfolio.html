@@ -135,6 +135,13 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
 .sheet p { line-height: 1.4; font-weight: 500; letter-spacing: -.01em; color: rgba(246, 235, 211, .72); }
 .sheet img { display: block; width: 100%; background: rgba(0, 0, 0, .35); }
 .sheet b { display: block; font-weight: 600; line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+/* the play button: a round piece of clear glass in the picture's bottom left corner */
+.play { position: absolute; display: grid; place-items: center; border-radius: 50%; color: #fff; transition: transform .35s cubic-bezier(.2, .8, .2, 1), background-color .3s ease;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .08) 46%, rgba(255, 255, 255, .2)) rgba(24, 18, 14, .3);
+  -webkit-backdrop-filter: blur(9px) saturate(1.5); backdrop-filter: blur(9px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1.5px 1px rgba(255, 255, 255, .6), inset 0 -3px 6px rgba(255, 255, 255, .14), 0 4px 14px rgba(0, 0, 0, .3); }
+.play svg { width: 40%; height: 40%; margin-left: 7%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
+.sheet a.is-hot .play, .sheet a:focus-visible .play { transform: scale(1.12); background-color: rgba(24, 18, 14, .12); }
 .sheet a:focus-visible { outline: 1px solid var(--light); outline-offset: 8px; }
 .grid h2 { grid-column: 1 / -1; margin: 18px 0 -12px; font-family: var(--font-display); font-weight: 600; font-size: 28px; letter-spacing: -.02em; }
 .grid h2 small { display: block; margin-top: 6px; font: 500 15px/1.4 var(--font-body); letter-spacing: -.01em; color: rgba(246, 235, 211, .72); }
@@ -578,11 +585,15 @@ function layoutCat() {
   G.pitch = L.step;
   buildSheet();
 }
+function playBtn(q) {   // as big as the picture allows
+  const k = Math.max(28, Math.min(phone() ? 42 : 48, Math.min(q.w, q.h) * 0.24)), m = Math.max(7, k * 0.3);
+  return '<span class="play" aria-hidden="true" style="left:' + m.toFixed(1) + 'px;top:' + (q.h - k - m).toFixed(1) + 'px;width:' + k.toFixed(1) + 'px;height:' + k.toFixed(1) + 'px"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4.5 2.9c0-1 1.1-1.6 2-1.1l10.6 6.9c.8.5.8 1.700 0 2.200L6.500 18.200c-.9.5-2-.1-2-1.100z"/></svg></span>';
+}
 function buildSheet() {
   const px = o => Object.entries(o).map(([k, v]) => k + ':' + v.toFixed(2) + 'px').join(';'), esc = t => t.replace(/&/g, '&amp;');
   sheetIn.style.width = L.w + 'px'; sheetIn.style.marginLeft = -L.w / 2 + 'px';
   sheetIn.innerHTML = L.heads.map(h => '<h2 style="' + px({ left: 0, top: h.y, 'font-size': h.T }) + '">' + esc(h.title) + '</h2><p style="' + px({ left: 0, top: h.y + h.T * 1.1 + 6, width: L.w, 'font-size': L.F - 1 }) + '">' + esc(h.line) + '</p>').join('')
-    + L.rects.map((q, j) => '<a href="#' + PROJECTS[list[j]].slug + '" data-j="' + j + '" style="' + px({ left: q.x, top: q.y, width: q.w, 'font-size': L.F }) + '"><img alt="" decoding="async" style="height:' + q.h.toFixed(2) + 'px"><b style="margin-top:' + nameGap(L.F).toFixed(1) + 'px">' + q.t.map(esc).join('<br>') + '</b></a>').join('');
+    + L.rects.map((q, j) => '<a href="#' + PROJECTS[list[j]].slug + '" data-j="' + j + '" style="' + px({ left: q.x, top: q.y, width: q.w, 'font-size': L.F }) + '"><img alt="" decoding="async" style="height:' + q.h.toFixed(2) + 'px"><b style="margin-top:' + nameGap(L.F).toFixed(1) + 'px">' + q.t.map(esc).join('<br>') + '</b>' + playBtn(q) + '</a>').join('');
   L.els = [...sheetIn.querySelectorAll('a')]; sheetNo++;
 }
 let sheetAt = '';
@@ -889,6 +900,7 @@ function setHot(on) {
 // the "+" frame around the hovered grid card
 const gframe = $('.gframe'); let hitJ = -1;
 function placeGridFrame() {
+  if (L && gHover !== hitJ) L.els.forEach((a, j) => a.classList.toggle('is-hot', j === gHover));
   if (gHover !== hitJ) { hitJ = gHover; gframe.classList.remove('is-hit'); if (hitJ >= 0) { void gframe.offsetWidth; gframe.classList.add('is-hit'); } }   // a new card under the mouse: play the frame once
   if (!inGrid() || gHover < 0 || isOpen()) { gframe.classList.remove('is-on'); return; }
   const r = gridRect(gHover);
