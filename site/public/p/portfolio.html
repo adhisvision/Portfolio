@@ -140,7 +140,7 @@ body.is-open .pop { opacity: 1; visibility: visible; transition: opacity .45s ea
   background: linear-gradient(145deg, rgba(255, 255, 255, .42), rgba(255, 255, 255, .08) 46%, rgba(255, 255, 255, .2)) rgba(24, 18, 14, .3);
   -webkit-backdrop-filter: blur(9px) saturate(1.5); backdrop-filter: blur(9px) saturate(1.5);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .34), inset 0 1.5px 1px rgba(255, 255, 255, .6), inset 0 -3px 6px rgba(255, 255, 255, .14), 0 4px 14px rgba(0, 0, 0, .3); }
-.play::after { content: ""; position: absolute; inset: -13%; border: 1.5px solid rgba(255, 255, 255, .6); border-radius: 50%; box-shadow: 0 0 5px rgba(0, 0, 0, .28), inset 0 0 4px rgba(0, 0, 0, .18); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
+.play::after { content: ""; position: absolute; inset: -13%; border: 1px solid rgba(255, 255, 255, .65); border-radius: 50%; box-shadow: 0 0 5px rgba(0, 0, 0, .28), inset 0 0 4px rgba(0, 0, 0, .18); transition: transform .45s cubic-bezier(.2, .8, .2, 1), opacity .3s ease; }
 .sheet a.is-hot .play::after, .sheet a:focus-visible .play::after { transform: scale(1.07); }
 .play svg { width: 40%; height: 40%; margin-left: 7%; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45)); }
 .sheet a.is-hot .play, .sheet a:focus-visible .play { transform: scale(1.12); background-color: rgba(24, 18, 14, .12); }
@@ -588,7 +588,7 @@ function layoutCat() {
   buildSheet();
 }
 function playBtn(q) {   // as big as the picture allows
-  const k = Math.max(28, Math.min(phone() ? 42 : 48, Math.min(q.w, q.h) * 0.22)), m = Math.max(7, k * 0.26) + k * 0.13;   // the ring stands 13% outside the glass
+  const k = Math.max(20, Math.min(phone() ? 29 : 32, Math.min(q.w, q.h) * 0.155)), m = Math.max(7, k * 0.26) + k * 0.13;   // the ring stands 13% outside the glass
   return '<span class="play" aria-hidden="true" style="left:' + m.toFixed(1) + 'px;top:' + (q.h - k - m).toFixed(1) + 'px;width:' + k.toFixed(1) + 'px;height:' + k.toFixed(1) + 'px"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4.5 2.9c0-1 1.1-1.6 2-1.1l10.6 6.9c.8.5.8 1.700 0 2.200L6.500 18.200c-.9.5-2-.1-2-1.100z"/></svg></span>';
 }
 function buildSheet() {
